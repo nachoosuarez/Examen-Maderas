@@ -167,4 +167,85 @@ La probeta, de sección b×h, se apoya sobre dos apoyos simples separados una lu
 
 ---
 
-*(Próximas preguntas y partes se agregarán en corridas sucesivas.)*
+### Pregunta 4 (8 puntos)
+
+**Enunciado:** "Considere un entrepiso de planta rectangular resuelto mediante viguetas de madera y entablonado de piso. Los bordes del entrepiso pueden modelarse como simplemente apoyados. Actúan cargas permanentes y una sobrecarga de uso uniformemente distribuida. Indique y justifique todas las verificaciones estructurales que deben realizarse en las viguetas. No incluya verificaciones que no correspondan. En caso de que alguna verificación dependa de condiciones específicas, aclárelas explícitamente."
+
+**Concepto:** una vigueta de entrepiso es un elemento **biapoyado, sometido únicamente a flexión simple** por cargas gravitatorias transversales uniformemente distribuidas (permanente + sobrecarga de uso); no tiene esfuerzo axial ni torsión aplicados en el caso general planteado. Por eso corresponde comprobar los estados límite propios de un elemento flectado (ELU de resistencia en flexión, cortante y aplastamiento en apoyos, más la inestabilidad por vuelco lateral si no está impedida; ELS de deformaciones y de vibraciones), y **no** corresponde comprobar los estados límite propios de elementos comprimidos o de combinación con axil (pandeo de pilares, flexo-compresión), salvo que se den condiciones específicas que se aclaran en cada caso.
+
+**Desarrollo — verificaciones que SÍ corresponden:**
+
+1. **Flexión simple (ELU)** — S07E01. σ_m,d ≤ f_m,d. Es la verificación principal: la vigueta biapoyada bajo carga uniforme tiene momento flector máximo a media luz, M_max=q·l²/8, y debe verificarse contra la resistencia de cálculo a flexión (f_m,d=k_mod·k_h·f_m,k/γ_M).
+
+2. **Cortante (ELU)** — S07E02. τ_d ≤ f_v,d. Se verifica con el cortante de cálculo, evaluado —según el criterio habitual de EC5— a una distancia igual al canto h desde el apoyo (no en el propio apoyo, porque la reacción de apoyo introduce compresión que reduce el cortante efectivo cerca de él). **Condición específica:** si la vigueta tiene *entalladuras en los apoyos* (reducción local de sección, habitual para enrasar el entablonado con el borde superior de un muro/viga de apoyo), debe usarse la verificación de cortante con entalladura (factor de reducción k_v, S07E02), más severa que la de sección plena; si no hay entalladura, se usa la comprobación de cortante estándar.
+
+3. **Aplastamiento (compresión perpendicular a la fibra) en los apoyos (ELU)** — S07E02. σ_c,90,d ≤ k_c,90·f_c,90,d (con k_mat si aplica). Verifica que la reacción de apoyo, transmitida por una superficie de apoyo pequeña, no exceda la resistencia a compresión perpendicular a la fibra de la madera en esa zona; k_c,90 es el factor de difusión de tensiones que tiene en cuenta la distribución de tensiones de compresión bajo el apoyo.
+
+4. **Inestabilidad por vuelco lateral (pandeo lateral-torsional, ELU)** — S07E05. σ_m,y,d ≤ k_m·f_m,d. **Condición específica, a aclarar explícitamente:** el factor k_m (coeficiente de inestabilidad por vuelco lateral) puede tomarse igual a 1.0 —y por tanto la verificación queda automáticamente satisfecha, sin necesidad de calcular la esbeltez relativa a flexión— cuando el borde comprimido (el ala superior) de la vigueta está impedido de desplazarse lateralmente en toda su longitud. En un entrepiso típico, el **entablonado de piso clavado/atornillado al borde superior de las viguetas cumple esa función de arriostramiento continuo**, por lo que en la práctica k_m=1 y esta verificación no gobierna; si, en cambio, el entablonado no estuviera fijado de forma continua al borde comprimido (o las viguetas no estuvieran arriostradas lateralmente), sí sería necesario calcular la esbeltez relativa λ_rel,m y el coeficiente k_m<1.
+
+5. **Estado límite de deflexiones (ELS)** — S08E01. Deben verificarse la deformación instantánea (w_inst, combinación característica), la deformación final (w_fin=w_fin,G+w_fin,Q1+Σw_fin,Qi, combinación cuasi-permanente, con w_fin,G=w_inst,G·(1+k_def)) y la deformación neta final (w_net,fin=w_fin−w_c, descontando la contraflecha de fabricación si la hubiera) contra los valores límite de la norma (p.ej. Tabla 7.2 EC5: w_inst≤l/300 a l/500; w_net,fin≤l/250 a l/350; w_fin≤l/150 a l/300 para vigas sobre dos apoyos; o CTE: l/300 a l/500 según tipo de tabique, por integridad, l/350 por confort con cargas de corta duración, l/300 por apariencia con combinación cuasi-permanente).
+
+6. **Estado límite de vibraciones (ELS)** — S08E02. Específico de entrepisos (no de cubiertas): debe verificarse la frecuencia fundamental f₁ (criterio f₁≥4.5 Hz para todos los niveles de desempeño), el criterio de rigidez (deformación bajo carga puntual de 1 kN, w_1kN≤w_lim) y, si f₁ resulta menor que f_1,lim=max(4·f_w; 8 Hz para niveles I-V; 7 Hz para nivel VI), adicionalmente el criterio de aceleración (a_rms≤0.005·R m/s²) y de velocidad (v_rms≤0.0001·R m/s). Se desarrolla en la Pregunta 5.
+
+**Verificaciones que NO corresponden (y por qué):**
+
+- **Pandeo por compresión de pilares (inestabilidad de piezas comprimidas, S07E04):** no aplica — es la verificación de elementos sometidos a compresión axial (columnas, montantes), y la vigueta de entrepiso del enunciado no tiene esfuerzo axial, solo flexión por cargas transversales.
+- **Tracción/compresión paralela a la fibra (S07E01):** no aplica — no hay fuerza axial en una vigueta biapoyada bajo carga puramente gravitatoria transversal; solo existiría si la vigueta formara parte de un sistema con componente axial (p.ej. arriostramiento, pórtico), condición no planteada en el enunciado.
+- **Flexo-compresión / combinación de esfuerzos axil+flexión (S07E06):** no aplica por la misma razón — requiere un esfuerzo axil de compresión simultáneo a la flexión, inexistente en este caso.
+- **Torsión (S07E02):** no aplica — requeriría una carga excéntrica respecto del eje de la pieza o una acción torsora explícita; una carga gravitatoria uniforme y simétrica sobre una vigueta recta no genera torsión.
+- **Comprobación a fuego (S07E08):** no aplica salvo que el reglamento de edificación exija resistencia al fuego para el entrepiso (uso del edificio, número de plantas, etc.) — condición no indicada en el enunciado; de exigirse, se sumaría la verificación por sección reducida con la velocidad de carbonización correspondiente.
+
+**Comparación con solución oficial:** la solución oficial en PDF no desarrolla la parte teórica (solo resuelve la parte práctica), por lo que no hay contraste directo disponible.
+
+**Referencias:** S07E01 - Flexión simple y tracción-compresión paralela a la fibra; S07E02 - Cortante, torsión y tracción-compresión perpendicular a la fibra (p. cortante con entalladuras en apoyos, aplastamiento σc,90,d≤kmat·kc,90·fc,90,d); S07E04 - Inestabilidad en pilares comprimidos; S07E05 - Inestabilidad en vigas flexionadas (p.15-16, km=1.0 si el borde comprimido está impedido lateralmente en toda su longitud); S07E06 - Combinación de esfuerzos; S07E08 - Comprobación a fuego; S08E01 - Estado límite de deflexiones (Tabla 7.2 EC5, criterios CTE); S08E02 - Estado límite de vibraciones.
+
+---
+
+### Pregunta 5 (8 puntos)
+
+**Enunciado:** "Identifique los parámetros que intervienen en la verificación de vibraciones del entrepiso. Si dicha verificación no resulta satisfactoria, proponga posibles medidas de corrección."
+
+**Concepto:** la verificación de vibraciones de entrepisos (S08E02) es una comprobación de **Estado Límite de Servicio (ELS)** propia de los pisos de edificios (no de cubiertas), orientada al **confort de los usuarios** frente a la excitación producida por pasos de personas caminando. La madera es especialmente sensible a este chequeo porque, al tener un módulo de elasticidad E bajo en relación al acero o al hormigón, y ser relativamente liviana, los entrepisos de madera tienden a tener frecuencias naturales bajas y son más propensos a la resonancia con la frecuencia de excitación de los pasos que otros materiales estructurales.
+
+**Desarrollo — Parámetros que intervienen (S08E02, Eurocódigo 5 - Parte 1.1, criterios de la Tabla 9.1):**
+
+1. **Frecuencia fundamental de vibración del entrepiso (f₁):** para entrepisos de planta rectangular, de uno o dos vanos, con apoyos rígidos y carga aproximadamente uniforme:
+
+   f₁ = k_e,1·k_e,2·(π/2l²)·√((EI)_L/m)
+
+   con:
+   - **l**: luz del entrepiso (la mayor, en el caso de dos vanos).
+   - **(EI)_L**: rigidez a flexión del entrepiso en la dirección de la luz, por metro de ancho.
+   - **(EI)_T**: rigidez a flexión transversal a la luz, por metro de ancho (interviene en k_e,2 y en el ancho eficaz b_ef).
+   - **m**: masa del entrepiso por unidad de superficie (incluye estructura, entablonado, contrapiso y una fracción de la sobrecarga según la norma).
+   - **k_e,1**: factor de frecuencia para el caso de entrepiso de dos vanos sobre apoyos rígidos (=1.0 si es un único vano).
+   - **k_e,2** = √(1+(l/b)⁴·(EI)_T/(EI)_L): factor de frecuencia que considera el efecto de la rigidez transversal del entrepiso (=1.0 si es un entrepiso de un solo sentido de trabajo); **b** es el ancho del entrepiso.
+   - **Criterio:** f₁ ≥ 4.5 Hz para todos los niveles de desempeño; si no se cumple, no implica necesariamente que el entrepiso no sirva, pero exige un estudio especial.
+
+2. **Criterio de rigidez — deformación bajo carga puntual de 1 kN (w_1kN):**
+
+   w_1kN = F·l³ / (48·(EI)_L·b_ef), con F=1 kN y b_ef=mín{0.95·l·((EI)_T/(EI)_L)^0.25 ; b}
+
+   Parámetros: la luz l, la rigidez longitudinal (EI)_L, y el **ancho eficaz b_ef** (que depende de la rigidez transversal (EI)_T y del ancho real b del entrepiso, y modela cómo el entrepiso reparte transversalmente una carga puntual entre varias viguetas). **Criterio:** w_1kN ≤ w_lim (mm), con w_lim función del **factor de respuesta R** (Tabla 9.1; R=4 a 48 según el nivel de desempeño I a VI elegido para el proyecto) según la ecuación 9.30 (w_lim = w_lim,max si w_lim,max≤0.5 mm; en otro caso w_lim=máx(150·R/l, w_lim,max)).
+
+3. **Criterio de aceleración (a_rms)** — **condicional:** solo debe verificarse cuando f₁ < f_1,lim, con f_1,lim=máx(4·f_w; 8 Hz para niveles de desempeño I a V; 7 Hz para el nivel VI), donde **f_w** es la frecuencia de pasos de las personas (f_w=1.5 Hz en zonas residenciales, 2.0 Hz en otras zonas de menos de 10 m libres, 2.5 Hz en otras zonas de más de 10 m libres). Parámetros que intervienen: la masa modal del entrepiso, el amortiguamiento estructural, y la propia f₁. **Criterio:** a_rms ≤ 0.005·R m/s².
+
+4. **Criterio de velocidad (v_rms):** se verifica para todos los entrepisos, independientemente de f₁. **Criterio:** v_rms ≤ 0.0001·R m/s.
+
+5. **Factor de respuesta R y nivel de desempeño:** parámetro de proyecto (no una propiedad física del entrepiso) que fija cuán exigente es la verificación —a mayor R, mayores son los límites admitidos de w_1kN, a_rms y v_rms (entrepisos "menos exigentes", p.ej. de uso ocasional); a menor R, más estricta la comprobación (entrepisos de mayor exigencia de confort, p.ej. viviendas). Se elige según el uso del entrepiso.
+
+**Medidas de corrección posibles si la verificación no es satisfactoria** (derivadas directamente de los parámetros que determinan f₁, w_1kN, a_rms — S08E02):
+
+- **Aumentar la rigidez longitudinal (EI)_L:** incrementar el canto h de las viguetas (I=b·h³/12 crece con el cubo del canto, la medida más eficiente), o usar una clase resistente/material de mayor E (p.ej. madera laminada encolada en vez de aserrada), o reducir la separación entre viguetas (más viguetas por metro de ancho → mayor rigidez por unidad de ancho).
+- **Aumentar la rigidez transversal (EI)_T y el ancho eficaz b_ef:** incorporar un tablero estructural continuo (entablonado/contrachapado/OSB) bien conectado a las viguetas, o traviesas/riostras transversales entre viguetas, que mejoren el reparto transversal de cargas puntuales (mejora directamente el criterio de rigidez w_1kN).
+- **Reducir la luz l:** introducir apoyos intermedios (vigas de reparto, tabiques portantes) — f₁ crece con 1/l² y w_1kN decrece con l³, por lo que es una de las medidas más efectivas.
+- **Aumentar la masa m del entrepiso** (p.ej. contrapiso más pesado): reduce la aceleración de resonancia a_rms (que depende de la masa modal), aunque **reduce** f₁ (al estar en el denominador de la raíz) — debe verificarse que, pese a ello, se siga cumpliendo f₁≥4.5 Hz; es una medida a usar quirúrgicamente, quizás combinada con un aumento de rigidez que compense la pérdida de frecuencia.
+- **Reelegir el nivel de desempeño/factor de respuesta R** si el uso previsto del entrepiso lo permite (p.ej. reclasificar a un uso menos exigente), aunque esto es una decisión de proyecto más que una medida estructural de corrección.
+
+**Comparación con solución oficial:** la solución oficial en PDF no desarrolla la parte teórica (solo resuelve la parte práctica), por lo que no hay contraste directo disponible.
+
+**Referencias:** S08E02 - Estado límite de vibraciones (Eurocódigo 5 - Parte 1.1, ecuaciones 9.12, 9.13, 9.17, 9.18, 9.30, Tabla 9.1 "Floor vibration criteria according to the floor performance level").
+
+---
+
+*(Parte teórica completa. Sigue la Parte práctica en corridas sucesivas.)*

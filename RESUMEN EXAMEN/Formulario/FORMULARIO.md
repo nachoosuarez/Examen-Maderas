@@ -56,3 +56,106 @@ Estructura general esperada (a confirmar coeficientes exactos contra S06E02):
   f_m = 3·F·a / (b·h²)
 
   (equivalente a f_m = M_max/W con M_max=(F/2)·a y W=b·h²/6)
+
+## Flexión simple (ELU)
+
+**Referencia:** S07E01 - Flexión simple y tracción-compresión paralela a la fibra.
+
+**Cuándo aplica:** todo elemento sometido a momento flector (vigas, viguetas, cordones de cerchas, etc.), sin efectos de inestabilidad por vuelco lateral (ver más abajo si corresponde comprobarlos aparte).
+
+σ_m,d ≤ f_m,d, con σ_m,d = M_d/W (W = módulo resistente elástico de la sección) y f_m,d según la fórmula general de resistencia (f_k=f_m,k, con k_h si aplica).
+
+Para vigueta biapoyada con carga uniformemente distribuida q: M_max = q·l²/8 (a media luz).
+
+## Cortante (ELU)
+
+**Referencia:** S07E02 - Cortante, torsión y tracción-compresión perpendicular a la fibra.
+
+**Cuándo aplica:** todo elemento flectado con esfuerzo cortante; se evalúa normalmente a una distancia igual al canto h desde el apoyo (no en el propio apoyo).
+
+τ_d ≤ f_v,d = k_mod·(f_v,k/γ_M)
+
+**Condición específica — piezas con entalladura en los apoyos:** la resistencia a cortante se reduce con un factor k_v<1 (función de la geometría de la entalladura); no usar la comprobación de sección plena en ese caso.
+
+## Aplastamiento (compresión perpendicular a la fibra en apoyos, ELU)
+
+**Referencia:** S07E02, p.~35-49.
+
+**Cuándo aplica:** en la zona de apoyo de cualquier viga/vigueta, donde la reacción se transmite por una superficie de contacto reducida.
+
+σ_c,90,d ≤ k_mat·k_c,90·f_c,90,d, con k_c,90·f_c,90,d = k_c,90·k_mod·(f_c,90,k/γ_M)
+
+- **k_c,90:** factor de difusión de tensiones de compresión perpendicular (tiene en cuenta cómo se distribuye la tensión de compresión bajo la superficie de apoyo, mayor que 1 en ciertas condiciones geométricas).
+- **k_mat:** factor adicional según el material (a confirmar valor exacto cuando se resuelva una parte práctica que lo requiera).
+
+## Vuelco lateral en vigas flexionadas (inestabilidad, ELU)
+
+**Referencia:** S07E05 - Inestabilidad en vigas flexionadas, p.15-16.
+
+**Cuándo aplica:** vigas/viguetas sometidas a flexión, cuyo borde comprimido pueda desplazarse lateralmente (pandeo lateral-torsional).
+
+σ_m,y,d ≤ k_m·f_m,d
+
+- **k_m = 1.0** si el desplazamiento lateral del borde comprimido está impedido a lo largo de toda la longitud del elemento (p.ej. entablonado de piso clavado al borde superior de viguetas de entrepiso) → la verificación queda automáticamente satisfecha.
+- En caso contrario, calcular la esbeltez relativa a flexión λ_rel,m y obtener k_m<1 mediante:
+
+  k_m = 1/(φ_m+√(φ_m²−λ_rel,m²)), con φ_m=0.5·[1+β_θ+β_m·(λ_rel,m−0.55)+λ_rel,m²]
+
+  (β_θ: factor de imperfección por torsión; β_m: factor de imperfección por alabeo; valores de tabla — pendiente de completar cuando se use en una parte práctica).
+- La verificación de pandeo lateral-torsional solo debe realizarse si la esbeltez relativa supera un umbral (λ_c,z,rel²/2 + λ_m,rel⁴ > 0.3, aprox.); por debajo, no gobierna.
+
+## Estado límite de deflexiones
+
+**Referencia:** S08E01 - Estado límite de deflexiones (EC5 cap.7, Tabla 7.2; CTE 4.3.3.1).
+
+**Componentes (EC5):**
+- w_inst (combinación característica: ΣG_k,j + Q_k,1 + Σψ₀,i·Q_k,i)
+- w_creep,G = w_inst,G·k_def
+- w_creep,Q1 = w_inst,Q1·ψ₂·k_def
+- w_creep,Qi = w_inst,Qi·(ψ₀,i·k_def "efecto de simultaneidad" — ver desarrollo detallado en S08E01 al aplicarlo)
+- w_fin,G = w_inst,G·(1+k_def)
+- w_fin,Q1 = w_inst,Q1·(1+ψ₂·k_def)
+- w_fin,Qi = w_inst,Qi·(ψ₀,i+ψ₂·k_def)
+- w_fin = w_fin,G + w_fin,Q1 + Σw_fin,Qi
+- w_net,fin = w_fin − w_c (w_c: contraflecha de fabricación, si existe, típ. 1.35-1.45·w_inst,G)
+
+**Deformación instantánea de viga biapoyada** (incluye corrección por cortante, relevante en madera por E/G≈16):
+- Carga puntual P a media luz: w_inst = (P·l³)/(48·E·I)·[1+(6/5)·(E/G)·(h/l)²]
+- Carga uniforme q: w_inst = (5·q·l⁴)/(384·E·I)·[1+(24/25)·(E/G)·(h/l)²]
+
+**Valores límite (EC5, Tabla 7.2, vigas sobre dos apoyos, rango recomendado — el anexo nacional fija el valor exacto):**
+| | w_inst | w_net,fin | w_fin |
+|---|---|---|---|
+| Vigas sobre dos apoyos | l/300 a l/500 | l/250 a l/350 | l/150 a l/300 |
+| Voladizos | l/150 a l/250 | l/125 a l/175 | l/75 a l/150 |
+
+**Valores límite (CTE / anexo nacional, criterios independientes):**
+- Integridad: flecha activa (tras puesta en obra, comb. característica) < 1/500 (tabiques frágiles), 1/400 (tabiques ordinarios), 1/300 (resto).
+- Confort: flecha (solo corta duración, comb. característica) < 1/350.
+- Apariencia: flecha (comb. cuasi-permanente) < 1/300.
+
+## Estado límite de vibraciones en entrepisos
+
+**Referencia:** S08E02 - Estado límite de vibraciones (Eurocódigo 5 - Parte 1.1, ecs. 9.12, 9.13, 9.17, 9.18, 9.30, Tabla 9.1).
+
+**Cuándo aplica:** entrepisos de madera (no cubiertas), verificación de confort ante excitación por pasos.
+
+1. **Frecuencia fundamental:** f₁ = k_e,1·k_e,2·(π/2l²)·√((EI)_L/m) ≥ 4.5 Hz (todos los niveles de desempeño)
+   - k_e,2 = √(1+(l/b)⁴·(EI)_T/(EI)_L) (=1.0 si es entrepiso de un solo sentido de trabajo)
+   - k_e,1 = 1.0 si es un único vano (valor de tabla si es doble vano sobre apoyos rígidos)
+
+2. **Rigidez:** w_1kN = F·l³/(48·(EI)_L·b_ef) ≤ w_lim, con F=1 kN y b_ef=mín{0.95·l·((EI)_T/(EI)_L)^0.25 ; b}
+   - w_lim: según ec. 9.30 y Tabla 9.1 (w_lim=w_lim,max si w_lim,max≤0.5 mm; si no, w_lim=máx(150·R/l, w_lim,max))
+
+3. **Aceleración** (solo si f₁<f_1,lim=máx(4·f_w; 8 Hz niveles I-V; 7 Hz nivel VI)): a_rms ≤ 0.005·R m/s²
+   - f_w: frecuencia de pasos — 1.5 Hz residencial; 2.0 Hz otros usos <10 m libres; 2.5 Hz otros usos >10 m libres
+
+4. **Velocidad** (todos los entrepisos): v_rms ≤ 0.0001·R m/s
+
+**Tabla 9.1 — criterios por nivel de desempeño (I a VI):**
+| Nivel de desempeño | I | II | III | IV | V | VI |
+|---|---|---|---|---|---|---|
+| Factor de respuesta R | 4 | 8 | 12 | 24 | 36 | 48 |
+| w_lim,max (mm) | 0.25 | 0.5 | 1.0 | 1.5 | 2.0 | (ídem col. IV-V, ver tabla) |
+
+Ver tabla completa (incluye f₁,lim=7 Hz para nivel VI vs. 8 Hz para I-V) en `TABLAS.md`.

@@ -60,3 +60,39 @@ Asignación a clase resistente EN 338 (correlación UNIT/CETEMAS, S03E01 p.67): 
 | Arista faltante | ≤ (1/4)h | ≤ (1/3)h |
 
 Nota: en fisuras pasantes, en los extremos el largo no debe ser mayor que 2 veces el ancho de la tabla.
+
+## Eurocódigo 5 - Parte 1.1 — Tabla 9.1: criterios de vibración de entrepisos según nivel de desempeño
+
+**Referencia:** S08E02 - Estado límite de vibraciones, p.49/53 (ecuación 9.30 y Tabla 9.1).
+
+| Criterio | I | II | III | IV | V | VI |
+|---|---|---|---|---|---|---|
+| Factor de respuesta R | 4 | 8 | 12 | 24 | 36 | 48 |
+| Límite superior de deformación w_lim,max (mm) | 0.25 | 0.5 | 1.0 | 1.5 | 2.0 | 2.0 |
+| Criterio de rigidez (todos los entrepisos) | w_1kN ≤ w_lim | | | | | |
+| Criterio de frecuencia (todos los entrepisos) | f₁ ≥ 4.5 Hz | | | | | |
+| Criterio de aceleración (solo si f₁<f₁,lim) | a_rms ≤ 0.005·R m/s² | | | | | |
+| Criterio de velocidad (todos los entrepisos) | v_rms ≤ 0.0001·R m/s | | | | | |
+
+w_lim (ec. 9.30): w_lim=w_lim,max si w_lim,max≤0.5 mm; si w_lim,max>0.5 mm, w_lim=máx(150·R/l, w_lim,max) [l en m].
+
+f₁,lim = máx(4·f_w ; 8 Hz para niveles de desempeño I a V ; 7 Hz para el nivel de desempeño VI), con f_w = frecuencia de pasos de las personas: 1.5 Hz (zonas residenciales), 2.0 Hz (otros usos, <10 m libres), 2.5 Hz (otros usos, >10 m libres).
+
+## Eurocódigo 0 — Tabla A.1.1: factores de combinación ψ para edificios (por categoría de uso)
+
+**Referencia:** S08E01 - Estado límite de deflexiones, p.24 (Eurocódigo 0, Tabla A.1.1).
+
+| Acción | ψ₀ | ψ₁ | ψ₂ |
+|---|---|---|---|
+| Sobrecarga categoría A (residencial/doméstico) | 0.7 | 0.5 | 0.3 |
+| Sobrecarga categoría B (oficinas) | 0.7 | 0.5 | 0.3 |
+| Sobrecarga categoría C (zonas de reunión) | 0.7 | 0.7 | 0.6 |
+| Sobrecarga categoría D (zonas comerciales) | 0.7 | 0.7 | 0.6 |
+| Sobrecarga categoría E (almacenamiento) | 1.0 | 0.9 | 0.8 |
+| Sobrecarga categoría F (tráfico, veh. ≤30 kN) | 0.7 | 0.7 | 0.6 |
+| Sobrecarga categoría G (tráfico, 30-160 kN) | 0.7 | 0.5 | 0.3 |
+| Sobrecarga categoría H (cubiertas) | 0 | 0 | 0 |
+| Nieve (resto de estados CEN, H≤1000m) | 0.5 | 0.2 | 0 |
+| Viento en edificios | 0.6 | 0.2 | 0 |
+
+Nota: el examen EM 2026-03 da valores explícitos de ψ para la sobrecarga de uso (ψ₀=0.7, ψ₁=0.5, ψ₂=0.3 → coherente con categoría A/B) y para el viento (ψ₀=0.4, ψ₁=0.2, ψ₂=0 → distintos de la tabla EC0 genérica de arriba, se usan los del enunciado por ser específicos del ejercicio).
