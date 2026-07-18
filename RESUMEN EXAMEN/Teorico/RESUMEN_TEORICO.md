@@ -8,6 +8,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 |---|---|---|
 | Proceso de obtención de madera aserrada y clasificación visual UNIT 1261 | 1 | EM 2026-03 (P1) |
 | Clasificación visual vs. clasificación mecánica | 1 | EM 2026-03 (P2) |
+| Ensayo de flexión en 4 puntos (EN 408): E₀ local/global y f_m | 1 | EM 2026-03 (P3) |
 
 ---
 
@@ -77,3 +78,26 @@ Ambos procedimientos son formas de **clasificación estructural**: el paso poste
 | Automatización | Manual | En línea de producción |
 
 **Formulario asociado:** ninguna fórmula de verificación específica; ver `FORMULARIO.md` §"Comprobación de resistencia (formato general)" para el uso posterior de la clase resistente asignada (f_k) en el cálculo.
+
+---
+
+## 3. Ensayo de flexión en 4 puntos (EN 408) — determinación de E₀ y f_m
+
+**Referencias:** S03E02 (madera aserrada 2, p.7-9, 15-28), EN 408, EN 384/EN 14358.
+
+Ensayo normalizado (EN 408) para obtener, sobre la misma probeta, la **rigidez** (E₀, módulo de elasticidad longitudinal en flexión) y la **resistencia a flexión** (f_m) — dos de las tres propiedades básicas del ensayo inicial de tipo (junto con la densidad) que alimentan el cálculo de valores característicos (EN 384/EN 14358) y la asignación de clase resistente (EN 338).
+
+### Esquema de carga
+Probeta apoyada sobre dos apoyos separados una luz **l = 18h±3h**, con dos cargas puntuales F/2 simétricas a **a = 6h±1.5h** de cada apoyo, dejando un tramo central de **6h**. En ese tramo central el cortante es nulo (V=0) y el momento es constante y máximo → zona de **flexión pura**, clave del ensayo de 4 puntos (a diferencia del de 3 puntos) porque permite medir deformación sin la contaminación de la deformación por cortante.
+
+### Variantes
+1. **E_m,l (módulo local, "método de la percha"):** deformación medida solo en el tramo central de flexión pura, base de medición l₁=5h:
+   `E_m,l = a·l₁²·(F₂−F₁) / (16·I·(w₂−w₁))`, con I=b·h³/12.
+2. **E_m,g (módulo global, "método general"):** deformación medida en el centro de la luz total, incluye corrección por cortante vía G (G medido, o G=650 N/mm² coníferas → converge a local, o G=∞ → global sin corregir, o G=E/16):
+   `E_m,g = (3al²−4a³) / [2bh³·(2(w₂−w₁)/(F₂−F₁) − 6a/(5Gbh))]`.
+3. **f_m (resistencia a flexión, destructivo):** carga hasta rotura, con carga máxima F:
+   `f_m = 3·F·a / (b·h²)`.
+4. Orientación de carga: de canto (*edgewise*, la habitual estructural) vs. de plano (*flatwise*).
+5. Secuencia combinada: primero ciclos elásticos no destructivos (E₀), luego carga hasta rotura (f_m) sobre la misma probeta.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Ensayo de flexión en 4 puntos (EN 408)".

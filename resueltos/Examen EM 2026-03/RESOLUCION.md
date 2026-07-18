@@ -122,4 +122,49 @@ Nota: el enunciado da γ_inf = 0.8 para la carga permanente (coeficiente parcial
 
 ---
 
+### Pregunta 3 (5 puntos)
+
+**Enunciado:** "Como parte del proceso de caracterización estructural se realizan ensayos de flexión en cuatro puntos. Describa el ensayo, su objetivo y las principales variantes posibles."
+
+**Concepto:** el ensayo de flexión en cuatro puntos es el ensayo normalizado (**EN 408**, "Estructuras de madera. Madera aserrada y madera laminada encolada para uso estructural. Determinación de algunas propiedades físicas y mecánicas y de la densidad") con el que se obtienen, sobre una misma probeta y en un mismo montaje, tanto la **rigidez** (módulo de elasticidad longitudinal en flexión, E₀) como la **resistencia a flexión** (f_m) de una pieza de madera aserrada o laminada encolada, dos de las tres propiedades mecánicas básicas exigidas por el ensayo inicial de tipo junto con la densidad (S03E02 p.9: "Ensayos mínimos para determinar las propiedades mecánicas básicas" → E₀,est, f_m, densidad). Es el ensayo base de la **caracterización estructural** (determinación de valores característicos, EN 384/EN 14358) que alimenta tanto la asignación de clases resistentes (EN 338) como la calibración de las máquinas de clasificación mecánica (EN 14081-2, ver Pregunta 2).
+
+**Desarrollo — Esquema del ensayo (S03E02, p.16):**
+
+La probeta, de sección b×h, se apoya sobre dos apoyos simples separados una luz total **l = 18h ± 3h**, y se le aplican dos cargas puntuales iguales F/2, simétricas respecto del centro de la luz, ubicadas a una distancia **a = 6h ± 1.5h** desde cada apoyo. Entre ambos puntos de carga queda un tramo central de longitud **6h**. Además, la probeta debe volar más de h/2 más allá de cada apoyo.
+
+- En los dos tramos extremos (apoyo–carga), la pieza está sometida a **flexión + cortante** simultáneos (esfuerzo cortante V=F/2 constante, momento flector creciente linealmente).
+- En el tramo central (entre las dos cargas), el cortante es **nulo** (V=0) y el momento flector es **constante** e igual al máximo, M = (F/2)·a: es una zona de **flexión pura**. Esta es la razón de ser del ensayo de 4 puntos frente a uno de 3 puntos (carga puntual centrada): permite medir la deformación en una zona libre del efecto del cortante, para obtener un módulo de elasticidad "puro" (sin la contaminación de la deformación por cortante).
+
+**Objetivo:** determinar, sobre la misma probeta y sin necesidad de dos ensayos distintos, (i) el **módulo de elasticidad longitudinal en flexión E₀** (por vía no destructiva, dentro del rango elástico, midiendo deformaciones para niveles de carga bajos) y, a continuación, (ii) la **resistencia a flexión f_m** (llevando la misma probeta hasta rotura). Estos valores, junto con la densidad, constituyen los datos de entrada del cálculo estadístico de valores característicos (percentil 5%, EN 384/EN 14358) para asignar la clase resistente (EN 338) o para calibrar una máquina de clasificación mecánica (EN 14081-2).
+
+**Principales variantes del ensayo (S03E02 p.20-27):**
+
+1. **Determinación del módulo de elasticidad local — "método de la percha" (E_m,l):** se mide la deformación únicamente dentro del tramo central de flexión pura, con un dispositivo tipo "percha" apoyado en dos puntos separados **l₁ = 5h**, que aísla la medición del efecto de la deformación por cortante de los tramos extremos:
+
+   E_m,l = a·l₁²·(F₂−F₁) / (16·I·(w₂−w₁))
+
+   con I = b·h³/12 (momento de inercia de la sección), y (F₂−F₁)/(w₂−w₁) la pendiente de la recta fuerza-deformación en el tramo elástico (dos niveles de carga F₁, F₂ dentro del rango elástico, con sus deformaciones asociadas w₁, w₂).
+
+2. **Determinación del módulo de elasticidad global — "método general" (E_m,g):** se mide la deformación en el centro de la luz total (flecha bajo la carga), incluyendo por tanto el aporte de la deformación por cortante de los tramos extremos, que se corrige mediante el módulo de elasticidad transversal G:
+
+   E_m,g = (3·a·l² − 4·a³) / [2·b·h³·(2·(w₂−w₁)/(F₂−F₁) − 6a/(5·G·b·h))]
+
+   El valor de G puede: (a) obtenerse de un ensayo específico (método de la luz única o ensayo de torsión); (b) tomarse G=650 N/mm² para coníferas (con lo que el resultado converge al E_m,l "local"); (c) tomarse G=∞ (despreciando la deformación por cortante, con lo que el resultado es el E_m,g "global" sin corregir); o (d) tomarse G=E/16 (relación aproximada habitual).
+
+3. **Determinación de la resistencia a flexión (f_m), destructiva:** continuando el ensayo hasta la rotura de la probeta, se registra la carga máxima F alcanzada y se calcula:
+
+   f_m = 3·F·a / (b·h²)
+
+   (fórmula derivada de f_m = M_max/W, con M_max=(F/2)·a el momento en el tramo central y W=b·h²/6 el módulo resistente elástico de la sección).
+
+4. **Orientación de la carga (canto/plano):** el ensayo se realiza habitualmente cargando la pieza de canto (*edgewise*), reproduciendo la disposición estructural real de vigas/viguetas; existe la variante de flexión de plano (*flatwise*) para otros usos (p.ej. tableros o piezas que trabajan apoyadas sobre su cara ancha).
+
+5. **Secuencia no destructiva + destructiva combinada:** en la práctica de caracterización, la misma probeta se ensaya primero en el rango elástico (ciclos de carga-descarga por debajo del límite proporcional) para obtener E₀ de forma no destructiva, y luego se continúa cargando hasta rotura para obtener f_m — maximizando la información obtenida de cada probeta ensayada, dato relevante también para la calibración de máquinas de clasificación mecánica (Pregunta 2), que replican este mismo principio (medición no destructiva de un indicador de rigidez) de forma continua sobre piezas completas en producción.
+
+**Comparación con solución oficial:** la solución oficial en PDF no desarrolla la parte teórica (solo resuelve la parte práctica), por lo que no hay contraste directo disponible.
+
+**Referencias:** S03E02 - Madera aserrada 2 (p.7-9 ensayos mínimos de caracterización; p.15-27 ensayo de flexión en 4 puntos, esquema de carga, método local "de la percha" E_m,l, método general E_m,g y determinación de G; p.28 resistencia a flexión f_m=3Fa/bh²); EN 408 "Determinación de algunas propiedades físicas y mecánicas"; EN 384/EN 14358 (cálculo de valores característicos); EN 338 (clases resistentes).
+
+---
+
 *(Próximas preguntas y partes se agregarán en corridas sucesivas.)*
