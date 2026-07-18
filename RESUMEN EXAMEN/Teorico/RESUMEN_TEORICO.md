@@ -7,6 +7,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Tema | Veces preguntado | Exámenes |
 |---|---|---|
 | Proceso de obtención de madera aserrada y clasificación visual UNIT 1261 | 1 | EM 2026-03 (P1) |
+| Clasificación visual vs. clasificación mecánica | 1 | EM 2026-03 (P2) |
 
 ---
 
@@ -34,8 +35,45 @@ Ver tabla completa de valores en `RESUMEN EXAMEN/Formulario/TABLAS.md`. Resumen 
 - **EC1**: calidad superior (límites más estrictos). Vía asignación EN 1912/correlación UNIT, EC1 con f_m,k=15.52 MPa se asigna a la clase resistente **C14** de EN 338:2010 (f_m,k=14 MPa exigido).
 - **EC0**: calidad inferior (límites más laxos, p.ej. d≤(2/3)h en nudos de cara vs. d≤(1/4)h en EC1); f_m,k=11.01 MPa.
 
-### Clasificación visual vs. clasificación mecánica (ver también norma de asignación EN 1912, EN 338, EN 14081-1/-2)
-- **Visual**: un operario mide/observa singularidades (nudos, desviación de fibra, fisuras, deformaciones, alteraciones biológicas) y las compara contra límites tabulados de una norma de clasificación visual (p.ej. UNIT 1261). Es indirecta: no mide resistencia, sino defectos correlacionados estadísticamente con la resistencia.
-- **Mecánica**: se mide de forma no destructiva un parámetro físico correlacionado con la resistencia —típicamente el módulo de elasticidad local, mediante flexión continua bajo un rodillo de carga (*load roller*) que mide la deflexión pieza a pieza (máquinas de clasificación continua), o velocidad de propagación de onda/ultrasonido (E_din = ρ·v²)— y se asigna una clase resistente según los límites de EN 14081-2. Permite mayor rendimiento (aprovechamiento) porque discrimina mejor la resistencia real de cada pieza que la sola inspección visual, aunque requiere calibración estadística (ensayo inicial de tipo) para cada combinación máquina-especie-procedencia.
+### Clasificación visual vs. clasificación mecánica
+Ver desarrollo completo en el tema 2 (§2 más abajo).
 
 **Formulario asociado:** fórmula general de verificación de resistencia — ver `FORMULARIO.md` §"Comprobación de resistencia (formato general)".
+
+---
+
+## 2. Clasificación visual vs. clasificación mecánica de la madera estructural
+
+**Referencias:** S03E01 (madera aserrada 1, p.41-49), S03E02 (madera aserrada 2, p.20-27), EN 14081-1, EN 14081-2:2010+A1:2013, EN 408, EN 384.
+
+Ambos procedimientos son formas de **clasificación estructural**: el paso posterior a la caracterización del material (ensayo inicial de tipo) en el que cada pieza de aserradero se asigna a una clase resistente en control de calidad de producción. La diferencia de fondo está en qué variable se mide y cómo se correlaciona con la resistencia.
+
+### Clasificación visual
+- **Norma marco:** EN 14081-1 + norma nacional de clasificación visual (en Uruguay, **UNIT 1261:2018** para pino taeda/elliottii; equivalentes: UNE 56544 España, DIN 4074 Alemania, NLGA Canadá, ASTM D245 EEUU, NCh 1207 Chile, IRAM 9670 Argentina).
+- **Procedimiento:** inspección pieza a pieza de singularidades (nudos, desviación de fibra, fisuras, deformaciones, alteraciones biológicas) comparadas contra límites tabulados.
+- **Correlación:** indirecta y conservadora — el defecto observado se correlaciona estadísticamente con la resistencia, pero no la mide.
+- **Rendimiento (aprovechamiento):** menor, porque no discrimina la resistencia real dentro de una misma calidad visual.
+- **Ventajas:** simple, económica, sin inversión en equipos.
+
+### Clasificación mecánica
+- **Norma marco:** **EN 14081-2:2010+A1:2013** (requisitos complementarios de ensayo inicial de tipo para clasificación mecánica).
+- **Procedimiento:** medición no destructiva y en continuo de un parámetro físico correlacionado con la resistencia, típicamente el **módulo de elasticidad**, mediante:
+  - **Flexión continua bajo rodillo de carga** (*load roller*): mide fuerza/deflexión a lo largo de toda la pieza (fundamento análogo al ensayo estático de EN 408, S03E02 p.20-27 — método local "de la percha", E₀,l, o método general, E₀,g).
+  - **Velocidad de propagación de onda** (vibración/ultrasonido): E_din = ρ·v².
+- **Calibración obligatoria:** ensayo inicial de tipo por combinación **máquina + especie + procedencia**, contra ensayos destructivos (EN 408/EN 384), más control de producción continuo (cartas de control).
+- **Correlación:** más directa que la visual (mide una propiedad mecánica real de la pieza), aunque también corregida estadísticamente (percentil 5%, EN 384/EN 14358).
+- **Rendimiento:** mayor, porque discrimina mejor la resistencia real pieza a pieza — permite asignar a clases resistentes más altas piezas que la visual relegaría a calidad inferior.
+- **Desventajas:** requiere inversión en equipos, calibración estadística inicial (destructiva) y control de producción continuo.
+
+### Tabla comparativa
+| Aspecto | Visual | Mecánica |
+|---|---|---|
+| Parámetro medido | Defectos observables | Parámetro físico no destructivo (típ. MOE) |
+| Correlación con resistencia | Indirecta, estadística | Más directa (propiedad mecánica real) |
+| Norma marco | EN 14081-1 + norma visual nacional | EN 14081-2 |
+| Calibración | Fijada una vez por especie/procedencia | Por combinación máquina+especie+procedencia + control continuo |
+| Rendimiento/aprovechamiento | Menor | Mayor |
+| Costo/inversión | Bajo | Alto |
+| Automatización | Manual | En línea de producción |
+
+**Formulario asociado:** ninguna fórmula de verificación específica; ver `FORMULARIO.md` §"Comprobación de resistencia (formato general)" para el uso posterior de la clase resistente asignada (f_k) en el cálculo.

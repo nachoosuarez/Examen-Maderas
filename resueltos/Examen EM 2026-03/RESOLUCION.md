@@ -79,4 +79,47 @@ Nota: el enunciado da γ_inf = 0.8 para la carga permanente (coeficiente parcial
 
 ---
 
+### Pregunta 2 (5 puntos)
+
+**Enunciado:** "Para maximizar el rendimiento y ampliar los criterios de aprovechamiento, el aserradero decide prescindir de la clasificación visual según UNIT 1261 y adoptar un procedimiento propio de clasificación estructural. Explique las diferencias entre la clasificación visual y la clasificación mecánica de la madera."
+
+**Concepto:** ambos procedimientos son formas de *clasificación estructural* — el paso, posterior a la caracterización del material (ensayo inicial de tipo), en el que cada pieza de un aserradero se asigna a una clase resistente para su comercialización (control de calidad, S03E01 p.41). La diferencia de fondo está en **qué variable se mide y cómo se correlaciona con la resistencia**: la clasificación visual estima la resistencia de forma *indirecta*, a partir de defectos observables correlacionados estadísticamente con ella; la clasificación mecánica estima la resistencia a partir de un *parámetro físico no destructivo* (típicamente el módulo de elasticidad) medido pieza a pieza, con una correlación estadística más directa y potente (S03E01 p.42, esquema "3. Clasificación estructural: i. Visual / ii. Mecánica").
+
+**Desarrollo — Clasificación visual:**
+
+- **Norma marco:** EN 14081-1 (exigencias generales de clasificación resistente de madera estructural de sección rectangular) junto con la norma nacional de clasificación visual — en Uruguay, **UNIT 1261:2018** para pino taeda/elliottii (S03E01 p.42-45; existen equivalentes en otros países: UNE 56544 en España, DIN 4074 en Alemania, NLGA en Canadá, etc., S03E01 p.45).
+- **Procedimiento:** un operario mide/observa a simple vista, pieza por pieza, las singularidades de la madera (diámetro de nudos en cara y canto, desviación de la dirección de fibra, fisuras/rajaduras, deformaciones —curvatura, torcedura, abarquillado—, arista faltante, alteraciones biológicas, bolsas de resina, ancho de anillo) y las compara contra los límites tabulados de la norma visual, asignando la pieza a una calidad visual (p.ej. EC1/EC0 de UNIT 1261).
+- **Naturaleza de la correlación:** es **indirecta y conservadora** — los defectos visuales están correlacionados estadísticamente con la resistencia (un nudo grande reduce la sección resistente neta y genera concentración de tensiones y desviación de fibra alrededor de él), pero no la miden directamente; los límites se fijan de forma conservadora para cubrir la variabilidad dentro de cada calidad.
+- **Rendimiento:** menor **aprovechamiento** (rendimiento en volumen clasificado a clases resistentes altas), porque no discrimina la resistencia real pieza a pieza dentro de una misma calidad visual — dos piezas con nudos de tamaño similar pero de rigidez real distinta reciben la misma calidad.
+- **Ventajas:** procedimiento simple, económico, no requiere inversión en equipos ni calibración estadística previa (más allá del ensayo inicial de tipo con el que se fijó la norma de clasificación visual para la especie/procedencia).
+
+**Desarrollo — Clasificación mecánica:**
+
+- **Norma marco:** **EN 14081-2:2010+A1:2013** — "Estructuras de madera. Madera estructural con sección transversal rectangular clasificada por su resistencia. Parte 2: Clasificación mecánica. Requisitos complementarios para el ensayo inicial de tipo" (S03E01 p.49).
+- **Procedimiento:** se mide de forma no destructiva, pieza por pieza y en continuo (en línea de producción), un parámetro físico correlacionado con la resistencia — típicamente el **módulo de elasticidad** (S03E01 p.49: "los límites, en este caso, incluyen parámetros no destructivos, como el módulo de elasticidad"). Los métodos habituales son:
+  - **Flexión continua bajo carga (rodillo de carga / *load roller*):** la pieza avanza sobre rodillos y un rodillo de carga la flexiona transversalmente en continuo, midiendo la fuerza y la deflexión inducida a lo largo de toda la longitud de la pieza, de donde se obtiene un módulo de elasticidad "de clasificación" pieza a pieza (análogo, en el fundamento físico, al ensayo estático de flexión de EN 408 — S03E02 p.20-27, método de la "percha"/E0,l local y método general/E0,g global).
+  - **Velocidad de propagación de onda (vibración o ultrasonido):** se mide la frecuencia natural de vibración o el tiempo de vuelo de un pulso ultrasónico a lo largo de la pieza, obteniéndose un módulo de elasticidad dinámico E_din = ρ·v², correlacionado con la resistencia y la rigidez estática.
+- **Calibración obligatoria (ensayo inicial de tipo, EN 14081-2):** cada combinación **máquina + especie + procedencia** debe calibrarse estadísticamente contra ensayos destructivos de una muestra representativa (según EN 408/EN 384), estableciendo los ajustes de la máquina (*machine settings*) que garanticen los valores característicos exigidos para cada clase resistente asignada; además requiere control de producción en continuo (cartas de control) para verificar que la máquina se mantiene calibrada.
+- **Naturaleza de la correlación:** más **directa y potente** que la visual, porque el parámetro medido (rigidez) está intrínsecamente ligado a la resistencia de cada pieza individual (no es un indicador indirecto de un defecto, sino una propiedad mecánica real de la pieza), aunque igual requiere corrección estadística (percentil 5%, EN 384/EN 14358) para obtener valores característicos.
+- **Rendimiento:** mayor **aprovechamiento**, porque discrimina mejor la resistencia real pieza a pieza dentro de un mismo lote heterogéneo, permitiendo asignar a clases resistentes más altas piezas que la clasificación visual habría relegado a una calidad inferior (o rechazado) — esto es justamente lo que busca el aserradero del enunciado al "ampliar los criterios de aprovechamiento".
+- **Desventajas:** requiere inversión en equipos de clasificación en línea y en el ensayo inicial de tipo/calibración estadística (destructivo, sobre muestra representativa) para cada combinación máquina-especie-procedencia, y control de producción continuo; no es económicamente viable para volúmenes pequeños o para un solo aserradero sin certificación de organismo de control (EN 14081-1 exige control de fábrica y auditoría externa periódica también para el caso visual, pero la mecánica añade el control de calibración de la máquina).
+
+**Síntesis de las diferencias clave:**
+
+| Aspecto | Clasificación visual | Clasificación mecánica |
+|---|---|---|
+| Parámetro medido | Defectos observables (nudos, fibra, fisuras, deformaciones) | Parámetro físico no destructivo (típ. módulo de elasticidad, por flexión continua o velocidad de onda) |
+| Tipo de correlación con la resistencia | Indirecta, estadística, conservadora | Más directa (propiedad mecánica real de cada pieza), igualmente corregida estadísticamente |
+| Norma marco | EN 14081-1 + norma visual nacional (UNIT 1261 en Uruguay) | EN 14081-2 |
+| Calibración requerida | La de la norma visual (fijada una vez por especie/procedencia) | Ensayo inicial de tipo por combinación máquina+especie+procedencia, más control de producción continuo |
+| Rendimiento/aprovechamiento | Menor | Mayor |
+| Costo/inversión | Bajo | Alto (equipo + calibración + control) |
+| Velocidad/automatización | Manual, pieza a pieza | Automatizable, en línea de producción |
+
+**Comparación con solución oficial:** la solución oficial en PDF no desarrolla la parte teórica (solo resuelve la parte práctica), por lo que no hay contraste directo disponible.
+
+**Referencias:** S03E01 - Madera aserrada 1 (p.41-42 esquema clasificación visual/mecánica, p.45 normas visuales por país, p.49 EN 14081-2 y parámetros no destructivos); S03E02 - Madera aserrada 2 (p.20-27, determinación del módulo de elasticidad por flexión, método local "de la percha" y método general); EN 14081-1, EN 14081-2:2010+A1:2013, EN 408, EN 384.
+
+---
+
 *(Próximas preguntas y partes se agregarán en corridas sucesivas.)*
