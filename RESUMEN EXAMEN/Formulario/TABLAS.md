@@ -101,6 +101,25 @@ f_20 = k_fi·f_k (percentil 20%, valor cercano a la media, usado en el método d
 
 d_char,n = β_n·t (t en min); d_ef = d_char,n + k_0·d_0, con d_0=7 mm, k_0=1 si t≥20 min (k_0=t/20 si t<20 min).
 
+## Uniones tipo clavija — clasificación de placas y geometría mínima
+
+**Referencia:** S09E02 - Cálculo de uniones tipo clavija, p.36, 41.
+
+| Tipo de placa de acero | Condición (t_placa vs. d) | Comportamiento |
+|---|---|---|
+| Delgada | t_placa ≤ 0.5·d | Impide el giro libre del perno; puede formarse rótula plástica |
+| Gruesa | t_placa ≥ d | Permite el giro libre del perno |
+
+| Geometría mínima | Valor |
+|---|---|
+| Holgura perno-agujero | ≤1 mm |
+| Lado/diámetro de arandela | ≥3d |
+| Espesor de arandela | ≥0.3d |
+| Espesor mínimo pieza de madera lateral | ≥30 mm |
+| Espesor mínimo pieza de madera central | ≥40 mm |
+
+**Ejemplo numérico verificado (examen EM 2026-03, Parte c):** perno d=20mm, f_u,k=800 MPa → M_y,Rk≈579 281 N·mm (Ec. 8.30). Placas laterales de acero de 10 mm (t_placa/d=0.5 → placa delgada). f_h,0,k=0.082·(1−0.01·d)·ρ_k (Ec. 8.32): con ρ_k=380 kg/m³ (GL24h) → f_h,k≈24.93 MPa; con ρ_k=290 kg/m³ (C14) → f_h,k≈19.02 MPa.
+
 ## UNIT 1261:2018 — Tabla A.1: valores característicos de calidades visuales EC1/EC0 (pino taeda/elliottii, Uruguay)
 
 **Referencia:** S03E01 - Madera aserrada 1, p.67.

@@ -16,6 +16,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 1 | EM 2026-03 (Parte a) |
 | Flexo-compresión / combinación de esfuerzos | 1 | EM 2026-03 (Parte b) |
 | Comprobación a fuego — método de la sección eficaz | 1 | EM 2026-03 (Parte b) |
+| Uniones tipo clavija con pernos — ecuaciones de Johansen | 1 | EM 2026-03 (Parte c) |
 
 ---
 
@@ -255,3 +256,24 @@ Calcula la capacidad portante de la sección remanente **manteniendo inalteradas
 5. Se aplican las verificaciones de resistencia habituales (flexión, compresión, flexo-compresión...) sobre la sección eficaz, comparando contra f_d,fi.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Comprobación a fuego — método de la sección eficaz (reducida)" y tablas de β_n/k_fi en `TABLAS.md`.
+
+---
+
+## 11. Uniones tipo clavija con pernos — ecuaciones de Johansen
+
+**Referencias:** S09E01 - Tipos de uniones; S09E02 - Cálculo de uniones tipo clavija (p.3-39).
+
+### Concepto
+Un medio de fijación tipo clavija (perno, clavo, tirafondo, pasador) transmite el esfuerzo cortante entre piezas por una combinación de **aplastamiento de la madera** (el conector "presiona" contra la pared del agujero) y, si el conector es lo bastante esbelto respecto a la resistencia al aplastamiento de la madera, por **flexión del propio conector** hasta formar una o dos rótulas plásticas. Johansen (1949) modeló ambos mecanismos de fallo con un comportamiento **rígido-plástico** simplificado (tanto de la madera aplastada como del conector plastificado), obteniendo un conjunto de ecuaciones cerradas —una por cada modo de fallo geométricamente posible— cuya capacidad de carga característica por plano de cortadura es la **mínima** de todas ellas (modo de fallo más desfavorable, el que se activa primero).
+
+Sus dos hipótesis principales: (1) fricción entre piezas mínima (despreciable), y (2) sin fuerzas axiles en el conector — válidas para conectores que trabajan solo a cortante (no aplican a tornillos autorroscantes con capacidad axial significativa combinada, donde además del término de Johansen se suma la contribución del "efecto soga", F_ax,Rk/4, salvo que se indique despreciarlo).
+
+### Variables de entrada
+- **f_h,k** (resistencia al aplastamiento de la madera): depende de la densidad característica ρ_k, el diámetro d del conector y el ángulo de la carga respecto a la fibra (mayor aplastamiento paralelo que perpendicular a la fibra). Simplificación EC5 para d≤30mm: f_h,0,k=0.082·(1−0.01d)·ρ_k.
+- **M_y,Rk** (momento de plastificación del conector): depende de la resistencia a tracción del acero (f_u,k) y del diámetro (d^2.6, exponente empírico que refleja la distribución de tensiones no lineal en la sección circular del perno al plastificar). M_y,Rk=0.3·f_u,k·d^2.6.
+- **Geometría de la unión:** espesores de las piezas de madera, tipo de placa metálica (delgada/gruesa según t_placa/d — la placa delgada permite giro más libre del conector cerca de su superficie, favoreciendo la formación de rótula plástica antes que en una placa gruesa, que restringe ese giro y tiende más al aplastamiento puro).
+
+### Por qué gobierna el mínimo entre "aplastamiento puro" y "plastificación del perno"
+El primer término de cada fórmula de Johansen (0.5·f_h,k·t·d en doble cortadura con placas laterales) representa la capacidad si la madera se aplasta sin que el perno llegue a plastificarse (perno muy rígido/grueso respecto a la resistencia de la madera). El segundo término (con M_y,Rk) representa la capacidad si el perno plastifica antes de agotar la resistencia al aplastamiento de la madera (perno esbelto respecto a la madera). Cuál gobierna depende de la relación entre la resistencia al aplastamiento de la madera y la resistencia/rigidez del acero del conector para ese diámetro — por eso hay que calcular ambos y tomar el menor. Ver desarrollo numérico completo (piezas de distinta clase resistente conectadas con el mismo perno, cada una con su propio f_h,k y por tanto su propio modo de fallo gobernante) en `resueltos/Examen EM 2026-03/RESOLUCION.md`, Parte c.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Uniones tipo clavija con pernos — ecuaciones de Johansen (EC5, cap. 8)".

@@ -106,6 +106,58 @@ A_ef = b_ef·h_ef ; W_ef = b_ef·h_ef²/6 (flexión respecto al eje fuerte)
 
 **5. Verificación:** con las tensiones de cálculo (σ_c,0,d=N_d/A_ef, σ_m,d=M_d/W_ef, etc.) sobre la sección eficaz, se aplican las mismas comprobaciones de resistencia (flexión, compresión, flexo-compresión...) que a temperatura ambiente, pero comparando contra f_d,fi en vez de f_d, y usando A_ef/W_ef en vez de A/W.
 
+## Uniones tipo clavija con pernos — ecuaciones de Johansen (EC5, cap. 8)
+
+**Referencia:** S09E01 - Tipos de uniones (generalidades); S09E02 - Cálculo de uniones tipo clavija, p.3-39.
+
+**Cuándo aplica:** uniones mecánicas con medios de fijación tipo clavija (pernos, clavos, tirafondos, pasadores) sometidos a esfuerzo cortante (perpendicular a su eje), entre piezas de madera-madera o madera-acero. Las ecuaciones de Johansen (1949) dan la capacidad de carga por plano de cortadura y por medio de fijación, considerando los posibles modos de fallo (aplastamiento de la madera únicamente, o aplastamiento + formación de una o dos rótulas plásticas en el medio de fijación), asumiendo comportamiento rígido-plástico tanto de la madera aplastada como del acero del conector. No considera fricción entre piezas ni fuerzas axiles en el conector (solo cortante puro).
+
+### 1. Resistencia al aplastamiento de la madera (f_h,k)
+
+**Simplificación EC5** (válida para pernos de hasta d≤30 mm), a partir de la densidad característica ρ_k y el diámetro d (Ec. 8.32):
+
+f_h,0,k = 0.082·(1−0.01·d)·ρ_k [N/mm², con ρ_k en kg/m³, d en mm] — resistencia al aplastamiento **paralelo** a la fibra.
+
+Para un ángulo α entre la carga y la fibra (Ec. 8.31): f_h,α,k = f_h,0,k / (k_90·sen²α + cos²α), con k_90 = 1.35+0.015d (coníferas), 1.30+0.015d (LVL), 0.90+0.015d (frondosas) (Ec. 8.33).
+
+### 2. Momento de plastificación característico del perno (Ec. 8.30)
+
+M_y,Rk = 0.3·f_u,k·d^2.6 [N·mm, con f_u,k en N/mm² (resistencia a tracción característica del acero del perno), d en mm]
+
+### 3. Capacidad de carga por plano de cortadura — uniones madera-acero, doble cortadura, placas de acero laterales (madera central), S09E02 p.39
+
+**Clasificación de la placa** (según su espesor t_placa relativo al diámetro d del perno, S09E02 p.36):
+- **Placa delgada:** t_placa ≤ 0.5·d — impide el giro libre del perno (funciona como empotramiento parcial), puede formarse una rótula plástica en el perno.
+- **Placa gruesa:** t_placa ≥ d — permite el giro libre del perno.
+- (Para 0.5d<t_placa<d se interpola entre ambos casos, EC5.)
+
+Con f_h,k=f_h,2,k (resistencia al aplastamiento de la pieza de madera **central**, de espesor t=t_2) y F_ax,Rk=capacidad de carga al arranque (efecto soga, se desprecia si el enunciado lo indica):
+
+**Placa delgada** (Ec. 8.12): F_v,Rk = mín{ 0.5·f_h,2,k·t_2·d ; 1.15·√(2·M_y,Rk·f_h,2,k·d) + F_ax,Rk/4 }
+
+**Placa gruesa** (Ec. 8.13): F_v,Rk = mín{ 0.5·f_h,2,k·t_2·d ; 2.3·√(M_y,Rk·f_h,2,k·d) + F_ax,Rk/4 }
+
+El primer término de cada mínimo (0.5·f_h,2,k·t_2·d) corresponde al fallo por **aplastamiento puro** de la madera (sin plastificación del perno); el segundo, a la teoría de plastificación de Johansen con formación de rótula(s) plásticas — gobierna el menor de los dos (modo de fallo más desfavorable).
+
+### 4. Resistencia y verificación de diseño
+
+F_v,Rd = k_mod·F_v,Rk/γ_M (γ_M=1.3, uniones — ver `TABLAS.md`)
+
+N_Rd (por perno) = n_planos_cortadura·F_v,Rd (n_planos=2 en doble cortadura)
+
+**Número de conectores necesario:** n = techo(N_Ed/N_Rd) (redondeo hacia arriba), salvo que se pida considerar el **número efectivo de conectores** (n_ef<n, por reparto no uniforme de carga entre conectores alineados en la dirección de la fuerza — no usado si el enunciado indica despreciarlo, como en el examen EM 2026-03).
+
+### 5. Geometría de la unión (S09E02 p.41)
+
+- Holgura perno-agujero: hasta 1 mm.
+- Arandelas: lado/diámetro ≥3d; espesor ≥0.3d.
+- Espesor mínimo de piezas de madera: ≥30 mm (piezas laterales), ≥40 mm (pieza central).
+- Distancias mínimas a bordes/testas (a_1, a_2, a_3,t, a_4,c, a_4,t): dependen del ángulo de la fuerza respecto a la fibra y del diámetro d — ver ejemplo numérico S09E02 p.34.
+
+### 6. Deslizamiento de la unión (ELS, no usado aún en un examen resuelto)
+
+k_ser = ρ_mean^1.5·d/23 (N/mm, madera-madera/madera-tablero, EC5); deslizamiento instantáneo u_inst=F/k_ser por hipótesis de carga; deslizamiento diferido u_creep=u_inst,G·(1+k_def)+u_inst,Q1·(1+ψ_2·k_def)+... (análogo al esquema de w_fin de deflexiones).
+
 ## Ensayo de flexión en 4 puntos (EN 408)
 
 **Referencia:** S03E02 - Madera aserrada 2, p.15-28.

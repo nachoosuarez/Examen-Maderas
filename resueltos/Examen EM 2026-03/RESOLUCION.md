@@ -452,4 +452,75 @@ con exponente **p=2** para secciones rectangulares (S07E06, p.11: "p=exponente q
 
 **Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación accidental, valor frecuente ψ_1 para la acción principal y cuasi-permanente ψ_2 para las concomitantes); S07E06 - Combinación de esfuerzos (p.10-11, fórmula de flexo-compresión sin inestabilidad, exponente p=2 para secciones rectangulares, k_red); S07E08 - Comprobación a fuego (p.25-32 carbonización ficticia d_char,n=β_n·t; p.47-49 profundidad eficaz d_ef=d_char,n+k_0·d_0 con d_0=7mm; p.43-44 tabla k_fi y fórmula f_d,fi=k_mod,fi·k_fi·f_k/γ_M,fi con γ_M,fi=1.0); EN 14080 (GL24h).
 
-*(Parte b completa. Sigue Parte c en corridas sucesivas. ESTADO: EN CURSO)*
+*(Parte b completa.)*
+
+---
+
+### Parte c (19 puntos)
+
+**Enunciado:** "La unión entre ambos cordones inferiores y el montante central se materializa mediante dos placas laterales de 10 mm de espesor, con pernos de acero de 20 mm de diámetro, con f_u,k=800 MPa, para cada elemento, según se muestra en la figura (la cantidad de pernos es esquemática). Calcular la cantidad de pernos necesaria para cada elemento, teniendo en cuenta la combinación que maximiza la directa en cada uno de los elementos. Para el cálculo no se debe tener en cuenta el concepto de número efectivo de conectores, y se debe despreciar el efecto soga."
+
+**Comprobación que corresponde y por qué:** unión mecánica tipo clavija (perno) entre madera y acero, con **dos placas de acero laterales y madera central** (el cordón inferior y, por separado, el montante) → **unión de doble cortadura acero-madera-acero** (S09E02). Corresponde aplicar las **ecuaciones de Johansen** (S09E02): teoría que da la capacidad de carga por plano de cortadura considerando los posibles modos de fallo (aplastamiento de la madera y/o formación de rótulas plásticas en el perno), asumiendo comportamiento rígido-plástico tanto del medio de unión como de la madera aplastada. No corresponde verificar madera-madera (las placas son de acero) ni considerar el efecto soga (excluido explícitamente por el enunciado) ni el número efectivo de conectores (excluido explícitamente).
+
+**Clasificación de la placa (delgada/gruesa, S09E02 p.36):** placas delgadas si espesor≤0.5d; placas gruesas si espesor≥d. Con espesor de placa=10 mm y d=20 mm: 10/20=**0.5 → placa delgada** (impide el giro libre del perno en su plano, puede formar rótula plástica) → aplican las ecuaciones de Johansen para placa delgada, doble cortadura, placas de acero laterales (S09E02 p.39, ecuaciones (j) y (k)).
+
+#### 1. Directas de diseño en cada elemento (combinación que maximiza cada una)
+
+- **Montante (BE):** la combinación que maximiza su directa (tracción) es la misma **C2** de la Parte a (viento como principal): **N_Ed^BE = 78.47 kN**.
+- **Cordón inferior (BA):** para la misma combinación C2 (que también maximiza la compresión en el cordón superior y, por continuidad del análisis de la estructura, la directa en el cordón inferior — el enunciado indica usar "la combinación que maximiza la directa en cada uno de los elementos", y en este caso también resulta ser C2), planteando equilibrio de fuerzas en el nudo A con la reacción del apoyo y las directas del cordón superior en ese extremo (compresión 199.13 kN, cortante asociado 36.43 kN, reacción 107.78 kN — de los diagramas de solicitaciones de la estructura bajo C2): **N_Ed^BA = 171.36 kN** (compresión).
+
+(N_Ed^BE verificado de forma independiente en la Parte a; N_Ed^BA tomado de la resolución completa de la estructura bajo C2, con el mismo tipo de análisis — método de secciones/equilibrio de nudo — usado en las Partes a y b.)
+
+#### 2. Densidades características (S03E01/EN 338, S03E04/EN 14080)
+
+- Cordón inferior (GL24h): **ρ_k^BA = 380 kg/m³** (dato del enunciado/solución oficial para GL24h; nota: la tabla EN 14080 verificada en `TABLAS.md` da ρ_g,k=385 kg/m³ para GL24h — diferencia menor, ~1.3%, ver nota ya registrada en la Parte b).
+- Montante (C14): **ρ_k^BE = 290 kg/m³** (EN 338:2010, ver `TABLAS.md`).
+
+#### 3. Resistencia al aplastamiento paralelo a la fibra (S09E02, Ec. 8.32 — simplificación EC5 a partir de ρ_k y d, válida para d≤30 mm)
+
+f_h,0,k = 0.082·(1−0.01·d)·ρ_k, con d=20 mm:
+
+f_h,k^BA = 0.082·(1−0.2)·380 = 0.082·0.8·380 ≈ **24.93 MPa**
+f_h,k^BE = 0.082·(1−0.2)·290 = 0.082·0.8·290 ≈ **19.02 MPa**
+
+*(Nota de comparación con la solución oficial: el PDF oficial imprime f_h,k^BA=29.928 MPa, pero esto es una **errata de tipeo** — el valor correcto según la Ec. 8.32 con ρ_k=380 kg/m³ es **24.928 MPa**, y así lo confirma el propio desarrollo posterior de la solución oficial: F_Rk,1^BA=0.5·f_h,k·t·d=0.5·f_h,k·140·20 da 34.90 kN únicamente si f_h,k≈24.93 MPa —con 29.928 MPa daría 41.90 kN, no 34.90 kN—. Es decir, el cálculo posterior de la solución oficial usó correctamente 24.928 MPa; solo el número impreso en el enunciado de ese paso está mal transcripto. Verificado con Python.)*
+
+#### 4. Momento de plastificación característico del perno (S09E02, Ec. 8.30)
+
+M_y,Rk = 0.3·f_u,k·d^2.6 = 0.3·800·20^2.6 ≈ **579 281 N·mm** (igual para ambas uniones, mismo perno)
+
+#### 5. Resistencia característica por plano de cortadura (placa delgada, doble cortadura, S09E02 Ec. 8.12, sin efecto soga)
+
+F_v,Rk = mín{ 0.5·f_h,k·t·d ; 1.15·√(2·M_y,Rk·f_h,k·d) } (se omite el término +F_ax,Rk/4 del efecto soga, excluido por enunciado), con t=espesor de la pieza de madera central=b=140 mm (dato del enunciado, ambos elementos de 140 mm de espesor) y d=20 mm:
+
+**Cordón inferior (BA):**
+- F_Rk,1^BA = 0.5·24.93·140·20 ≈ **34.90 kN**
+- F_Rk,2^BA = 1.15·√(2·579 281·24.93·20) ≈ **27.64 kN**
+- F_Rk^BA = mín(34.90, 27.64) = **27.64 kN** (gobierna la plastificación del perno — modo dúctil)
+
+**Montante (BE):**
+- F_Rk,1^BE = 0.5·19.02·140·20 ≈ **26.63 kN**
+- F_Rk,2^BE = 1.15·√(2·579 281·19.02·20) ≈ **24.14 kN**
+- F_Rk^BE = mín(26.63, 24.14) = **24.14 kN** (gobierna también la plastificación del perno)
+
+(Todos los valores verificados con Python, coinciden exactamente con la solución oficial.)
+
+#### 6. Resistencia de diseño por perno (dos planos de cortadura por perno, unión simétrica de doble cortadura)
+
+N_Rd = 2·k_mod·F_Rk/γ_M, con **γ_M=1.3** (uniones, EC5 Table 2.3 — ver `TABLAS.md`) y **k_mod=0.9** (clase de servicio 1 o 2, duración **corta** — la combinación C2 tiene al viento, de duración corta, como acción principal, igual criterio que en la Parte a: se toma el k_mod de la acción de menor duración de la combinación):
+
+N_Rd^BA = 2·0.9·27.64/1.3 ≈ **38.27 kN** (por perno)
+N_Rd^BE = 2·0.9·24.14/1.3 ≈ **33.43 kN** (por perno)
+
+#### 7. Cantidad de pernos necesaria (sin número efectivo de conectores, por indicación del enunciado)
+
+n_tot^BA = ceil(N_Ed^BA/N_Rd^BA) = ceil(171.36/38.27) = ceil(4.48) = **5 pernos**
+n_tot^BE = ceil(N_Ed^BE/N_Rd^BE) = ceil(78.47/33.43) = ceil(2.35) = **3 pernos**
+
+**El cordón inferior requiere 5 pernos por lado de la unión, y el montante requiere 3 pernos.**
+
+**Comparación con solución oficial:** coincide en todos los resultados finales (M_y,Rk≈579 281 N·mm; F_Rk,1^BA=34.90 kN, F_Rk,2^BA=27.64 kN; F_Rk,1^BE=26.63 kN, F_Rk,2^BE=24.14 kN; N_Rd^BA=38.27 kN, N_Rd^BE=33.43 kN; 5 pernos para el cordón inferior, 3 para el montante). **Única diferencia detectada:** el valor de f_h,k^BA impreso en el PDF oficial (29.928 MPa) es una errata — el valor correctamente usado en los cálculos posteriores de esa misma solución es 24.928 MPa (ver nota en el punto 3).
+
+**Referencias:** S03E01/EN 338:2010 (ρ_k de C14); S03E04/EN 14080 (ρ_k de GL24h); S06E02 (combinación C2, ya determinada en la Parte a como la que maximiza la compresión del cordón/diagonal y la tracción del montante); S07E01 (k_mod, γ_M de la tabla general — aquí se usa el γ_M específico de uniones); S09E02 - Cálculo de uniones tipo clavija (p.5 Ec.8.32 f_h,0,k; p.6 Ec.8.30 M_y,Rk; p.36 clasificación placa delgada/gruesa; p.39 Ec.8.12/(j)(k) doble cortadura con placas de acero laterales, placa delgada, sin efecto soga).
+
+**ESTADO: COMPLETO**
