@@ -14,6 +14,8 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Estado límite de vibraciones en entrepisos (ELS) | 1 | EM 2026-03 (P5) |
 | Combinaciones de acciones ELU (elección de la acción variable principal) | 1 | EM 2026-03 (Parte a) |
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 1 | EM 2026-03 (Parte a) |
+| Flexo-compresión / combinación de esfuerzos | 1 | EM 2026-03 (Parte b) |
+| Comprobación a fuego — método de la sección eficaz | 1 | EM 2026-03 (Parte b) |
 
 ---
 
@@ -211,3 +213,45 @@ Puntos conceptuales clave:
 - Debe verificarse el pandeo **en ambas direcciones principales** de la sección (y, z) cuando la longitud/condición de apoyo de pandeo difiere entre ambas (p.ej. arriostramientos solo en un plano); gobierna el menor k_c.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Compresión paralela a la fibra sin/con inestabilidad".
+
+---
+
+## 9. Flexo-compresión / combinación de esfuerzos
+
+**Referencias:** S07E06 - Combinación de esfuerzos (p.9-11 flexocompresión sin inestabilidad, p.13-17 con pandeo/vuelco lateral).
+
+### Concepto
+Corresponde verificar la interacción de esfuerzos (axil + flexión) cuando una pieza está sometida **simultáneamente** a ambos: no es simplemente sumar los coeficientes de aprovechamiento por separado, porque la interacción compresión-flexión es no lineal (el término de compresión lleva un exponente p). Situación típica de examen: un cordón de cercha que además de la compresión propia de la triangulación recibe la carga transversal directamente sobre su longitud (y por tanto flecta), en vez de recibir la carga solo en los nudos.
+
+### Fórmula (sin inestabilidad, un solo plano de flexión — M_z=0)
+
+(σ_c,0,d/f_c,0,d)² + σ_m,y,d/f_m,y,d ≤ 1 (para sección rectangular, exponente p=2)
+
+**Por qué el exponente p=2 y no 1 en el término de compresión:** el fallo por compresión paralela en piezas poco esbeltas ocurre tras la plastificación de las fibras comprimidas (mecanismo dúctil, con reserva de capacidad más allá del límite elástico), a diferencia del fallo por flexión; el exponente <1 en compresión "premia" esa ductilidad reduciendo su peso relativo en la interacción frente a un criterio lineal.
+
+Con dos planos de flexión (M_y y M_z simultáneos) se agrega el término cruzado con **k_red=0.7** (secciones rectangulares) o 1.0 (otras formas) — ver fórmula completa en `FORMULARIO.md`.
+
+**Con efectos de inestabilidad** (pandeo del cordón comprimido y/o vuelco lateral del borde comprimido en flexión, ambos simultáneos): se sustituyen f_c,0,d y f_m,y,d por k_c·f_c,0,d y k_crit·f_m,y,d respectivamente (norma DIN 1052:2008 / EC5) — verificación más severa que la versión sin inestabilidad; **el enunciado debe indicar si corresponde considerarla o no** (en el examen EM 2026-03, Parte b, se indica explícitamente que NO).
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Flexo-compresión / flexo-tracción (combinación de esfuerzos)".
+
+---
+
+## 10. Comprobación a fuego — método de la sección eficaz (reducida)
+
+**Referencias:** S07E08 - Comprobación a fuego (p.25-32 carbonización ficticia, p.43-49 valores de cálculo y sección eficaz).
+
+### Concepto
+La madera, al arder, forma una **capa carbonizada superficial** que —contra-intuitivamente— **protege** el núcleo interior: el carbón es ~6 veces más aislante térmico que la madera sana, por lo que retarda la progresión del calor hacia el interior y preserva las propiedades mecánicas de la sección no carbonizada. La pérdida de capacidad portante en un incendio se debe fundamentalmente a la **reducción de la sección resistente** (no a la pérdida de propiedades del material remanente, que el método de la sección eficaz asume inalteradas). Este es el motivo estructural por el que la madera, pese a ser combustible, puede tener mejor comportamiento al fuego que otros materiales en piezas de sección suficiente (dimensionado por "sacrificio" de una capa exterior).
+
+### Método de la sección eficaz (de los tres métodos de cálculo de EC5: sección reducida, propiedades reducidas, método general)
+Calcula la capacidad portante de la sección remanente **manteniendo inalteradas** las propiedades de resistencia y rigidez de la madera no carbonizada; para compensar que en la realidad sí hay algo de pérdida de propiedades en una franja próxima a la línea de carbonización (temperatura media ≈80°C en esa franja, con una reducción de resistencia media flexión/compresión de ≈70%), se **sobreestima la profundidad carbonizada** en una profundidad adicional fija d_0=7 mm (equivalente a descontar un 30% de una franja de referencia p=25 mm) → profundidad eficaz de carbonización d_ef.
+
+### Pasos de cálculo
+1. d_char,n = β_n·t (t=tiempo de exposición al fuego exigido, min; β_n=velocidad de carbonización nominal, constante para cada especie/densidad/producto).
+2. d_ef = d_char,n + k_0·d_0, con d_0=7 mm, k_0=1 si t≥20 min (o t/20 si t<20 min — la pérdida de resistencia por temperatura tarda en estabilizarse).
+3. Sección eficaz: se descuenta d_ef de cada cara expuesta (b_ef, h_ef, según cuántas caras estén expuestas al fuego).
+4. Resistencias de cálculo en incendio: f_d,fi=k_mod,fi·k_fi·f_k/γ_M,fi, con γ_M,fi=1.00 siempre, k_mod,fi=1.00 en el método de la sección reducida, y k_fi (Table 2.1 EC5) que convierte el valor característico (percentil 5%) en un valor cercano a la media (percentil 20%) — porque en el análisis a fuego, dado el carácter accidental y excepcional de la situación, se trabaja con un nivel de fractil menos conservador que en el diseño ordinario.
+5. Se aplican las verificaciones de resistencia habituales (flexión, compresión, flexo-compresión...) sobre la sección eficaz, comparando contra f_d,fi.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Comprobación a fuego — método de la sección eficaz (reducida)" y tablas de β_n/k_fi en `TABLAS.md`.

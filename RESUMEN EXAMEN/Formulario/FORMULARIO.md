@@ -63,6 +63,49 @@ Sin mayorar ninguna acción (coeficientes parciales=1, γ_M para el material tam
 
 Para **pilares compuestos** (2/3/4 cordones con separadores o presillas) existe un procedimiento adicional con esbeltez efectiva λ_ef (S07E04 p.31-41) — no usado aún en ningún examen resuelto.
 
+## Flexo-compresión / flexo-tracción (combinación de esfuerzos)
+
+**Referencia:** S07E06 - Combinación de esfuerzos, p.9-11 (flexocompresión), p.7-9 (flexotracción).
+
+**Cuándo aplica:** piezas sometidas simultáneamente a esfuerzo axil (compresión o tracción) y a uno o dos momentos flectores (M_y, M_z) — p.ej. cordones de cercha que reciben carga transversal directamente sobre su longitud (no solo axil de la triangulación), pilares con excentricidad de carga, etc.
+
+**Sin efectos de inestabilidad** (pandeo/vuelco lateral no gobiernan, o se indica explícitamente no considerarlos):
+
+- Flexo-**compresión**: (σ_c,0,d/f_c,0,d)^p + σ_m,y,d/f_m,y,d + k_red·(σ_m,z,d/f_m,z,d) ≤ 1, y la combinación con k_red intercambiado: k_red·(σ_m,y,d/f_m,y,d) + σ_m,z,d/f_m,z,d + (σ_c,0,d/f_c,0,d)^p ≤ 1 — deben verificarse ambas.
+- Flexo-**tracción**: (σ_t,0,d/f_t,0,d) + σ_m,y,d/f_m,y,d + k_red·(σ_m,z,d/f_m,z,d) ≤ 1 (y la combinación análoga con k_red intercambiado).
+- **p** = exponente de compresión: **p=2 para secciones rectangulares, p=1 para otras formas** (p.ej. circular). Físicamente, p<1 en el exponente refleja que el fallo por compresión en piezas poco esbeltas se produce tras la plastificación de las fibras comprimidas (mecanismo dúctil), a diferencia de la flexión.
+- **k_red** = 0.7 en secciones rectangulares (madera maciza, MLE, madera microlaminada); k_red=1.0 en otras formas de sección.
+- σ_m,y,d=M_y,d/W_y, σ_m,z,d=M_z,d/W_z, σ_c,0,d=N_d/A (o σ_t,0,d=N_d/A), con W_y=b·h²/6, W_z=h·b²/6 en sección rectangular.
+
+**Con efectos de inestabilidad** (pandeo del eje comprimido y/o vuelco lateral, norma DIN 1052:2008/EC5): se sustituye f_c,0,d por k_c,y·f_c,0,d (o k_c,z·f_c,0,d según el eje de pandeo que gobierne) y f_m,y,d por k_crit·f_m,y,d (k_crit: coeficiente de vuelco lateral, análogo al k_m de S07E05), y se aplica k_m (no k_red) al término de M_z:
+
+(σ_c,0,d/(k_c,y·f_c,0,d)) + σ_m,y,d/(k_crit·f_m,y,d) + k_m·(σ_m,z,d/f_m,z,d) ≤ 1
+
+## Comprobación a fuego — método de la sección eficaz (reducida)
+
+**Referencia:** S07E08 - Comprobación a fuego, p.25-32 (carbonización), p.43-49 (valores de cálculo y sección eficaz).
+
+**Cuándo aplica:** verificación en situación accidental de incendio, con un tiempo de exposición al fuego exigido t_fi (resistencia al fuego requerida R, en minutos: 10/15/20/30/45/60/90/120/180/240/360). Se calcula la capacidad portante de la sección remanente tras la carbonización superficial, manteniendo inalteradas las propiedades de resistencia/rigidez de la madera no carbonizada (a diferencia del método de las propiedades reducidas o el método general, que sí las degradan).
+
+**1. Profundidad de carbonización ficticia** (sin considerar el redondeo de aristas): d_char,n = β_n·t, con β_n=velocidad de carbonización nominal (mm/min), constante, función de la especie/densidad/producto (p.ej. **MLE conífera con ρ_k≥290 kg/m³: β_n=0.70 mm/min**, valor usado en el examen EM 2026-03).
+
+**2. Profundidad eficaz de carbonización** (añade el efecto de la pérdida de resistencia por temperatura en la zona próxima a la carbonizada, no capturado por d_char,n): 
+
+**d_ef = d_char,n + k_0·d_0**, con **d_0=7 mm** y **k_0=1 si t≥20 min; k_0=t/20 si t<20 min** (la pérdida de resistencia por temperatura se hace constante recién a partir de los 20 minutos de exposición).
+
+**3. Sección eficaz:** se descuenta d_ef de cada cara expuesta al fuego (1, 2, 3 ó 4 caras según el elemento y su protección):
+
+b_ef = b − n_caras,b·d_ef ; h_ef = h − n_caras,h·d_ef (n_caras,i=número de caras expuestas en esa dirección, típicamente 2 si ambas caras opuestas están expuestas, como en una pieza exenta con las 4 caras expuestas)
+
+A_ef = b_ef·h_ef ; W_ef = b_ef·h_ef²/6 (flexión respecto al eje fuerte)
+
+**4. Resistencias de cálculo en incendio:** f_d,fi = k_mod,fi·(f_20/γ_M,fi) = k_mod,fi·k_fi·f_k/γ_M,fi, con:
+- **γ_M,fi = 1.00** (siempre, cualquier material — coherente con S06E02, situaciones accidentales γ_M=1.0).
+- **k_mod,fi**: depende del método; **=1.00 para el método de la sección reducida** (el usado arriba).
+- **k_fi** (Table 2.1 EC5, coeficiente que transforma el valor característico f_k en un valor cercano a la media f_20, percentil 20%): **madera aserrada (solid timber) = 1.25**; **madera laminada encolada (glued-laminated timber) = 1.15**; tableros derivados de la madera = 1.15; LVL = 1.10; uniones con elementos metálicos laterales de madera = 1.15; uniones con elementos metálicos laterales de acero = 1.05; uniones con conectores cargados axialmente = 1.05.
+
+**5. Verificación:** con las tensiones de cálculo (σ_c,0,d=N_d/A_ef, σ_m,d=M_d/W_ef, etc.) sobre la sección eficaz, se aplican las mismas comprobaciones de resistencia (flexión, compresión, flexo-compresión...) que a temperatura ambiente, pero comparando contra f_d,fi en vez de f_d, y usando A_ef/W_ef en vez de A/W.
+
 ## Ensayo de flexión en 4 puntos (EN 408)
 
 **Referencia:** S03E02 - Madera aserrada 2, p.15-28.

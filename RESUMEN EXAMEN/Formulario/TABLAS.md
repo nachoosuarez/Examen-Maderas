@@ -75,6 +75,32 @@ Combinación con acciones de distinta duración → se usa el k_mod de la acció
 | Placas metálicas dentadas (punched metal plate fasteners) | 1.25 |
 | **Combinaciones accidentales** (cualquier material) | **1.0** |
 
+## EC5 (EN 1995-1-2) — Table 2.1: valores de k_fi (comprobación a fuego)
+
+**Referencia:** S07E08 - Comprobación a fuego, p.44 (imagen verificada, Table 2.1 EC5).
+
+| Material | k_fi |
+|---|---|
+| Madera aserrada (solid timber) | 1.25 |
+| Madera laminada encolada (glued-laminated timber) | 1.15 |
+| Tableros derivados de la madera (wood-based panels) | 1.15 |
+| LVL | 1.10 |
+| Uniones con conectores a cortante, elementos laterales de madera/tablero | 1.15 |
+| Uniones con conectores a cortante, elementos laterales de acero | 1.05 |
+| Uniones con conectores cargados axialmente | 1.05 |
+
+f_20 = k_fi·f_k (percentil 20%, valor cercano a la media, usado en el método de la sección reducida); f_d,fi = k_mod,fi·(f_20/γ_M,fi), con γ_M,fi=1.00 (todos los materiales) y k_mod,fi=1.00 para el método de la sección reducida.
+
+## Velocidades de carbonización nominal β_n (EC5/EN 1995-1-2)
+
+**Referencia:** S07E08 - Comprobación a fuego (valor de β_n=0.70 mm/min para MLE conífera usado y verificado en el examen EM 2026-03, Parte b; tabla general de β_n por especie/densidad — pendiente de localizar la imagen completa en el teórico, se usa el valor estándar EC5).
+
+| Material | Condición | β_n (mm/min) |
+|---|---|---|
+| Madera laminada encolada de conífera | ρ_k ≥ 290 kg/m³ | 0.70 |
+
+d_char,n = β_n·t (t en min); d_ef = d_char,n + k_0·d_0, con d_0=7 mm, k_0=1 si t≥20 min (k_0=t/20 si t<20 min).
+
 ## UNIT 1261:2018 — Tabla A.1: valores característicos de calidades visuales EC1/EC0 (pino taeda/elliottii, Uruguay)
 
 **Referencia:** S03E01 - Madera aserrada 1, p.67.

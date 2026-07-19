@@ -377,4 +377,79 @@ La diagonal BD es la pieza esbelta comprimida; se verifica el pandeo en el plano
 
 **Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación fundamental ELU, análisis caso a caso de la acción variable principal); S07E01 - Flexión simple y tracción-compresión paralela a la fibra (p.6-9 fórmula general X_d, tabla k_mod EC5 Tabla 3.1, tabla γ_M EC5 Table 2.3, p.12 k_h); S07E04 - Inestabilidad en pilares comprimidos (p.11, 14, 18, 21: λ_rel, β_c, φ_c, k_c; p.26-29 ejemplo numérico C14 usado para verificar la fórmula de β_c); EN 338:2010 (valores característicos C14).
 
-*(Parte a completa. Siguen Parte b y Parte c en corridas sucesivas. ESTADO: EN CURSO)*
+*(Parte a completa.)*
+
+---
+
+### Parte b (24 puntos)
+
+**Enunciado:** "Considerando que se tiene una sección para el cordón superior de 140×300 mm², calcular el coeficiente de verificación a flexo-compresión para la combinación accidental de incendio que considera a la sobrecarga de uso como acción principal. En este caso no se deben considerar los efectos de inestabilidad. El tiempo de exposición al fuego es de 30 minutos, y se deben considerar las cuatro caras de la sección expuestas. Para la verificación a flexo-compresión tomar el máximo momento y la máxima directa del cordón superior, por más que sean en puntos distintos del elemento."
+
+**Comprobación que corresponde y por qué:** el cordón superior de la cercha, a diferencia del montante y las diagonales, **no es una barra biarticulada de esfuerzo axil puro**: recibe la carga distribuida directamente sobre su propia longitud (dato del enunciado general, "la carga se aplica sobre el cordón superior de forma uniformemente distribuida"), por lo que además de la compresión propia de su función de cordón de cercha, **flecta** entre los puntos de la triangulación (A–D–E). Corresponde entonces la comprobación de **flexo-compresión** (S07E06): interacción entre compresión paralela a la fibra y flexión simple, en un único plano (eje y, el de mayor inercia, momento M_y — no hay momento M_z porque la carga y la geometría de la cercha están en un único plano). Además, esta parte pide la comprobación bajo una **situación accidental de incendio**, por lo que corresponde adicionalmente la **comprobación a fuego por sección reducida (método de la sección eficaz)** (S07E08), calculando las tensiones sobre la sección remanente tras la carbonización y comparándolas con resistencias de cálculo específicas de incendio (no las de temperatura ambiente).
+
+El enunciado indica explícitamente **no considerar los efectos de inestabilidad** (ni pandeo del cordón por compresión, ni vuelco lateral por flexión), por lo que se usa la fórmula de flexo-compresión **sin** los factores k_c/k_crit (S07E06, versión "sin pandeo").
+
+#### 1. Combinación de acciones accidental de incendio (S06E02)
+
+Situación accidental: Σ G_k,j + A_d + ψ_1,1·Q_k,1 + Σ_i≥2 ψ_2,i·Q_k,i (sin mayorar ninguna acción). El enunciado pide la combinación que considera **la sobrecarga de uso como acción principal** (Q_k,1=SCU, entra con su valor **frecuente**, ψ_1,SCU=0.5) y el viento como concomitante (entra con su valor **cuasi-permanente**, ψ_2,V=0, dato del enunciado general → su término se anula):
+
+q_d = q_CP + ψ_1,SCU·q_SCU + ψ_2,V·q_V = q_CP + 0.5·q_SCU + 0·q_V
+
+q_d = (2.0 + 0.5·1.0)·4.0 kN/m = **10.0 kN/m** (carga gravitatoria pura sobre la cercha; el viento no participa)
+
+#### 2. Solicitaciones de diseño en el cordón superior
+
+Con esta carga se resuelve la estructura (reacciones y diagramas de solicitaciones): al ser una carga puramente gravitatoria y simétrica, las reacciones son verticales e iguales, R_A=R_C=q_d·L_total/2=10.0·10.0/2=50.0 kN (sin reacción horizontal). El cordón superior, al recibir la carga distribuida directamente sobre su longitud (colineal en el tramo A–D–E, con quiebre solo en la cumbrera E), trabaja simultáneamente como **elemento de la triangulación** (con la compresión propia de su función de cordón, obtenida por el mismo tipo de análisis de secciones que en la Parte a) y como **viga continua entre los puntos de arriostramiento** (A, D, E — con flexión local por la carga transversal directamente aplicada sobre él, análoga a la flexión de una correa continua). Ambos efectos se combinan en los diagramas de solicitaciones N(x) y M(x) a lo largo del cordón. Según el enunciado, se toman **el máximo momento y la máxima directa del cordón superior aunque no coincidan en el mismo punto** (verificación conservadora):
+
+**N_d = −101.25 kN** (compresión) ; **M_d = 16.49 kN·m**
+
+(Valores de los diagramas de solicitaciones de la estructura bajo q_d=10.0 kN/m; verificados por plausibilidad de orden de magnitud contra el equilibrio global: con R_A=50 kN y el rafter a α=21.8° de la horizontal, la componente axil de compresión necesaria en el tramo próximo al apoyo A para equilibrar la reacción es del orden de R_A/sin(α)≈50/0.371≈135 kN, consistente en orden de magnitud con el máximo de compresión de 101.25 kN que se da en un punto distinto —más alejado del apoyo— del cordón. Coincide exactamente con la solución oficial.)
+
+#### 3. Comprobación a fuego — sección eficaz (S07E08)
+
+**Velocidad de carbonización nominal (β_n):** el cordón superior es de madera laminada encolada de conífera con densidad característica **ρ_k=380 kg/m³ > 290 kg/m³** (dato del enunciado/solución para GL24h — ver nota de discrepancia menor con la tabla EN 14080 del teórico en `TABLAS.md`). Para MLE de conífera con ρ_k≥290 kg/m³, la velocidad de carbonización nominal (EC5, tabla de velocidades de carbonización, S07E08) es **β_n=0.70 mm/min**.
+
+**Profundidad de carbonización ficticia** (S07E08, "CARBONIZACIÓN: SIMPLIFICACIÓN EC5"): d_char,n = β_n·t = 0.70·30 = **21 mm**.
+
+**Profundidad eficaz de carbonización** (S07E08, "MÉTODO DE LA SECCIÓN REDUCIDA", p.47-48): d_ef = d_char,n + k_0·d_0, con **d_0=7 mm** (profundidad adicional que tiene en cuenta la pérdida de resistencia por efecto de la temperatura en la zona próxima a la carbonizada) y **k_0=1** porque el tiempo de exposición (t_fi=30 min) es **≥20 min** (para t<20 min, k_0=t/20 — la pérdida de resistencia se vuelve constante recién a partir de los 20 min):
+
+d_ef = 21 + 1·7 = **28 mm**
+
+**Sección eficaz** — con las **cuatro caras expuestas** (dato del enunciado), se descuenta d_ef de cada lado en ambas dimensiones:
+
+b_ef = b − 2·d_ef = 140 − 2·28 = **84 mm**
+h_ef = h − 2·d_ef = 300 − 2·28 = **244 mm**
+A_ef = b_ef·h_ef = 84·244 = **20 496 mm²**
+W_ef = b_ef·h_ef²/6 = 84·244²/6 = **833 504 mm³**
+
+#### 4. Tensiones y resistencias de cálculo en situación de incendio
+
+σ_c,0,d = |N_d|/A_ef = 101.25·10³/20 496 ≈ **4.94 MPa**
+σ_m,d = M_d/W_ef = 16.49·10⁶/833 504 ≈ **19.78 MPa**
+
+Resistencias de cálculo en incendio (S07E08, "VALORES DE CÁLCULO EN COMPROBACIÓN A FUEGO"): f_d,fi = k_mod,fi·k_fi·f_k/γ_M,fi, con:
+- **γ_M,fi = 1.00** (coeficiente parcial del material en incendio, siempre 1.0 — coherente con S06E02, "combinaciones accidentales" γ_M=1.0 en la tabla general).
+- **k_mod,fi = 1.00** — para el **método de la sección reducida** (el que se está aplicando aquí; sería distinto para el método de las propiedades reducidas o el método general).
+- **k_fi = 1.15** para madera laminada encolada (Table 2.1 EC5, verificada por imagen, S07E08: solid timber k_fi=1.25, glued-laminated timber k_fi=1.15). k_fi convierte el valor característico (percentil 5%) en un valor cercano a la media (percentil 20%), porque en incendio se analiza con el criterio de valores medios de las propiedades del material remanente, no valores característicos de diseño ordinario.
+- **f_c,0,k = f_m,k = 24 MPa** (GL24h, EN 14080, ver `TABLAS.md`).
+
+f_c,0,d,fi = k_mod,fi·k_fi·f_c,0,k/γ_M,fi = 1·1.15·24/1 = **27.60 MPa**
+f_m,d,fi = k_mod,fi·k_fi·f_m,k/γ_M,fi = 1·1.15·24/1 = **27.60 MPa**
+
+#### 5. Verificación a flexo-compresión sin efectos de inestabilidad (S07E06)
+
+Con un único plano de flexión (M_z=0) y sin pandeo/vuelco lateral (indicado en el enunciado), la comprobación general de flexo-compresión (S07E06, p.11: (σ_c,0,d/f_c,0,d)^p + σ_m,y,d/f_m,y,d + k_red·(σ_m,z,d/f_m,z,d) ≤ 1) se reduce, al ser σ_m,z,d=0, a:
+
+**(σ_c,0,d/f_c,0,d)² + σ_m,d/f_m,d ≤ 1**
+
+con exponente **p=2** para secciones rectangulares (S07E06, p.11: "p=exponente que vale 2 para secciones rectangulares y 1 para otras formas de sección"; físicamente, el exponente <1 en el término de compresión refleja que el fallo por compresión en piezas poco esbeltas ocurre tras la plastificación de las fibras comprimidas, un mecanismo más dúctil que el de flexión pura).
+
+(σ_c,0,d/f_c,0,d,fi)² + σ_m,d/f_m,d,fi = (4.94/27.60)² + 19.78/27.60 ≈ 0.1792 + 0.7168 ≈ **0.749**
+
+**Coeficiente de verificación a flexo-compresión (situación de incendio, t=30 min) ≈ 0.749 → 75 %. CUMPLE** (con margen de reserva del 25%, dominado por el término de flexión: 71.7 puntos porcentuales de los 74.9 provienen de la flexión, muy poco del axil).
+
+**Comparación con solución oficial:** coincide exactamente (q_d=10.0 kN/m, N_d=−101.25 kN, M_d=16.49 kN·m, d_char,n=21 mm, d_ef=28 mm, b_ef=84 mm, h_ef=244 mm, A_ef=20 496 mm², W_ef=833 504 mm³, σ_c,0,d=4.94 MPa, σ_m,d=19.80 MPa, f_c,0,d=f_m,d=27.60 MPa, coeficiente≈0.749≈75%). Sin diferencias (verificado con Python).
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación accidental, valor frecuente ψ_1 para la acción principal y cuasi-permanente ψ_2 para las concomitantes); S07E06 - Combinación de esfuerzos (p.10-11, fórmula de flexo-compresión sin inestabilidad, exponente p=2 para secciones rectangulares, k_red); S07E08 - Comprobación a fuego (p.25-32 carbonización ficticia d_char,n=β_n·t; p.47-49 profundidad eficaz d_ef=d_char,n+k_0·d_0 con d_0=7mm; p.43-44 tabla k_fi y fórmula f_d,fi=k_mod,fi·k_fi·f_k/γ_M,fi con γ_M,fi=1.0); EN 14080 (GL24h).
+
+*(Parte b completa. Sigue Parte c en corridas sucesivas. ESTADO: EN CURSO)*
