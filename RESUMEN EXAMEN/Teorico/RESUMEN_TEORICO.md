@@ -12,6 +12,8 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Verificaciones estructurales en viguetas de entrepiso | 1 | EM 2026-03 (P4) |
 | Estado límite de deflexiones (ELS) | 1 | EM 2026-03 (P4) |
 | Estado límite de vibraciones en entrepisos (ELS) | 1 | EM 2026-03 (P5) |
+| Combinaciones de acciones ELU (elección de la acción variable principal) | 1 | EM 2026-03 (Parte a) |
+| Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 1 | EM 2026-03 (Parte a) |
 
 ---
 
@@ -170,3 +172,42 @@ Comprobación de **confort de usuarios** frente a la excitación por pasos, espe
 - Reevaluar el nivel de desempeño/R si el uso del entrepiso lo permite (decisión de proyecto, no medida estructural).
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Estado límite de vibraciones en entrepisos".
+
+---
+
+## 7. Combinaciones de acciones ELU: elección de la acción variable principal
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (p.20, 28-32).
+
+La combinación fundamental de acciones en ELU es Σγ_G,j·G_k,j + γ_Q,1·Q_k,1 + Σ_i≥2 γ_Q,i·ψ_0,i·Q_k,i. Cuando hay **más de una acción variable** (p.ej. sobrecarga de uso y viento), **en principio cualquiera puede ser la principal**: no hay una regla que la determine a priori, hay que **plantear una combinación por cada elección posible de variable principal** (con las demás como concomitantes, entrando con su valor de combinación ψ_0,i·Q_k,i) y evaluar el efecto buscado (p.ej. la directa en un elemento) en cada una; la combinación determinante es la que produce el efecto más desfavorable (S06E02, ejemplo del galpón a dos aguas, p.28-32: se prueban "cubierta como principal" y "viento como principal" por separado).
+
+Consecuencia práctica: no necesariamente la variable de mayor valor característico produce el efecto más desfavorable — depende de cómo entra cada una (con γ_Q completo la principal, con γ_Q·ψ_0 las concomitantes) y de la sensibilidad del esfuerzo buscado a cada carga. Ver aplicación completa (dos combinaciones candidatas, C1 y C2, con la determinante resultando ser la de **viento como principal** pese a que su carga característica es menor que la de sobrecarga de uso) en `resueltos/Examen EM 2026-03/RESOLUCION.md`, Parte a.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Combinación de acciones (S06E02)".
+
+---
+
+## 8. Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha
+
+**Referencias:** S07E01 - Flexión simple y tracción-compresión paralela a la fibra (p.6-9, 12, 18-19); S07E04 - Inestabilidad en pilares comprimidos (p.5-22).
+
+### Concepto
+Las barras de una cercha de nudos articulados trabajan a **esfuerzo axil puro** (tracción o compresión), nunca a flexión, porque las cargas se aplican en los nudos (o se transmiten a ellos, como en el caso de carga distribuida sobre el cordón superior de una cercha, que se reparte a los nudos del cordón vía el análisis del tramo como viga). Ante un mismo esquema de cargas (p.ej. cargas gravitatorias hacia abajo), el signo del esfuerzo en cada barra queda fijado por la geometría — de ahí que, si dos estados de carga independientes (p.ej. gravedad y viento de presión) producen el mismo signo en una barra, **esa barra tiene ese signo para cualquier combinación de ambos** (combinación lineal de términos del mismo signo).
+
+Las piezas comprimidas de una cercha (diagonales, montantes en compresión, cordones comprimidos) deben verificarse frente a dos modos de fallo distintos:
+1. **Agotamiento de la resistencia del material** (aplastamiento por compresión): σ_c,0,d≤f_c,0,d — válido solo si la pieza es poco esbelta (S07E01, p.19: "esta comprobación no tiene en cuenta la posibilidad de pandeo de la pieza").
+2. **Inestabilidad por pandeo flexional**, que puede gobernar (dar una resistencia efectiva menor) en piezas esbeltas: σ_c,0,d≤k_c·f_c,0,d, con k_c<1 (S07E04).
+
+Las piezas traccionadas (S07E01, p.18) **no tienen problema de inestabilidad** — solo se verifica σ_t,0,d≤f_t,0,d (con k_h si aplica).
+
+### Coeficiente de inestabilidad k_c (pandeo flexional, EC5 8.2.2.2)
+Procedimiento simplificado (implícito, vía factores k_c/k_m) que evita el cálculo explícito de los momentos de segundo orden (S07E04 p.3): se basa en curvas de pandeo obtenidas por simulación numérica (análisis de 2º orden con imperfecciones geométricas, excentricidad de carga y plasticidad del material — análogas en forma a las curvas de pandeo de EC-3 para acero), ajustadas mediante una fórmula matemática cerrada. Requiere que la pieza sea recta, de sección constante, simplemente apoyada y restringida a torsión en ambos extremos (apoyos de horquilla).
+
+Fórmulas y valores — ver desarrollo completo, verificado numéricamente y contra el ejemplo del propio teórico, en `FORMULARIO.md` §"Compresión paralela a la fibra sin/con inestabilidad".
+
+Puntos conceptuales clave:
+- Si **λ_rel≤0.3**, la pieza no es lo bastante esbelta para que el pandeo gobierne: k_c=1 (se hace la verificación de resistencia simple).
+- El factor de imperfección **e** distingue explícitamente **madera aserrada (e=1/400) de madera laminada encolada (e=1/1000)**: la MLE tiene menor desviación de la rectitud ideal (fabricación más controlada) y por tanto mayor k_c a igualdad de esbeltez — es decir, la MLE es más eficiente frente a pandeo que la madera aserrada de la misma clase resistente.
+- Debe verificarse el pandeo **en ambas direcciones principales** de la sección (y, z) cuando la longitud/condición de apoyo de pandeo difiere entre ambas (p.ej. arriostramientos solo en un plano); gobierna el menor k_c.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Compresión paralela a la fibra sin/con inestabilidad".

@@ -248,4 +248,133 @@ La probeta, de sección b×h, se apoya sobre dos apoyos simples separados una lu
 
 ---
 
-*(Parte teórica completa. Sigue la Parte práctica en corridas sucesivas.)*
+*(Parte teórica completa.)*
+
+---
+
+## Parte práctica
+
+### Parte a (24 puntos)
+
+**Enunciado:** "Verificar las dimensiones del montante central y las diagonales para la combinación de acciones que maximice las directas para ambos elementos. Realizar la verificación teniendo en cuenta los efectos de inestabilidad para la compresión, y despreciar el coeficiente de carga compartida (k_sys=1). Para los cálculos se debe considerar, de forma simplificada, que la carga se aplica sobre el cordón superior de forma uniformemente distribuida. Todos los nodos de la estructura se encuentran arriostrados lateralmente."
+
+**Comprobación que corresponde y por qué:** el montante central (BE) y las diagonales (BD, BF) son piezas de la cercha sometidas **únicamente a esfuerzo axil** (barras biarticuladas de una estructura de nudos articulados). Por equilibrio de nudo en B (ver desarrollo más abajo), cuando las diagonales se comprimen el montante se tracciona, y viceversa; en este caso concreto ambas diagonales resultan comprimidas para cualquier combinación de acciones (se verifica más abajo), por lo que el montante se tracciona siempre. Corresponde entonces:
+- **Diagonales → compresión paralela a la fibra con inestabilidad por pandeo flexional** (S07E01 fórmula base + S07E04 coeficiente k_c), porque son piezas esbeltas comprimidas y el enunciado exige explícitamente considerar la inestabilidad.
+- **Montante → tracción paralela a la fibra simple** (S07E01), sin verificación de inestabilidad (la inestabilidad por pandeo solo aplica a piezas comprimidas).
+
+No corresponde flexión (los nudos son articulados y las cargas se aplican sobre el cordón superior, no sobre estas barras) ni cortante (no hay carga transversal sobre diagonales/montante).
+
+#### 1. Geometría y datos previos
+
+Con A=(0,0), B=(5,0), C=(10,0), D=(3.5,1.4), E=(5,2), F=(6.5,1.4) (m), y usando Python para la aritmética:
+
+```
+L_AB = 5.000 m
+L_AD = 3.770 m   L_DE = 1.616 m   L_AE = 5.385 m   L_BD = 2.052 m
+α = ángulo del cordón superior con la horizontal = atan(2/5) = 21.80°  (cos α=0.9285, sin α=0.3714)
+β = ángulo de la diagonal BD con la horizontal   = atan(15/14) = 47.00° (cos β=0.6823, sin β=0.7311)
+```
+
+Estos valores coinciden exactamente con los reportados en la solución oficial.
+
+#### 2. Directas en diagonal y montante bajo carga unitaria (q=1 kN/m, dos estados)
+
+El enunciado indica aplicar la carga de forma **uniformemente distribuida sobre el cordón superior** (no como cargas nodales concentradas). Para hallar la directa en la diagonal BD sin resolver la cercha completa por nudos, se usa una combinación de la ecuación de la viga equivalente y el método de secciones:
+
+1. **Cortante en el cordón superior en el punto D (V_ED):** se aísla el tramo de cordón superior D–E y se lo trata como una viga simplemente apoyada de luz L_DE, sometida a la componente de carga perpendicular a su propio eje (q_⊥). Para la carga gravitatoria (E1, vertical, magnitud q por metro horizontal), la componente perpendicular al rafter es q_⊥=q·cos α; para el viento (E2, ya perpendicular a la cubierta por definición), q_⊥=q directamente:
+
+   V_ED^E1 = cos(α)·q·L_DE/2 = 0.9285·1.616/2 ≈ **0.750 kN**
+   V_ED^E2 = q·L_DE/2 = 1.616/2 ≈ **0.808 kN**
+
+2. **Equilibrio de momentos respecto de A** en la subestructura izquierda (cortada a través de las barras BD y DE): la resultante de V_ED actuando en el extremo del tramo AE, menos el momento de la carga distribuida sobre todo el tramo AE, se equilibra con el momento de la componente vertical de N_BD respecto de A (brazo = cos β·L_AB, ya que BD es horizontal en su recorrido hasta B y el equilibrio se plantea sobre el nudo B a distancia L_AB de A):
+
+   N_BD^E1 = (V_ED^E1·L_AE − q·L_AE·L_AB/2) / (cos β·L_AB) ≈ **−2.762 kN**
+   N_BD^E2 = (V_ED^E2·L_AE − q·L_AE²/2) / (cos β·L_AB) ≈ **−2.975 kN**
+
+   (signo negativo = compresión). Verificado numéricamente con Python — coincide exactamente con la solución oficial (−2.762 y −2.975 kN).
+
+**Ambos estados de carga comprimen la diagonal** → para cualquier combinación de acciones (suma de términos no negativos por los mismos signos), la diagonal está siempre comprimida. Por equilibrio vertical del nudo B (2 diagonales simétricas + montante, sin carga aplicada directamente en B):
+
+N_BE = −2·cos β·N_BD
+
+Como N_BD<0 (compresión) para cualquier combinación, N_BE>0 (tracción) siempre.
+
+#### 3. Combinación de acciones que maximiza las directas (S06E02)
+
+La combinación fundamental ELU (situación persistente/transitoria) es (S06E02, ecuación de combinación fundamental):
+
+Σγ_G,j·G_k,j + γ_Q,1·Q_k,1 + Σγ_Q,i·ψ_0,i·Q_k,i
+
+con γ_G,sup=1.35 (permanente desfavorable — aquí siempre lo es, porque tanto CP como SCU y viento comprimen la diagonal en el mismo sentido, no hay término favorable de la permanente pese a que el enunciado da γ_inf=0.8 para otros posibles usos de esa carga), γ_Q,1=1.5. **En principio cualquier acción variable puede ser la principal** (S06E02): hay que analizar caso a caso. Con dos variables (SCU y viento) existen dos combinaciones candidatas:
+
+- **C1** — SCU principal, viento concomitante: 1.35·CP + 1.5·SCU + 1.5·ψ_0,V·V = 1.35·CP + 1.5·SCU + 0.6·V (con ψ_0,V=0.4 → 1.5·0.4=0.6)
+- **C2** — viento principal, SCU concomitante: 1.35·CP + 1.5·ψ_0,SCU·SCU + 1.5·V = 1.35·CP + 1.05·SCU + 1.5·V (con ψ_0,SCU=0.7 → 1.5·0.7=1.05)
+
+Multiplicando por la separación entre pórticos (4.00 m) para pasar de kN/m² a kN/m sobre la cercha:
+
+| | Carga gravitatoria (kN/m) | Carga de viento (kN/m) |
+|---|---|---|
+| **C1** | 1.35·2.0·4.0+1.5·1.0·4.0 = 16.80 | 0.6·0.9·4.0 = 2.16 |
+| **C2** | 1.35·2.0·4.0+1.05·1.0·4.0 = 15.00 | 1.5·0.9·4.0 = 5.40 |
+
+Por superposición (estructura lineal elástica, N_BD proporcional a q):
+
+N_BD,C1 = −(16.80·2.762 + 2.16·2.975) ≈ **−52.83 kN**
+N_BD,C2 = −(15.00·2.762 + 5.40·2.975) ≈ **−57.50 kN**
+
+**Gobierna C2** (viento como acción principal): **N_BD,d = −57.50 kN**. Por equilibrio de nudo en B:
+
+N_BE,d = 2·cos β·57.50 ≈ **78.47 kN** (tracción)
+
+(Ambos valores verificados con Python, coinciden con la solución oficial.)
+
+#### 4. Tensiones de diseño (A=140×140=19 600 mm² para ambos elementos, C14)
+
+σ_c,0,d = |N_BD,d|/A = 57.50·10³/19 600 ≈ **2.934 MPa**
+σ_t,0,d = N_BE,d/A = 78.47·10³/19 600 ≈ **4.003 MPa**
+
+#### 5. Resistencias de diseño (S07E01, ec. 2.14: X_d = k_mod·(X_k·k_h/γ_M)·k_sys)
+
+- **f_c,0,k = 16.0 MPa, f_t,0,k = 8.0 MPa, f_m,k = 14.0 MPa, E_0,05 = 4700 MPa** — clase C14, EN 338:2010 (ver `TABLAS.md`).
+- **k_sys = 1** — impuesto explícitamente por el enunciado.
+- **k_h** — coeficiente de altura para madera aserrada (S07E01, p.12): k_h = mín{(150/h)^0.2 ; 1.3} si h<150 mm, k_h=1 si h≥150 mm. Con h=140 mm<150 mm: k_h = mín{(150/140)^0.2, 1.3} ≈ **1.014**. Solo afecta a f_t,0,d y f_m,d (no a f_c,0,d).
+- **k_mod = 0.9** — Tabla 3.1 EC5 (S07E01, p.9, tabla verificada: madera aserrada EN 14081-1, clase de servicio 1 o 2, acción de **corta duración**). La combinación C2 tiene como acción variable principal el viento, de **duración corta** (dato del enunciado); en una combinación con acciones de distinta duración se toma el k_mod de la de menor duración (S07E01, "En una combinación aplica el K_mod de la carga de MENOR duración"), que aquí es la propia acción principal (corta). Clase de servicio no se especifica en el enunciado; se asume CS1 o CS2 (estructura de cubierta cerrada), para las cuales k_mod(corta)=0.90 (idéntico en CS1 y CS2, Tabla 3.1).
+- **γ_M = 1.3** — madera aserrada (Table 2.3 EC5, "Solid timber", verificada por imagen; S07E01 p.8).
+
+fc,0,d = k_sys·k_mod·f_c,0,k/γ_M = 1·0.9·16.0/1.3 ≈ **11.08 MPa**
+ft,0,d = k_sys·k_h·k_mod·f_t,0,k/γ_M = 1·1.014·0.9·8.0/1.3 ≈ **5.62 MPa**
+
+#### 6. Coeficiente de inestabilidad a pandeo flexional k_c de la diagonal (S07E04)
+
+La diagonal BD es la pieza esbelta comprimida; se verifica el pandeo en el plano de la cercha (eje z de la sección, con radio de giro mínimo i=b/√12, b=140 mm, sección cuadrada por lo que ambos ejes dan igual):
+
+- Esbeltez mecánica: λ = L_BD/i = L_BD/(b/√12) = 2052/(140/√12) ≈ **50.77**
+- Esbeltez relativa (S07E04, p.11/21): λ_rel = (λ/π)·√(f_c,0,k/E_0,05) = (50.77/π)·√(16/4700) ≈ **0.943** (>0.3, por lo que k_c<1 y debe calcularse la curva de pandeo — no puede tomarse k_c=1 directamente).
+- Factor de imperfección (S07E04, p.14/18/21 — verificado con el ejemplo numérico del propio teórico, que reproduce exactamente estos valores de C14): β_c = e·π·√(3·E_0,05/f_c,0,k)·(f_c,0,k/f_m,k), con **e=1/400 para madera maciza** (aserrada; e=1/1000 para MLE, S07E04 p.13):
+
+  β_c = (1/400)·π·√(3·4700/16)·(16/14) ≈ **0.2665**
+
+- Factor auxiliar de la curva de pandeo (Ec. 8.42, S07E04): φ_c = 0.5·[1+β_c·(λ_rel−0.3)+λ_rel²] ≈ **1.030**
+- Coeficiente de inestabilidad (Ec. 8.41, S07E04): k_c = 1/(φ_c+√(φ_c²−λ_rel²)) ≈ **0.692**
+
+*(Nota de verificación: la fórmula de β_c se contrastó primero contra el ejemplo numérico incluido en S07E04 p.26-29 —columna C14, e=1/400, mismos E_0,05/f_c,0,k/f_m,k— reproduciendo su resultado β_c≈0.27 antes de aplicarla al caso de la diagonal; esto evitó un error de tipeo de la fórmula, en la que la razón f_c,0,k/f_m,k NO lleva raíz cuadrada, a diferencia del primer factor.)*
+
+#### 7. Verificaciones finales
+
+**Compresión con inestabilidad en las diagonales (S07E01 + S07E04):**
+
+σ_c,0,d ≤ k_c·f_c,0,d ⟺ 2.93 MPa ≤ 0.692·11.08 MPa = 7.66 MPa
+
+**Coeficiente de verificación (diagonales) = 2.93/7.66 ≈ 0.38 → 38 %. CUMPLE.**
+
+**Tracción simple en el montante (S07E01):**
+
+σ_t,0,d ≤ f_t,0,d ⟺ 4.00 MPa ≤ 5.62 MPa
+
+**Coeficiente de verificación (montante) = 4.00/5.62 ≈ 0.71 → 71 %. CUMPLE.**
+
+**Comparación con solución oficial:** coincide punto por punto (N_BD,d=−57.50 kN, N_BE,d=78.47 kN, σ_c,0,d=2.93 MPa, σ_t,0,d=4.00 MPa, f_c,0,d=11.08 MPa, f_t,0,d=5.62 MPa, λ_c≈50.77, λ_c,rel≈0.943, β_c≈0.266, φ_c≈1.030, k_c≈0.692, verificación de compresión 2.93≤7.66 y de tracción 4.00≤5.62, ambas "ok"). Sin diferencias.
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación fundamental ELU, análisis caso a caso de la acción variable principal); S07E01 - Flexión simple y tracción-compresión paralela a la fibra (p.6-9 fórmula general X_d, tabla k_mod EC5 Tabla 3.1, tabla γ_M EC5 Table 2.3, p.12 k_h); S07E04 - Inestabilidad en pilares comprimidos (p.11, 14, 18, 21: λ_rel, β_c, φ_c, k_c; p.26-29 ejemplo numérico C14 usado para verificar la fórmula de β_c); EN 338:2010 (valores característicos C14).
+
+*(Parte a completa. Siguen Parte b y Parte c en corridas sucesivas. ESTADO: EN CURSO)*

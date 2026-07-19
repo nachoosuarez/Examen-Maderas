@@ -19,7 +19,61 @@
 | ρ_k (kg/m³) | 290 | 310 | 320 | 330 | 340 | 350 | 370 | 380 | 400 | 420 | 440 | 460 |
 | ρ_mean (kg/m³) | 350 | 370 | 380 | 390 | 410 | 420 | 450 | 460 | 480 | 500 | 520 | 550 |
 
-*(Clases resistentes de madera laminada encolada GL — p.ej. GL24h, usada en cordones de la cercha del examen EM 2026-03 — pendiente de extraer de S03E03/S03E04 y agregar aquí.)*
+## EN 14080 — Clases resistentes de madera laminada encolada (MLE) homogénea GLxxh
+
+**Referencia:** S03E04 - Madera laminada encolada 2, tabla "Clases resistentes de la M.L.E." (imagen verificada).
+
+| Propiedad | Símbolo | GL20h | GL22h | GL24h | GL26h | GL28h | GL30h | GL32h |
+|---|---|---|---|---|---|---|---|---|
+| f_m,g,k (flexión, N/mm²) | f_m,g,k | 20 | 22 | 24 | 26 | 28 | 30 | 32 |
+| f_t,0,g,k (tracción ∥, N/mm²) | f_t,0,g,k | 16 | 17.6 | 19.2 | 20.8 | 22.3 | 24 | 25.6 |
+| f_t,90,g,k (tracción ⊥, N/mm²) | f_t,90,g,k | 0.5 (todas las clases) | | | | | | |
+| f_c,0,g,k (compresión ∥, N/mm²) | f_c,0,g,k | 20 | 22 | 24 | 26 | 28 | 30 | 32 |
+| f_c,90,g,k (compresión ⊥, N/mm²) | f_c,90,g,k | 2.5 (todas las clases) | | | | | | |
+| f_v,g,k (cortante y torsión, N/mm²) | f_v,g,k | 3.5 (todas las clases) | | | | | | |
+| f_r,g,k (cortante de rodadura, N/mm²) | f_r,g,k | 1.2 (todas las clases) | | | | | | |
+| E_0,g,mean (N/mm²) | E_0,g,mean | 8400 | 10500 | 11500 | 12100 | 12600 | 13600 | 14200 |
+| E_0,g,05 (N/mm²) | E_0,g,05 | 7000 | 8800 | 9600 | 10100 | 10500 | 11300 | 11800 |
+| E_90,g,mean (N/mm²) | E_90,g,mean | 300 (todas las clases) | | | | | | |
+| E_90,g,05 (N/mm²) | E_90,g,05 | 250 (todas las clases) | | | | | | |
+| G_g,mean (N/mm²) | G_g,mean | 650 (todas las clases) | | | | | | |
+| G_g,05 (N/mm²) | G_g,05 | 540 (todas las clases) | | | | | | |
+| G_r,g,mean (cortante de rodadura, N/mm²) | G_r,g,mean | 65 (todas las clases) | | | | | | |
+| G_r,g,05 (N/mm²) | G_r,g,05 | 54 (todas las clases) | | | | | | |
+| ρ_g,k (kg/m³) | ρ_g,k | 340 | 370 | 385 | 405 | 425 | 430 | 440 |
+| ρ_g,mean (kg/m³) | ρ_g,mean | 370 | 410 | 420 | 445 | 460 | 480 | 490 |
+
+**Nota — GL24h, discrepancia menor con el examen EM 2026-03:** la solución oficial del examen usa **ρ_k=380 kg/m³** para GL24h (Parte c, para calcular f_h,k del cordón inferior), mientras que esta tabla del teórico (EN 14080) da ρ_g,k=**385** kg/m³ para GL24h. Diferencia pequeña (~1.3%), probablemente por redondeo o versión de tabla distinta usada en la letra del examen; se usa el valor del enunciado/solución oficial (380 kg/m³) al resolver ese examen puntual, y el valor de tabla (385 kg/m³) como referencia general.
+
+## EC5 — Tabla 3.1: valores de k_mod
+
+**Referencia:** S07E01 - Flexión simple y tracción-compresión paralela a la fibra, p.9 (imagen verificada, Table 3.1 EC5).
+
+| Material | Norma | Clase de servicio | Permanente | Larga duración | Media duración | Corta duración | Instantánea |
+|---|---|---|---|---|---|---|---|
+| Madera aserrada (solid timber) | EN 14081-1 | 1 | 0.60 | 0.70 | 0.80 | 0.90 | 1.10 |
+| | | 2 | 0.60 | 0.70 | 0.80 | 0.90 | 1.10 |
+| | | 3 | 0.50 | 0.55 | 0.65 | 0.70 | 0.90 |
+| Madera laminada encolada (glued laminated timber) | EN 14080 | 1 | 0.60 | 0.70 | 0.80 | 0.90 | 1.10 |
+| | | 2 | 0.60 | 0.70 | 0.80 | 0.90 | 1.10 |
+| | | 3 | 0.50 | 0.55 | 0.65 | 0.70 | 0.90 |
+
+Combinación con acciones de distinta duración → se usa el k_mod de la acción de **menor** duración (más desfavorable) presente en esa combinación.
+
+## EC5 — Table 2.3: valores de γ_M
+
+**Referencia:** S07E01 - Flexión simple y tracción-compresión paralela a la fibra, p.8 (imagen verificada, Table 2.3 EC5).
+
+| Material | γ_M (combinaciones fundamentales) |
+|---|---|
+| Madera aserrada (solid timber) | 1.3 |
+| Madera laminada encolada (glued laminated timber) | 1.25 |
+| LVL, contrachapado, OSB | 1.2 |
+| Tableros de partículas (particleboards) | 1.3 |
+| Tableros de fibras duros/medios/MDF/blandos | 1.3 |
+| Uniones (connections) | 1.3 |
+| Placas metálicas dentadas (punched metal plate fasteners) | 1.25 |
+| **Combinaciones accidentales** (cualquier material) | **1.0** |
 
 ## UNIT 1261:2018 — Tabla A.1: valores característicos de calidades visuales EC1/EC0 (pino taeda/elliottii, Uruguay)
 

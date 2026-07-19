@@ -15,23 +15,53 @@ con:
 **f_d = k_mod · (f_k · k_h / γ_M) · k_sys**
 
 donde:
-- **f_k**: valor característico de la propiedad resistente (percentil 5%, de la tabla de clase resistente, p.ej. EN 338 para madera aserrada, o la norma de GL para laminada encolada).
-- **γ_M**: coeficiente parcial de seguridad del material (a verificar valor exacto vigente por tipo de material en la sesión correspondiente — pendiente de confirmar en próximas partes prácticas).
-- **k_mod**: factor de modificación por efecto combinado de la duración de la carga y la clase de servicio (humedad). Se determina con la duración de carga de **la acción variable predominante de la combinación** considerada y la clase de servicio del ambiente.
-- **k_h**: coeficiente de altura/canto (efecto de tamaño), aplica a f_m,k y f_t,0,k para piezas de canto/sección menor a la de referencia.
-- **k_sys**: coeficiente de carga compartida (sistema), >1 cuando varios elementos paralelos comparten y redistribuyen carga (p.ej. viguetas de entrepiso). En el examen EM 2026-03 se indica explícitamente despreciarlo (k_sys=1) para el montante y las diagonales de la cercha.
+- **f_k**: valor característico de la propiedad resistente (percentil 5%, de la tabla de clase resistente, p.ej. EN 338 para madera aserrada, o EN 14080 para laminada encolada GL).
+- **γ_M**: coeficiente parcial de seguridad del material (EC5 Table 2.3, verificado por imagen, S07E01 p.8): **madera aserrada (solid timber) = 1.30**; **madera laminada encolada (glued laminated timber) = 1.25**; conexiones/uniones = 1.30; placas metálicas dentadas = 1.25; **combinaciones accidentales = 1.00** (para todos los materiales).
+- **k_mod**: factor de modificación por efecto combinado de la duración de la carga y la clase de servicio (humedad). Se determina con la duración de carga de **la acción variable predominante de la combinación** considerada (S07E01: "en una combinación aplica el k_mod de la carga de MENOR duración") y la clase de servicio del ambiente. Ver tabla completa (EC5 Tabla 3.1) en `TABLAS.md`.
+- **k_h**: coeficiente de altura/canto (efecto de tamaño), aplica a f_m,k y f_t,0,k (S07E01 p.12):
+  - Madera aserrada: h<150 mm → k_h=mín{(150/h)^0.2 ; 1.3}; h≥150 mm → k_h=1.
+  - Madera laminada encolada: h<600 mm → k_h=mín{(600/h)^0.1 ; 1.1}; h≥600 mm → k_h=1.
+- **k_sys**: coeficiente de carga compartida (sistema). Carga no compartida: k_sys=1. Carga compartida (S07E01 p.13): k_sys=1.1, para viguetas de forjado (luz<6 m), correas en cubiertas planas (luz<6 m), cerchas de cubierta (luz<12 m y separación entre ejes<1.2 m), montantes de muros entramados (altura<4 m) — siempre que el sistema de reparto (entablonado/tablero) cumpla los requisitos de continuidad de la norma. En el examen EM 2026-03 se indica explícitamente despreciarlo (k_sys=1) para el montante y las diagonales de la cercha (Parte a).
 
-*(Los valores numéricos exactos de γ_M, k_mod por duración/clase de servicio, k_h y k_sys se completarán y verificarán contra S06E02, S07E01 y S07E04 a medida que se resuelvan las partes prácticas que los requieran.)*
+## Combinación de acciones (S06E02)
 
-## Combinación de acciones (ELU / accidental) — pendiente de detallar
+**Referencia:** S06E02 - Acciones y combinaciones de acciones.
 
-**Referencia:** S06E02 - Acciones y combinaciones de acciones (a revisar en detalle al resolver la Parte a/b del examen EM 2026-03).
+**ELU, situación persistente o transitoria** (combinación fundamental):
 
-Estructura general esperada (a confirmar coeficientes exactos contra S06E02):
-- Combinación fundamental (persistente/transitoria): γ_G·G + γ_Q1·Q1 + Σ γ_Qi·ψ0,i·Qi (con Q1 la variable dominante).
-- Combinación accidental (p.ej. incendio): G + ψ1,1·Q1 (o ψ2,1 según el caso) + acción accidental, sin mayorar acciones (coeficientes parciales = 1).
+F_d = Σ_j γ_G,j·G_k,j + γ_Q,1·Q_k,1 + Σ_i≥2 γ_Q,i·ψ_0,i·Q_k,i
 
-*(Pendiente confirmar exactamente qué ψ corresponde a la acción variable principal en combinación accidental de incendio, y los valores de γ_G, γ_Q usados en la combinación fundamental, contra S06E02.)*
+con γ_G,sup=1.35 (si el efecto total de las permanentes es desfavorable) o γ_G,inf=1.00 (si es favorable); γ_Q,1=γ_Q,i=1.50 (o 0 si la acción variable es favorable). **En principio cualquier acción variable puede ser la principal — se debe analizar caso a caso** (probar la combinación con cada variable como principal y quedarse con la más desfavorable para el efecto buscado; ver ejemplo aplicado en `resueltos/Examen EM 2026-03/RESOLUCION.md` Parte a, donde se comparan SCU-principal/viento-concomitante vs. viento-principal/SCU-concomitante).
+
+**ELU, situación accidental** (p.ej. incendio):
+
+F_d = Σ_j G_k,j + A_d + ψ_1,1·Q_k,1 + Σ_i≥2 ψ_2,i·Q_k,i
+
+Sin mayorar ninguna acción (coeficientes parciales=1, γ_M para el material también =1 en el caso de γ_M, o el factor específico k_fi en fuego — ver `FORMULARIO.md` §Comprobación a fuego). La acción variable principal (Q_k,1) entra con su **valor frecuente** (ψ_1,1), y las concomitantes con su **valor cuasi-permanente** (ψ_2,i). Igual que en ELU fundamental, cualquier variable puede ser la principal — se analiza caso a caso cuál combinación es la exigida por el enunciado (p.ej. "combinación accidental de incendio que considera a la sobrecarga de uso como acción principal" → usa ψ_1,SCU, y el resto de variables con ψ_2).
+
+**ELS:**
+- Combinación característica: Σγ_G,j·G_k,j + Q_k,1 + Σψ_0,i·Q_k,i (γ=1 en ELS)
+- Combinación frecuente: ΣG_k,j + ψ_1,1·Q_k,1 + Σψ_2,i·Q_k,i
+- Combinación cuasi-permanente: ΣG_k,j + Σψ_2,i·Q_k,i
+
+## Compresión paralela a la fibra sin/con inestabilidad (pandeo flexional)
+
+**Referencia:** S07E01 (fórmula base) + S07E04 (coeficiente k_c).
+
+**Sin inestabilidad** (solo válida para piezas poco esbeltas o verificaciones muy localizadas, S07E01 p.19): σ_c,0,d ≤ f_c,0,d = k_mod·(f_c,0,k/γ_M)·k_sys (no lleva k_h).
+
+**Con inestabilidad — pandeo flexional (S07E04, Ec. 8.41/8.42):** σ_c,0,d ≤ k_c·f_c,0,d, verificando en ambas direcciones principales (y, z) con el menor k_c gobernando:
+
+1. Esbeltez mecánica: λ = l_ef/i, con l_ef=long. de pandeo (=long. real si biarticulada sin arriostrar intermedio) e i=radio de giro (i_y=0.289h, i_z=0.289b en sección rectangular b×h).
+2. Esbeltez relativa: λ_rel = (λ/π)·√(f_c,0,k/E_0,05)
+3. Factor de imperfección: **β_c = e·π·√(3·E_0,05/f_c,0,k)·(f_c,0,k/f_m,k)** — ⚠️ la razón f_c,0,k/f_m,k NO lleva raíz cuadrada (a diferencia del primer factor, que sí); verificado reproduciendo el ejemplo numérico de S07E04 p.26-29 (C14, e=1/400 → β_c≈0.27) antes de aplicar la fórmula a un caso nuevo.
+   - **e = 1/400 para madera aserrada (maciza)**; **e = 1/1000 para madera laminada encolada (MLE/GL) y LVL** (S07E04 p.13, versión EC5 2025).
+4. Factor auxiliar: φ_c = 0.5·[1+β_c·(λ_rel−0.3)+λ_rel²]
+5. Coeficiente de inestabilidad: k_c = 1/(φ_c+√(φ_c²−λ_rel²))
+
+**Si λ_rel≤0.3, k_c=1** (no hace falta calcular la curva de pandeo — la pieza no es lo bastante esbelta para que el pandeo gobierne sobre la resistencia de sección).
+
+Para **pilares compuestos** (2/3/4 cordones con separadores o presillas) existe un procedimiento adicional con esbeltez efectiva λ_ef (S07E04 p.31-41) — no usado aún en ningún examen resuelto.
 
 ## Ensayo de flexión en 4 puntos (EN 408)
 
