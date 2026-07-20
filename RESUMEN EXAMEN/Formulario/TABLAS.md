@@ -224,3 +224,20 @@ Relaciones directas con E_L: G_TL=E_L/17.25; G_LR=E_L/14.9 (coníferas).
 | ν_TL | 0.02 | 0.033 |
 
 **Simplificación estructural a 2 direcciones (paralela/perpendicular a la fibra), S02E03 p.29-32:** E_0=E_L; E_90≈E_0/30 (coníferas) o E_0/15 (frondosas); G≈E_0/16. Ver desarrollo conceptual completo en `RESUMEN EXAMEN/Teorico/RESUMEN_TEORICO.md` §12 y fórmulas en `FORMULARIO.md` §"Constantes elásticas del comportamiento ortótropo y su simplificación estructural".
+
+## Vuelco lateral en vigas — Tabla B.3 EC5: coeficientes k1, k2 (vigas biapoyadas con apoyos en horquilla)
+
+**Referencia:** S07E05 - Inestabilidad en vigas flexionadas, p.13 (imagen verificada, "Table B.3 — Single-span fork-supported beams: typical values of k1 and k2").
+
+| Caso | Forma del diagrama de momento | Momento de referencia | k₁ | k₂ |
+|---|---|---|---|---|
+| a) | Momento constante M en ambos extremos | M | 1.00 | 0 |
+| b) | Momento M y ψM en extremos opuestos | M | 1.77−ψ | 0 |
+| c) | Carga puntual P centrada | P·l/4 | 1.35 | 1.74 |
+| d) | Carga puntual P a l/4 | 3·P·l/16 | 1.45 | 1.23 |
+| e) | Dos cargas puntuales P a l/4 y 3l/4 | P·l/4 | 1.04 | 1.33 |
+| f) | Tres cargas puntuales P a l/4, l/2, 3l/4 | P·l/2 | 1.18 | 1.50 |
+| **g)** | **Carga uniformemente repartida p** | **p·l²/8** | **1.13** | **1.44** |
+| h) | Momento M en un extremo + carga uniforme p | M | 1.31 | 0.41 |
+
+Notas: k₁ y k₂ dependen de la forma del diagrama de momento flector (a mayor variación del momento a lo largo de la luz, menor l_ef relativo, más eficiente frente a vuelco lateral). El caso g) (carga uniformemente repartida) es el habitual para correas/viguetas de cubierta o entrepiso bajo carga distribuida — usado en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte a. Tablas B.4 (vigas biempotradas) y B.5 (voladizos) existen en la misma fuente para otras condiciones de apoyo, no transcriptas por no haberse usado aún en ningún examen resuelto.

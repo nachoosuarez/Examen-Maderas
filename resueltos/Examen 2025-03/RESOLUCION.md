@@ -216,4 +216,124 @@ donde w_PP, w_SCU son las deformaciones **instantáneas** (elásticas) bajo el v
 
 ---
 
-*(Parte teórica completa: 6/6 preguntas resueltas. Continúa en una próxima corrida: Partes a/b/c de la parte práctica.)*
+*(Parte teórica completa: 6/6 preguntas resueltas.)*
+
+---
+
+## Parte práctica
+
+### Parte a (23 puntos)
+
+**Enunciado:** "Realizar la comprobación a flexión esviada con inestabilidad de la correa indicada en la figura para la combinación persistente que considera a la sobrecarga de uso como acción principal y que no considera al viento como acción concomitante. Para la verificación, considerar un coeficiente de carga compartida k_sys=1.1."
+
+**Comprobación que corresponde y por qué:** la correa es una viga biapoyada (apoyo en cada cercha, luz=separación entre cerchas=4.00 m) que recibe la carga de la cubierta **inclinada** (aplicada verticalmente por gravedad, pero la correa está orientada según la pendiente del faldón). Al descomponer la carga vertical según los ejes locales de la sección inclinada, aparecen **dos componentes de flexión simultáneas**: una perpendicular a la cubierta (que flecta a la correa según su eje fuerte y, con h=200 mm) y otra paralela a la cubierta, en la dirección de la pendiente (que flecta según su eje débil z, con b=60 mm) — esto es exactamente la **flexión esviada** (S07E06, "4. FLEXIÓN ESVIADA: ejemplo cálculo correa", el mismo caso de estudio que este ejercicio). No hay esfuerzo axil en la correa (no forma parte de la triangulación de la cercha, solo se apoya sobre el cordón superior), por lo que no corresponde flexo-compresión ni flexo-tracción. El enunciado exige explícitamente considerar los **efectos de inestabilidad**: dado que el eje fuerte de flexión (y, la dirección con mayor momento y mayor rigidez) puede sufrir **vuelco lateral** (pandeo lateral-torsional, S07E05) si el borde comprimido no está impedido lateralmente en toda su longitud — dato no garantizado en el enunciado para la correa (a diferencia de la Parte b, donde sí se indica explícitamente el arriostramiento de los nudos de la cercha) —, corresponde calcular el coeficiente k_crit correspondiente y no asumirlo igual a 1.
+
+#### 1. Geometría de la correa y tributaria de carga
+
+La correa señalada en la figura se ubica sobre el tramo recto del cordón superior entre el nudo Q2 (a 12.0 m de A, sobre el cordón superior) y el apoyo B — el primero de los dos puntos de apoyo de correa marcados en ese tramo, contando desde Q2 (a 1/3 de la distancia Q2–B). Con la geometría reconstruida de la figura (ver "Datos generales" arriba):
+
+- Ángulo del faldón: **α = atan(4.5/9.0) = 26.565°** (cos α=0.8944, sin α=0.4472).
+- Todo el cordón superior entre Q2 y B es un único tramo recto (colineal con Apex–Q2), con **3 correas equiespaciadas** en ese tramo (2 marcas intermedias entre los nudos Q2 y B, verificado con zoom de alta resolución sobre el PDF vectorial de la letra). Longitud real del tramo Q2–B = 6.708 m (=2·√(3²+1.5²), con el rafter recorriendo Δx=6 m, Δy=−1.5 m por cada tercio) → **espaciamiento entre correas = 6.708/3 = √5 ≈ 2.236 m**, medido a lo largo de la pendiente real del faldón (no en proyección horizontal).
+- **Luz de la correa:** 4.00 m (separación entre cerchas — las correas apoyan de cercha a cercha, en la dirección de la cumbrera, perpendicular al plano de la cercha).
+- **Ancho tributario de carga:** 2.236 m (espaciamiento entre correas, ya que la carga se reparte "equitativamente" según el enunciado — para una correa interior con vecinas equiespaciadas a ambos lados, el ancho tributario iguala el espaciamiento).
+
+*(Nota de verificación: el zoom vectorial del PDF muestra 2 marcas de correa en el tramo A–Q1 (3 partes de 2.236 m) y 1 marca en Q1–Apex (2 partes de 1.677 m), patrón no uniforme pero simétrico repetido en Apex–Q2/Q2–B; la correa señalada explícitamente con la etiqueta "correa" en la figura es la primera del tramo Q2–B contando desde Q2, en la zona de espaciamiento 2.236 m.)*
+
+#### 2. Combinación de acciones (S06E02) y carga de diseño sobre la correa
+
+Combinación persistente/transitoria (fundamental ELU) con la sobrecarga de uso como acción principal y **sin viento** (excluido explícitamente por el enunciado, ni siquiera como concomitante):
+
+q_d = γ_G·q_PP + γ_Q·q_SCU = 1.35·q_PP + 1.5·q_SCU
+
+q_d = 1.35·0.60 + 1.5·0.40 = 0.81 + 0.60 = **1.41 kN/m²**
+
+Multiplicando por el ancho tributario (2.236 m) se obtiene la carga lineal vertical sobre la correa:
+
+**q_d = 1.41 × 2.236 ≈ 3.153 kN/m** (vertical, por gravedad)
+
+#### 3. Descomposición en ejes locales de la correa (flexión esviada)
+
+La correa está orientada con su mayor rigidez (h=200 mm) en el plano perpendicular a la cubierta (dato del enunciado). La carga vertical q_d, actuando sobre una correa inclinada un ángulo α respecto a la horizontal, se descompone en:
+
+- **Componente perpendicular a la cubierta** (flecta según el eje fuerte y): q_⊥ = q_d·cos α = 3.153×0.8944 ≈ **2.820 kN/m**
+- **Componente paralela a la cubierta, en la dirección de la pendiente** (flecta según el eje débil z): q_∥ = q_d·sin α = 3.153×0.4472 ≈ **1.410 kN/m**
+
+Momentos de diseño (correa biapoyada, luz L=4.00 m, carga uniforme):
+
+M_y,d = q_⊥·L²/8 = 2.820×4.00²/8 ≈ **5.640 kN·m**
+M_z,d = q_∥·L²/8 = 1.410×4.00²/8 ≈ **2.820 kN·m**
+
+#### 4. Tensiones de diseño (sección 60×200 mm²)
+
+W_y = b·h²/6 = 60×200²/6 = 400 000 mm³ ; W_z = h·b²/6 = 200×60²/6 = 120 000 mm³
+
+σ_m,y,d = M_y,d/W_y = 5.640×10⁶/400 000 ≈ **14.10 MPa**
+σ_m,z,d = M_z,d/W_z = 2.820×10⁶/120 000 ≈ **23.50 MPa**
+
+(Nótese que, pese a que M_z,d es la mitad de M_y,d, σ_m,z,d resulta **mayor** que σ_m,y,d: es la esencia de la flexión esviada en correas de sección esbelta — el módulo resistente del eje débil, W_z, es 3.33 veces menor que W_y, penalizando la componente paralela a la pendiente pese a ser la de menor momento.)
+
+#### 5. Resistencias de diseño (S07E01 + S03E01, C24 aserrada, ver `TABLAS.md`)
+
+- **f_m,k = 24.0 MPa** (C24, EN 338:2010).
+- **k_mod = 0.80** — Tabla 3.1 EC5: madera aserrada, clase de servicio 1 (nave con HR 40-60%, coherente con CS1), duración **media** — la única acción variable presente en esta combinación es la sobrecarga de uso (el viento está excluido por el enunciado), y su duración es media (dato del enunciado general).
+- **γ_M = 1.3** (madera aserrada, EC5 Table 2.3).
+- **k_sys = 1.1** — impuesto explícitamente por el enunciado (correas de cubierta con reparto transversal vía el sistema de cubierta, S07E01 p.13).
+- **k_h** (S07E01 p.12, madera aserrada): k_h,y = 1.0 (h=200 mm ≥150 mm, no aplica); k_h,z = mín{(150/60)^0.2 ; 1.3} ≈ **1.201** (b=60 mm<150 mm). *(Metodología verificada contra el ejemplo del propio teórico S07E06 "FLEXIÓN ESVIADA: ejemplo cálculo correa", que aplica exactamente el mismo criterio con b=80 mm → k_h,z=1.13.)*
+
+f_m,y,d = k_mod·k_sys·(f_m,k·k_h,y/γ_M) = 0.80×1.1×(24.0×1.0/1.3) ≈ **16.25 MPa**
+f_m,z,d = k_mod·k_sys·(f_m,k·k_h,z/γ_M) = 0.80×1.1×(24.0×1.201/1.3) ≈ **19.51 MPa**
+
+#### 6. Coeficiente de inestabilidad por vuelco lateral k_crit (S07E05)
+
+El eje fuerte (y) de la correa puede pandear lateral-torsionalmente si su borde comprimido no está arriostrado en toda su longitud (no garantizado por el enunciado para la correa). Metodología de la "nueva versión de EC5" (formato Ayrton-Perry, análogo al k_c de pilares — S07E05 p.11-16):
+
+**Esbeltez relativa en flexión:**
+
+λ_rel,m = √(f_m,k / σ_m,crit)
+
+σ_m,crit = [π·b² / (4·h·l_ef)] · √(1−0.63·b/h) · E_0,05
+
+con **l_ef = L/(k₁·k_ecc)**: para viga biapoyada con apoyos en horquilla (fork-supported) bajo carga uniformemente repartida, **k₁=1.13** (Tabla B.3, caso (g), S07E05 p.13); se asume carga aplicada en el centro de gravedad de la sección (hipótesis base del modelo de Flint 1950, S07E05 p.4), por lo que **k_ecc=1** (excentricidad a_z=0).
+
+l_ef = 4000/(1.13×1) ≈ **3540 mm**
+
+Con **E_0,05 = 7400 N/mm²** (C24) y **G_0,05 ≈ E_0,05/16 ≈ 462.5 N/mm²** (aproximación de la simplificación estructural E/G≈16, S02E03 — EN 338 no tabula G_0,05 para madera aserrada, solo G_mean, ver nota de verificación en `TABLAS.md`):
+
+σ_m,crit = [π×60²/(4×200×3540)] × √(1−0.63×60/200) × 7400 ≈ **26.61 MPa**
+
+λ_rel,m = √(24.0/26.61) ≈ **0.950** (>0.75, por lo que el vuelco lateral gobierna y k_crit<1: no puede tomarse k_crit=1 directamente).
+
+**Factores de imperfección** (Tabla 8.2 EC5 "nueva versión", S07E05 p.16 — madera **aserrada**, e=1/400):
+
+θ_twist = L/(1500·h) = 4000/(1500×200) ≈ 0.01333
+β_θ = θ_twist·(h/b) = 0.01333×(200/60) ≈ **0.0444**
+β_m = e·(h/b)·(π/2)·√(E_0,k/G_0,k) = (1/400)×(200/60)×(π/2)×√(7400/462.5) = (1/400)×3.333×1.571×4.0 ≈ **0.0524**
+
+φ_m = 0.5·[1+β_θ+β_m·(λ_rel,m−0.55)+λ_rel,m²] = 0.5×[1+0.0444+0.0524×(0.950−0.55)+0.950²] ≈ **0.984**
+
+**k_crit = 1/(φ_m+√(φ_m²−λ_rel,m²)) ≈ 1/(0.984+√(0.968−0.902)) ≈ 0.807**
+
+*(Nota de verificación de notación: el propio teórico S07E05 llama a este coeficiente "k_m" en sus fórmulas de derivación (p.11-16) pero "k_crit" en su resumen final (p.33) y en la fórmula combinada de S07E06 (DIN 1052:2008, p.16-17); en esa misma fórmula combinada de S07E06 el símbolo "k_m" se reutiliza con un significado **distinto**: el factor de reducción por flexión esviada (0.7 para secciones rectangulares, el mismo rol que "k_red" en la verificación sin inestabilidad). Para evitar la ambigüedad, en esta resolución se llama **k_crit** al coeficiente de vuelco lateral (función de λ_rel,m) y **k_m=0.7** al coeficiente de flexión esviada, siguiendo la notación EC5 estándar.)*
+
+#### 7. Verificación a flexión esviada con inestabilidad (S07E06, fórmula DIN 1052:2008 con N_d=0)
+
+Con esfuerzo axil nulo (σ_c,0,d=0), la fórmula general de flexo-compresión con pandeo y vuelco lateral simultáneos (S07E06 p.16-17) se reduce a las dos comprobaciones de interacción biaxial con inestabilidad en el eje y:
+
+σ_m,y,d/(k_crit·f_m,y,d) + k_m·(σ_m,z,d/f_m,z,d) ≤ 1
+k_m·(σ_m,y,d/f_m,y,d) + (σ_m,z,d/f_m,z,d) ≤ 1
+
+con **k_m = 0.7** (secciones rectangulares en madera aserrada, MLE o microlaminada, S07E06 p.7,11).
+
+**Verificación 1:** 14.10/(0.807×16.25) + 0.7×(23.50/19.51) = 14.10/13.11 + 0.7×1.204 = 1.075 + 0.843 = **1.919**
+
+**Verificación 2:** 0.7×(14.10/16.25) + 23.50/19.51 = 0.7×0.868 + 1.204 = 0.608 + 1.204 = **1.812**
+
+**Gobierna la Verificación 1: coeficiente de verificación a flexión esviada con inestabilidad ≈ 1.92 → 192 %. NO CUMPLE.**
+
+*(Para contexto: incluso sin considerar los efectos de inestabilidad —es decir, con k_crit=1 en la Verificación 1—, los coeficientes resultan 1.71 y 1.81 respectivamente: la sección **ya incumple por flexión esviada simple**, dominado casi enteramente por el término del eje débil z (σ_m,z,d/f_m,z,d≈1.20 por sí solo, antes de sumar el término del eje y). La inestabilidad por vuelco lateral empeora adicionalmente el término del eje y —de 0.868 a 1.075—, pero no es la causa principal del incumplimiento: la correa de 60×200 mm² en C24 resulta insuficiente frente a la componente de carga paralela a la pendiente (flexión según el eje débil), con el ancho tributario de ≈2.24 m que resulta de la separación de correas mostrada en la figura.)*
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen (ver nota al inicio del documento).
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación fundamental ELU, sin concomitancia del viento por indicación expresa del enunciado); S07E01 - Flexión simple y tracción-compresión paralela a la fibra (p.9 Tabla 3.1 k_mod, p.8 Table 2.3 γ_M, p.12-13 k_h y k_sys); S07E05 - Inestabilidad en vigas flexionadas (p.4-9 M_crit/σ_m,crit de Flint 1950 y simplificación EC5 para sección rectangular; p.11-13 λ_rel,m, l_m,ef=L/(k1·kecc), Tabla B.3 caso (g) k1=1.13 para viga biapoyada con carga uniforme; p.15-16 φ_m, β_θ, β_m, k_crit, Tabla 8.2 factores de imperfección, e=1/400 aserrada); S07E06 - Combinación de esfuerzos (p.3-5 flexión esviada sin inestabilidad, k_red=0.7, ejemplo numérico de correa; p.16-17 fórmula combinada DIN 1052:2008 con k_crit y k_m, resumen de notación EC5 vs. DIN); S02E03 - Propiedades mecánicas (p.32, aproximación G≈E_0/16 usada para estimar G_0,05, no tabulado en EN 338 para madera aserrada); EN 338:2010 (valores característicos C24).
+
+*(Parte a completa.)*

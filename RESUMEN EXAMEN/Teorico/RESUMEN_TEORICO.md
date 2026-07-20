@@ -20,6 +20,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
 | Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
 | Contenido de humedad — métodos de medición y parámetros mínimos de caracterización | 1 | EM 2025-03 (P3) |
+| Flexión esviada en correas y vuelco lateral (k_crit) con formato Ayrton-Perry | 1 | EM 2025-03 (Parte a) |
 
 ---
 
@@ -365,3 +366,33 @@ El contenido de humedad (CH) es una variable de control crítica en la caracteri
 Estas tres propiedades (ρ, E₀, f_m), procesadas estadísticamente (percentil 5% o valor medio, EN 384/EN 14358), alimentan la asignación de clases resistentes (EN 338) y la calibración de máquinas de clasificación mecánica (EN 14081-2, ver tema 2).
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Contenido de humedad — métodos de medición (caracterización)".
+
+---
+
+## 15. Flexión esviada en correas y vuelco lateral (k_crit) con formato Ayrton-Perry
+
+**Referencias:** S07E05 - Inestabilidad en vigas flexionadas (p.4-16); S07E06 - Combinación de esfuerzos (p.3-5, 16-17).
+
+### Concepto — flexión esviada
+Una correa de cubierta apoya inclinada según la pendiente del faldón, orientada de forma que su mayor rigidez (mayor canto h) resiste la componente de la carga de gravedad **perpendicular a la cubierta** (eje fuerte y), mientras que la componente paralela a la pendiente (eje débil z, menor ancho b) genera flexión simultánea según el eje débil — esto es la **flexión esviada** (biaxial): σ_m,y,d/f_m,y,d + k_red·σ_m,z,d/f_m,z,d ≤ 1 (y la combinación cruzada), con **k_red=0.7** para secciones rectangulares. Es un caso donde, aunque el momento según el eje débil (M_z) sea menor que el fuerte (M_y), la tensión resultante (σ_m,z,d) puede ser mayor debido al módulo resistente W_z mucho menor (W_z=h·b²/6 «W_y=b·h²/6 si b«h) — la flexión esviada puede gobernar el dimensionado de una correa pese a la aparente "eficiencia" de su orientación.
+
+### Concepto — vuelco lateral (inestabilidad en el eje fuerte)
+Si el borde comprimido de la correa (bajo flexión según el eje fuerte y) no está arriostrado lateralmente en toda su longitud, puede producirse pandeo lateral-torsional (vuelco lateral), reduciendo la resistencia efectiva a flexión de ese eje mediante el coeficiente **k_crit<1** (S07E05). El procedimiento (versión revisada de EC5) usa un formato **Ayrton-Perry**, análogo en estructura al del k_c de pilares comprimidos (S07E04, tema 8):
+
+1. **Esbeltez relativa:** λ_rel,m=√(f_m,k/σ_m,crit), con σ_m,crit=[πb²/(4h·l_ef)]·√(1−0.63b/h)·E_0,05 (derivada de M_crit=(π/l)√(E_0,05·I_z·G_0,05·I_T), modelo de Flint 1950).
+2. **Longitud eficaz:** l_ef=L/(k₁·k_ecc), con k₁ tabulado según la forma del diagrama de momento (Tabla B.3 EC5 — k₁=1.13 para carga uniformemente repartida sobre viga biapoyada fork-supported, el caso habitual de correas) y k_ecc=1 si la carga se aplica en el centro de gravedad de la sección.
+3. **Coeficiente de inestabilidad:** k_crit=1/(φ_m+√(φ_m²−λ_rel,m²)), con φ_m=0.5·[1+β_θ+β_m·(λ_rel,m−0.55)+λ_rel,m²]; β_m (bow imperfection)=e·(h/b)·(π/2)·√(E_0,k/G_0,k) con e=1/400 aserrada ó 1/1000 MLE; β_θ (twist imperfection)=θ_twist·(h/b) con θ_twist=L/(1500h).
+4. Solo debe verificarse si λ_rel,m>0.3^0.25≈0.75 (umbral, análogo al 0.3 de esbeltez mecánica en k_c); por debajo, k_crit=1.
+5. **G_0,05 no tabulado en EN 338 para madera aserrada** (solo G_mean) — se aproxima G_0,05≈E_0,05/16 (simplificación E/G≈16, S02E03) en su ausencia.
+
+### Nota de notación (ambigüedad detectada en el propio teórico)
+El coeficiente de vuelco lateral se llama **"k_m"** en las fórmulas de derivación de S07E05 (p.11-16) pero **"k_crit"** en su resumen final (p.33) y en la fórmula combinada de flexo-compresión con inestabilidad de S07E06 (DIN 1052:2008, p.16-17) — donde, en esa misma fórmula, el símbolo **"k_m"** se reutiliza con un significado **distinto** (el factor de reducción por flexión esviada, mismo rol que k_red=0.7). Se recomienda usar siempre **k_crit** para el coeficiente de vuelco lateral y **k_m/k_red=0.7** solo para la interacción biaxial, para evitar confusión.
+
+### Combinación con inestabilidad (sin axil — N_d=0 en la fórmula general de flexo-compresión, S07E06 p.16-17)
+
+σ_m,y,d/(k_crit·f_m,y,d) + k_m·(σ_m,z,d/f_m,z,d) ≤ 1
+k_m·(σ_m,y,d/f_m,y,d) + (σ_m,z,d/f_m,z,d) ≤ 1
+
+Ver desarrollo numérico completo (correa 60×200mm C24, luz 4.00m, resultado NO CUMPLE con coeficiente ≈1.92, gobernado principalmente por el término del eje débil z incluso antes de aplicar k_crit) en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte a.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Vuelco lateral en vigas flexionadas (inestabilidad, ELU)" y §"Flexión esviada (biaxial, sin/con inestabilidad)"; tabla de k₁/k₂ en `TABLAS.md`.

@@ -215,19 +215,59 @@ Para vigueta biapoyada con carga uniformemente distribuida q: M_max = q·l²/8 (
 
 ## Vuelco lateral en vigas flexionadas (inestabilidad, ELU)
 
-**Referencia:** S07E05 - Inestabilidad en vigas flexionadas, p.15-16.
+**Referencia:** S07E05 - Inestabilidad en vigas flexionadas, p.4-16.
 
-**Cuándo aplica:** vigas/viguetas sometidas a flexión, cuyo borde comprimido pueda desplazarse lateralmente (pandeo lateral-torsional).
+**Cuándo aplica:** vigas/viguetas/correas sometidas a flexión según su eje fuerte, cuyo borde comprimido pueda desplazarse lateralmente (pandeo lateral-torsional).
 
-σ_m,y,d ≤ k_m·f_m,d
+**Nota de notación (ambigüedad del propio teórico):** el coeficiente de vuelco lateral se llama **k_m** en las fórmulas de derivación de S07E05 (p.11-16) pero **k_crit** en su resumen final (p.33) y en la fórmula combinada de flexo-compresión con inestabilidad de S07E06 (DIN 1052:2008, p.16-17) — donde, además, el símbolo **k_m** se reutiliza allí con un significado **distinto** (factor de reducción por flexión esviada, 0.7 para secciones rectangulares, el mismo rol que k_red). En este formulario se usa **k_crit** para el coeficiente de vuelco lateral (función de λ_rel,m) y **k_m=0.7** solo para el término de flexión esviada, para evitar la confusión.
 
-- **k_m = 1.0** si el desplazamiento lateral del borde comprimido está impedido a lo largo de toda la longitud del elemento (p.ej. entablonado de piso clavado al borde superior de viguetas de entrepiso) → la verificación queda automáticamente satisfecha.
-- En caso contrario, calcular la esbeltez relativa a flexión λ_rel,m y obtener k_m<1 mediante:
+σ_m,y,d ≤ k_crit·f_m,d
 
-  k_m = 1/(φ_m+√(φ_m²−λ_rel,m²)), con φ_m=0.5·[1+β_θ+β_m·(λ_rel,m−0.55)+λ_rel,m²]
+- **k_crit = 1.0** si el desplazamiento lateral del borde comprimido está impedido a lo largo de toda la longitud del elemento (p.ej. entablonado de piso clavado al borde superior de viguetas de entrepiso), o si λ_rel,m≤0.75 → la verificación queda automáticamente satisfecha (o casi, ver criterio de umbral abajo).
+- En caso contrario, calcular la esbeltez relativa a flexión λ_rel,m y obtener k_crit<1 mediante el mismo formato Ayrton-Perry usado para k_c en pilares (S07E04):
 
-  (β_θ: factor de imperfección por torsión; β_m: factor de imperfección por alabeo; valores de tabla — pendiente de completar cuando se use en una parte práctica).
-- La verificación de pandeo lateral-torsional solo debe realizarse si la esbeltez relativa supera un umbral (λ_c,z,rel²/2 + λ_m,rel⁴ > 0.3, aprox.); por debajo, no gobierna.
+  **1. Esbeltez relativa:** λ_rel,m = √(f_m,k/σ_m,crit)
+
+  σ_m,crit = [π·b²/(4·h·l_ef)] · √(1−0.63·b/h) · E_0,05  (sección rectangular; fórmula derivada de M_crit=(π/l)·√(E_0,05·I_z·G_0,05·I_T), Flint 1950, con I_z=hb³/12, I_T=(hb³/3)(1−0.63b/h))
+
+  con **l_ef = L/(k₁·k_ecc)** (L=luz o distancia entre puntos arriostrados lateralmente; apoyos en horquilla —fork-supported— que impiden el giro torsional en los extremos):
+  - **k₁** (coef. según distribución de momento flector, Tabla B.3 EC5 — viga biapoyada fork-supported): momento constante M, k₁=1.00; carga puntual centrada P, k₁=1.35; **carga uniformemente repartida q, k₁=1.13** (caso habitual de correas/viguetas); ver tabla completa en `TABLAS.md`.
+  - **k_ecc** (excentricidad de la carga respecto al centro de gravedad): k_ecc=η+√(η²+1), con η=k₂·(a_z/l)·√(E_0,05·I_z/(G_0,05·I_T)); **k_ecc=1** si la carga se aplica en el centro de gravedad de la sección (a_z=0, hipótesis base del modelo).
+
+  **2. Coeficiente de inestabilidad:**
+
+  k_crit = 1/(φ_m+√(φ_m²−λ_rel,m²)), con φ_m=0.5·[1+β_θ+β_m·(λ_rel,m−0.55)+λ_rel,m²]
+
+  **Factores de imperfección (Tabla 8.2 EC5, "nueva versión"):**
+  - β_m (bow imperfection) = e·(h/b)·(π/2)·√(E_0,k/G_0,k), con **e=1/400 madera aserrada, e=1/1000 MLE**.
+  - β_θ (twist imperfection) = θ_twist·(h/b), con θ_twist=L/(1500·h).
+  - Nota: EN 338 no tabula G_0,05 para madera aserrada (solo G_mean) — se aproxima **G_0,05≈E_0,05/16** (simplificación E/G≈16, S02E03) en ausencia de valor tabulado; para MLE (EN 14080) sí hay G_g,05 tabulado directamente (ver `TABLAS.md`).
+
+- La verificación de pandeo lateral-torsional solo debe realizarse si λ_c,z,rel²+λ_m,rel⁴ > 0.3 (con λ_c,z,rel=0 si no hay compresión simultánea → equivale a λ_rel,m>0.3^0.25≈0.740, práctica ≈0.75); por debajo, k_crit=1 y no gobierna.
+
+Ver desarrollo numérico completo (correa 60×200mm C24, L=4.00m) en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte a.
+
+## Flexión esviada (biaxial, sin/con inestabilidad)
+
+**Referencia:** S07E06 - Combinación de esfuerzos, p.3-5 (sin inestabilidad), p.16-17 (con inestabilidad).
+
+**Cuándo aplica:** elemento sometido a flexión simultánea según sus dos ejes principales (y, z) sin esfuerzo axil — típicamente correas de cubierta inclinadas, donde la carga de gravedad se descompone en una componente perpendicular a la cubierta (flexión según el eje fuerte y) y otra paralela a la pendiente (flexión según el eje débil z).
+
+**Sin efectos de inestabilidad:**
+
+σ_m,y,d/f_m,y,d + k_red·(σ_m,z,d/f_m,z,d) ≤ 1
+k_red·(σ_m,y,d/f_m,y,d) + (σ_m,z,d/f_m,z,d) ≤ 1
+
+con **k_red=0.7** (secciones rectangulares, madera aserrada/MLE/microlaminada) o 1.0 (otras secciones); σ_m,y,d=M_y,d/W_y (W_y=b·h²/6), σ_m,z,d=M_z,d/W_z (W_z=h·b²/6); f_m,y,d=k_mod·(f_m,k·k_h,y/γ_M)·k_sys, f_m,z,d=k_mod·(f_m,k·k_h,z/γ_M)·k_sys (k_h evaluado con la dimensión correspondiente a cada eje).
+
+**Con inestabilidad** (vuelco lateral en el eje y — fórmula DIN 1052:2008, S07E06 p.16-17, aquí con N_d=0 respecto a la fórmula general de flexo-compresión):
+
+σ_m,y,d/(k_crit·f_m,y,d) + k_m·(σ_m,z,d/f_m,z,d) ≤ 1
+k_m·(σ_m,y,d/f_m,y,d) + (σ_m,z,d/f_m,z,d) ≤ 1
+
+con **k_crit** el coeficiente de vuelco lateral (función de λ_rel,m, ver §"Vuelco lateral en vigas flexionadas") y **k_m=0.7** (mismo valor y rol que k_red, ver nota de notación en esa misma sección).
+
+Ver desarrollo numérico completo en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte a.
 
 ## Estado límite de deflexiones
 
