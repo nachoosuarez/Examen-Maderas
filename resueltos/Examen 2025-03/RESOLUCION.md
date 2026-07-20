@@ -430,3 +430,19 @@ f_t,0,d,fi = k_mod,fi·k_fi·f_t,0,k/γ_M,fi = 1×1.15×19.2/1 ≈ **22.08 MPa**
 **Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación accidental, viento como principal con ψ_1, SCU concomitante con ψ_2); S07E01 - Flexión simple y tracción-compresión paralela a la fibra (equilibrio de barras de cercha, miembros de fuerza nula); S07E04 - Inestabilidad en pilares comprimidos (no aplica aquí al resultar tracción, se documenta el criterio de decisión); S07E08 - Comprobación a fuego (β_n=0.70mm/min MLE conífera ρ≥290, d_ef=d_char,n+k_0·d_0, k_fi=1.15 MLE, f_d,fi=k_mod,fi·k_fi·f_k/γ_M,fi); EN 14080 (f_t,0,k GL24h).
 
 *(Parte b completa.)*
+
+---
+
+### Parte c (14 puntos) — PENDIENTE
+
+**Enunciado:** "Dimensionar la longitud mínima del cogote (a) y el ancho mínimo del apoyo (l) para la combinación persistente que considera a la sobrecarga de uso como acción principal y al viento como acción concomitante. En ambos casos expresar las dimensiones en mm, sin necesidad de incluir valores después de la coma."
+
+**Notas para continuar (próxima corrida):** el "cogote" es la unión tradicional a media madera/entalladura ("birdsmouth") entre el cordón superior y el cordón inferior en el apoyo (detalle en pág. 3 de la letra, `page3_img1.png`/`page3_full.png` en el scratchpad de esta sesión — no está en el material teórico bajo ese nombre, pero corresponde a la combinación de dos comprobaciones ya cubiertas en S07E02):
+
+1. **"a" (longitud del cogote):** se relaciona con la comprobación de **cortante en piezas con entalladuras en el apoyo** (S07E02, ver `FORMULARIO.md` §"Cortante en piezas con entalladuras en los apoyos" — fórmula k_v con parámetro x=distancia desde la reacción al arranque de la entalladura, ya transcripta). Corresponde verificar el cordón superior (o inferior, según cuál de los dos esté entallado en la figura) con la entalladura en el **mismo lado del apoyo** (caso más desfavorable, k_v<1), despejando la longitud mínima "a"≈"x" que satisface τ_d≤k_v·f_v,d.
+2. **"l" (ancho del apoyo):** se relaciona con la comprobación de **aplastamiento — compresión perpendicular a la fibra** (S07E02, ver `FORMULARIO.md` §"Aplastamiento" — **pendiente de completar el valor de k_mat** citado ahí, y verificar k_c,90 con el ejemplo numérico de S07E02 antes de aplicarlo), despejando el ancho de apoyo mínimo l tal que σ_c,90,d=R_d/(l·b)≤k_mat·k_c,90·f_c,90,d.
+3. **Reacción de diseño (R_d):** para la combinación persistente con SCU principal y viento concomitante (γ_G=1.35, γ_Q,SCU=1.5, γ_Q,W=1.5·ψ_0,W=1.5×0.6=0.9), calcular la reacción en el apoyo (A o B, según cuál se acote en la figura) de la cercha completa con la geometría corregida (nudos A,R1,Q1,Apex,Q2,R2,B — ver "Datos generales").
+4. Sección a verificar: la del **cordón** que se apoya directamente (aclarar en la figura cuál de los dos, superior o inferior, es el entallado) — en este examen, cordones GL24h 120×200 mm².
+5. Recordar expresar "a" y "l" en mm enteros (sin decimales), redondeando hacia el lado seguro (hacia arriba).
+
+**Referencias para continuar:** S07E02 - Cortante, torsión y tracción-compresión perpendicular a la fibra (p.16-18 k_v con entalladura; p.35-49 aplastamiento/compresión perpendicular, k_c,90, k_mat — completar); S09E01 - Tipos de uniones (verificar si trata uniones tradicionales tipo "cogote"/entalladura, no revisado aún en esta sesión).

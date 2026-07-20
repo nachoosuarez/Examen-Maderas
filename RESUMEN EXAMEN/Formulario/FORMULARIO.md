@@ -213,6 +213,24 @@ Para vigueta biapoyada con carga uniformemente distribuida q: M_max = q·l²/8 (
 - **k_c,90:** factor de difusión de tensiones de compresión perpendicular (tiene en cuenta cómo se distribuye la tensión de compresión bajo la superficie de apoyo, mayor que 1 en ciertas condiciones geométricas).
 - **k_mat:** factor adicional según el material (a confirmar valor exacto cuando se resuelva una parte práctica que lo requiera).
 
+## Cortante en piezas con entalladuras en los apoyos (ELU)
+
+**Referencia:** S07E02 - Cortante, torsión y tracción-compresión perpendicular a la fibra, p.16-18 (EC5 ec. 6.61-6.63, imágenes verificadas).
+
+**Cuándo aplica:** vigas/pares (p.ej. el cordón superior de una cercha en el nudo de apoyo, unión tipo "cogote"/birdsmouth) con una reducción local de canto (entalladura) cerca del apoyo.
+
+τ_d ≤ k_v·f_v,d
+
+- **Entalladura en el lado OPUESTO al apoyo** (fig. 6.11b): **k_v=1.0** (no penaliza).
+- **Entalladura en el MISMO lado que el apoyo** (fig. 6.11a, el caso relevante para el "cogote"): k_v = mín{ 1 ; k_n·(1+1.1·i^1.5/√h) / [√h·(√(α(1−α)) + 0.8·(x/h)·√(1/α−α²))] }, con:
+  - **i**: inclinación de la entalladura (pendiente del corte).
+  - **h**: canto total de la pieza sin entalladura (mm).
+  - **x**: distancia desde la línea de acción de la reacción en el apoyo hasta el arranque de la entalladura (mm).
+  - **α = h_ef/h** (h_ef: canto remanente en la sección entallada).
+  - **k_n**: 5 (madera maciza), 6.5 (madera laminada encolada), 4.5 (LVL/microlaminada).
+
+Ver aplicación al dimensionado del "cogote" (longitud mínima **a**, relacionada con x/geometría de la entalladura) en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte c (pendiente).
+
 ## Vuelco lateral en vigas flexionadas (inestabilidad, ELU)
 
 **Referencia:** S07E05 - Inestabilidad en vigas flexionadas, p.4-16.
