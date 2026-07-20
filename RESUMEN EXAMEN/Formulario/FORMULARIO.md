@@ -284,3 +284,44 @@ Para vigueta biapoyada con carga uniformemente distribuida q: M_max = q·l²/8 (
 | w_lim,max (mm) | 0.25 | 0.5 | 1.0 | 1.5 | 2.0 | (ídem col. IV-V, ver tabla) |
 
 Ver tabla completa (incluye f₁,lim=7 Hz para nivel VI vs. 8 Hz para I-V) en `TABLAS.md`.
+
+## Constantes elásticas del comportamiento ortótropo y su simplificación estructural
+
+**Referencia:** S02E01 - Anatomía y especies (p.64-71); S02E03 - Propiedades mecánicas (p.4-32).
+
+**Comportamiento ortótropo completo (3 direcciones L, R, T — 3 planos de simetría elástica):**
+- Módulos de elasticidad longitudinal: E_L, E_R, E_T (E_L≫E_R>E_T).
+- Módulos de elasticidad transversal (cortante): G_LR, G_LT, G_RT (G_LR, G_LT ≫ G_RT).
+- Coeficientes de Poisson: ν_LR, ν_LT, ν_RL, ν_RT, ν_TL, ν_TR, ligados por reciprocidad: ν_TL/E_T=ν_LT/E_L; ν_RL/E_R=ν_LR/E_L; ν_RT/E_R=ν_TR/E_T.
+- G = E/(2·(1+ν)) — relación isótropa clásica, NO aplica directamente entre direcciones distintas de la madera ortótropa (se usa solo dentro de cada par consistente de constantes).
+
+**Simplificación estructural a 2 direcciones (paralela / perpendicular a la fibra), S02E03 p.29-32:**
+- **E_0 = E_L** (se mantiene la dirección longitudinal, identificable con precisión en cualquier pieza).
+- **E_90** ≈ valor intermedio entre E_R y E_T: **E_90≈E_0/30 en coníferas**, **E_90≈E_0/15 en frondosas**.
+- **G ≈ E_0/16** (valor intermedio entre G_TL y G_LR) — usado también en el cálculo de la deformación por cortante en vigas de madera (ver §Estado límite de deflexiones).
+- **Por qué se simplifica:** una pieza aserrada/laminada de tamaño estructural no puede obtenerse con un único plano de corte (radial o tangencial puro) en toda su sección — el corte es necesariamente mixto según la posición respecto a la médula —, por lo que distinguir R de T dentro de la misma pieza es inviable en la práctica; en cambio, la dirección longitudinal (paralela al eje de la pieza) sí es identificable y controlable con precisión.
+
+**Valores numéricos de referencia (Argüelles y Arriaga, 1996 — coníferas / frondosas):**
+| Relación | Coníferas | Frondosas |
+|---|---|---|
+| E_L/E_R | 13 | 8 |
+| E_R/E_T | 1.6 | 1.7 |
+| E_L/E_T | 21 | 13.5 |
+| G_LR/G_RT | 10.3 | 3.4 |
+| G_TL/G_RT | 8.9 | 2.6 |
+
+Ver tabla completa de coeficientes de Poisson aproximados en `TABLAS.md`.
+
+## Contenido de humedad — métodos de medición (caracterización)
+
+**Referencia:** S02E02 - Propiedades físicas (p.9-13, 36).
+
+**Método gravimétrico (secado en estufa, método de referencia):**
+
+CH (%) = (m₁ − m₀) / m₀ × 100
+
+con m₁=masa de la muestra húmeda (recién extraída) y m₀=masa de la muestra tras secado en estufa a **103±2°C** hasta masa constante (diferencia entre pesadas sucesivas, en intervalo de 2 h, <0.1%). Método destructivo/lento pero de referencia.
+
+**Método eléctrico (xilohigrómetro):** medición no destructiva y rápida de un parámetro eléctrico (resistencia) correlacionado con el CH. **Válido solo para CH<30%** (por debajo del punto de saturación de las fibras, PSF).
+
+**Cuándo/por qué controlar el CH:** la resistencia y rigidez de la madera son muy sensibles al CH por debajo del PSF≈30% (relevante para clase de servicio y k_mod); los ensayos normalizados de caracterización se realizan a 20±2°C y 65±5% HR (H.E.H.≈12% en coníferas). La densidad se referencia siempre a CH=12% (S02E02 p.36).

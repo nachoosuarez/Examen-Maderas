@@ -17,6 +17,9 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Flexo-compresión / combinación de esfuerzos | 1 | EM 2026-03 (Parte b) |
 | Comprobación a fuego — método de la sección eficaz | 1 | EM 2026-03 (Parte b) |
 | Uniones tipo clavija con pernos — ecuaciones de Johansen | 1 | EM 2026-03 (Parte c) |
+| Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
+| Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
+| Contenido de humedad — métodos de medición y parámetros mínimos de caracterización | 1 | EM 2025-03 (P3) |
 
 ---
 
@@ -277,3 +280,73 @@ Sus dos hipótesis principales: (1) fricción entre piezas mínima (despreciable
 El primer término de cada fórmula de Johansen (0.5·f_h,k·t·d en doble cortadura con placas laterales) representa la capacidad si la madera se aplasta sin que el perno llegue a plastificarse (perno muy rígido/grueso respecto a la resistencia de la madera). El segundo término (con M_y,Rk) representa la capacidad si el perno plastifica antes de agotar la resistencia al aplastamiento de la madera (perno esbelto respecto a la madera). Cuál gobierna depende de la relación entre la resistencia al aplastamiento de la madera y la resistencia/rigidez del acero del conector para ese diámetro — por eso hay que calcular ambos y tomar el menor. Ver desarrollo numérico completo (piezas de distinta clase resistente conectadas con el mismo perno, cada una con su propio f_h,k y por tanto su propio modo de fallo gobernante) en `resueltos/Examen EM 2026-03/RESOLUCION.md`, Parte c.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Uniones tipo clavija con pernos — ecuaciones de Johansen (EC5, cap. 8)".
+
+---
+
+## 12. Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas
+
+**Referencias:** S02E01 - Anatomía y especies (p.64-71); S02E03 - Propiedades mecánicas (p.4-25).
+
+### Concepto
+La madera se modela como material **ortótropo**: 3 planos de simetría elástica mutuamente perpendiculares, según las direcciones **longitudinal (L)**, **radial (R)** y **tangencial (T)**. Esta anisotropía macroscópica tiene origen directo en la estructura celular microscópica y en la orientación de las microfibrillas de celulosa a nivel sub-microscópico.
+
+### Estructura microscópica (coníferas)
+- **Traqueidas (90-95% del volumen):** único tipo celular con doble función (sostén + conducción), orientadas **longitudinalmente**. Se distinguen traqueidas de **madera de primavera** (pared delgada, lumen amplio, función conductora, menor densidad) y de **madera de verano** (pared gruesa, lumen reducido, función de sostén, mayor densidad) dentro de cada anillo de crecimiento — a mayor proporción de madera de verano, mayor densidad y resistencia. En coníferas, a mayor anchura del anillo, **menor** densidad (más proporción relativa de primavera); en frondosas de anillo poroso ocurre lo contrario.
+- **Radios leñosos (5-10%):** traqueidas orientadas **radialmente**, función de almacenamiento/transporte horizontal, y de **trabazón** entre traqueidas longitudinales (aumentan la resistencia a compresión radial, reducen la resistencia a la hienda/rajadura en el plano que atraviesan).
+- **Canales resiníferos** (longitudinales y radiales): singularidad del género *Pinus*, almacenan resina.
+- Las frondosas, en cambio, separan función de sostén (fibras) y conducción (vasos) en dos tipos celulares distintos — estructura microscópica más compleja y heterogénea que la de coníferas.
+
+### Estructura sub-microscópica (pared celular de la traqueida)
+De afuera hacia adentro: **laminilla media** (lignina, isótropo, actúa de "cemento" intercelular) → **pared primaria** (celulosa+lignina sin orden, anisótropo incipiente) → **pared secundaria**, con 3 capas de distinto ángulo de microfibrillas de celulosa respecto al eje de la célula: **S1** (50-70°, ayuda a compresión), **S2** (5-20°, la más gruesa, casi paralela al eje — resiste bien la tracción y **gobierna E_L**), **S3** (sin orden, ayuda a compresión).
+
+### Relación estructura → constantes elásticas ortótropas
+- **E_L≫E_R>E_T:** consecuencia de que el 90-95% del volumen (traqueidas) está orientado longitudinalmente con microfibrillas casi paralelas al eje (capa S2); en R hay refuerzo adicional de los radios leñosos, en T ninguno → E_R>E_T.
+- **G_LR, G_LT ≫ G_RT:** todo plano que involucre L hereda la rigidez de las traqueidas alineadas en esa dirección.
+- **Coeficientes de Poisson:** los mayores (ν_RT, ν_LT, ν_LR) involucran deformación libre en R/T; los menores (ν_RL, ν_TL) son la deformación transversal inducida por una tensión longitudinal (poca, porque ε_L es pequeña al ser E_L alto).
+- **Valores numéricos de referencia y simplificación a 2 direcciones (E_0, E_90, G):** ver tema 13 y `FORMULARIO.md`/`TABLAS.md`.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Constantes elásticas del comportamiento ortótropo y su simplificación estructural" y tabla de valores en `TABLAS.md`.
+
+---
+
+## 13. Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular a la fibra)
+
+**Referencias:** S02E03 - Propiedades mecánicas (p.29-32, 52-61).
+
+### Concepto
+Para el diseño estructural se simplifican las 3 direcciones ortótropas (L, R, T) a solo **2**: paralela a la fibra (0°) y perpendicular a la fibra (90°, sin distinguir R de T).
+
+### Justificación
+1. Una pieza aserrada/laminada de tamaño estructural **no puede obtenerse con un único plano de corte** (radial o tangencial puro) en toda su sección — el corte real es mixto según la posición respecto a la médula —, por lo que distinguir R de T dentro de la misma pieza es inviable en la práctica de diseño.
+2. La dirección longitudinal, en cambio, **sí es identificable y controlable con precisión** en cualquier pieza (es el eje de la pieza).
+3. Reduce 9 constantes elásticas independientes (ortotropía completa) a solo 3 (E_0, E_90, G) y simplifica la tabulación normativa de resistencias/rigideces por clase resistente (EN 338/EN 14080).
+
+### Valores de la simplificación
+- **E_0 = E_L**.
+- **E_90** (valor intermedio entre E_R y E_T): ≈E_0/30 en coníferas, ≈E_0/15 en frondosas.
+- **G** (valor intermedio entre G_TL y G_LR): ≈E_0/16 — relación usada también en el cálculo de deformación por cortante en vigas de madera (E/G≈16, muy superior a la relación E/G≈2.5-2.6 de acero/hormigón, ver tema 14).
+- También se simplifican en un único módulo de elasticidad "aparente" los valores de tracción y compresión en flexión (distintos en la curva tensión-deformación real de una pieza libre de defectos), calculado en el tramo elástico.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Constantes elásticas del comportamiento ortótropo y su simplificación estructural".
+
+---
+
+## 14. Contenido de humedad — métodos de medición y parámetros mínimos de caracterización
+
+**Referencias:** S02E02 - Propiedades físicas (p.9-13, 36); S02E03 - Propiedades mecánicas (p.65); S03E02 - Madera aserrada 2 (p.7-9).
+
+### Concepto
+El contenido de humedad (CH) es una variable de control crítica en la caracterización mecánica de la madera: la resistencia y rigidez son muy sensibles al CH por debajo del punto de saturación de las fibras (PSF≈30%). Los ensayos normalizados se realizan a 20±2°C y 65±5%HR (H.E.H.≈12% en coníferas).
+
+### Métodos de medición del CH
+1. **Gravimétrico (secado en estufa, referencia):** CH(%)=(m₁−m₀)/m₀×100, con m₁=masa húmeda inicial, m₀=masa tras secado a 103±2°C hasta masa constante (Δ<0.1% en 2h). Destructivo/lento, el más preciso.
+2. **Eléctrico (xilohigrómetro):** medición no destructiva de resistencia eléctrica correlacionada con el CH. **Válido solo para CH<30%** (por debajo del PSF).
+
+### Otros parámetros mínimos de caracterización (además del CH)
+- **Densidad (ρ):** referida por convención a CH=12%.
+- **Módulo de elasticidad en flexión (E₀,est):** no destructivo, ensayo de flexión en 4 puntos (ver tema 3).
+- **Resistencia a flexión (f_m):** destructivo, continuación del mismo ensayo.
+
+Estas tres propiedades (ρ, E₀, f_m), procesadas estadísticamente (percentil 5% o valor medio, EN 384/EN 14358), alimentan la asignación de clases resistentes (EN 338) y la calibración de máquinas de clasificación mecánica (EN 14081-2, ver tema 2).
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Contenido de humedad — métodos de medición (caracterización)".

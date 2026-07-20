@@ -194,4 +194,33 @@ f₁,lim = máx(4·f_w ; 8 Hz para niveles de desempeño I a V ; 7 Hz para el ni
 | Nieve (resto de estados CEN, H≤1000m) | 0.5 | 0.2 | 0 |
 | Viento en edificios | 0.6 | 0.2 | 0 |
 
-Nota: el examen EM 2026-03 da valores explícitos de ψ para la sobrecarga de uso (ψ₀=0.7, ψ₁=0.5, ψ₂=0.3 → coherente con categoría A/B) y para el viento (ψ₀=0.4, ψ₁=0.2, ψ₂=0 → distintos de la tabla EC0 genérica de arriba, se usan los del enunciado por ser específicos del ejercicio).
+Nota: el examen EM 2026-03 da valores explícitos de ψ para la sobrecarga de uso (ψ₀=0.7, ψ₁=0.5, ψ₂=0.3 → coherente con categoría A/B) y para el viento (ψ₀=0.4, ψ₁=0.2, ψ₂=0 → distintos de la tabla EC0 genérica de arriba, se usan los del enunciado por ser específicos del ejercicio). El examen EM 2025-03 usa ψ₀=0.7/ψ₁=0.5/ψ₂=0.3 para SCU (igual) y ψ₀=0.6/ψ₁=0.2/ψ₂=0 para viento (ψ₀ distinto del EM 2026-03, coincide con la fila "Viento en edificios" de la tabla EC0 genérica de arriba).
+
+## Constantes elásticas ortótropas — valores aproximados (Argüelles y Arriaga, 1996)
+
+**Referencia:** S02E03 - Propiedades mecánicas, p.20-25 (imágenes verificadas).
+
+**Relaciones entre módulos de elasticidad longitudinal (E) y transversal/cortante (G):**
+
+| Relación | Coníferas | Frondosas |
+|---|---|---|
+| E_L/E_R | 13 | 8 |
+| E_R/E_T | 1.6 | 1.7 |
+| E_L/E_T | 21 | 13.5 |
+| G_LR/G_RT | 10.3 | 3.4 |
+| G_TL/G_RT | 8.9 | 2.6 |
+
+Relaciones directas con E_L: G_TL=E_L/17.25; G_LR=E_L/14.9 (coníferas).
+
+**Coeficientes de Poisson aproximados:**
+
+| Coeficiente | Coníferas | Frondosas |
+|---|---|---|
+| ν_RT | 0.51 | 0.67 |
+| ν_LT | 0.43 | 0.46 |
+| ν_LR | 0.39 | 0.39 |
+| ν_TR | 0.31 | 0.38 |
+| ν_RL | 0.03 | 0.048 |
+| ν_TL | 0.02 | 0.033 |
+
+**Simplificación estructural a 2 direcciones (paralela/perpendicular a la fibra), S02E03 p.29-32:** E_0=E_L; E_90≈E_0/30 (coníferas) o E_0/15 (frondosas); G≈E_0/16. Ver desarrollo conceptual completo en `RESUMEN EXAMEN/Teorico/RESUMEN_TEORICO.md` §12 y fórmulas en `FORMULARIO.md` §"Constantes elásticas del comportamiento ortótropo y su simplificación estructural".
