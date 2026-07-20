@@ -259,6 +259,22 @@ Para vigueta biapoyada con carga uniformemente distribuida q: M_max = q·l²/8 (
 - Confort: flecha (solo corta duración, comb. característica) < 1/350.
 - Apariencia: flecha (comb. cuasi-permanente) < 1/300.
 
+**Fórmulas CTE (S08E01 p.37, notación w_Q1=deformación instantánea bajo Q1 característico, w_Qi=deformación instantánea bajo Qi característico, w_G=deformación instantánea bajo G):**
+
+1. **Flecha activa (w_activa)** → limita la **integridad de elementos constructivos** (tabiques frágiles/rígidos, acabados) construidos/instalados DESPUÉS de la puesta en obra del elemento estructural, sensibles a la deformación producida a partir de ese momento:
+
+   w_activa = k_def·w_G + w_Q1 + k_def·ψ_2,1·w_Q1 + Σψ_0,i·w_Qi + Σk_def·ψ_2,i·w_Qi
+
+2. **Flecha instantánea de las cargas variables (w_instantánea)** → limita el **confort de los usuarios** (percepción de la deformación bajo cargas variables de corta duración; relevante en elementos transitables por personas, típicamente entrepisos):
+
+   w_instantánea = w_Q1 + Σψ_0,i·w_Qi
+
+3. **Flecha neta final o flecha a largo plazo (w_neta,final)** → limita la **apariencia en obra** (deformación visible/estética a largo plazo, también relevante para evitar acumulación de agua —empozamiento— en cubiertas de poca pendiente): flecha instantánea+diferida de permanentes y variables (con su valor cuasi-permanente ψ₂), descontando la contraflecha si existe:
+
+   w_net,f = (1+k_def)·w_G + Σψ_2,i·(1+k_def)·w_Qi − w_c
+
+**Cuándo aplica cada una a un elemento dado:** depende de si existen, apoyados sobre o colgados de ese elemento, componentes sensibles a cada tipo de daño (tabiques/acabados frágiles → activa; uso transitable por personas → instantánea; percepción visual/drenaje → neta final) — no las tres aplican necesariamente a todo elemento estructural (ver aplicación a una cubierta de nave industrial, sin cielorraso ni tránsito de personas, en `resueltos/Examen 2025-03/RESOLUCION.md`, Preguntas 4-5).
+
 ## Estado límite de vibraciones en entrepisos
 
 **Referencia:** S08E02 - Estado límite de vibraciones (Eurocódigo 5 - Parte 1.1, ecs. 9.12, 9.13, 9.17, 9.18, 9.30, Tabla 9.1).

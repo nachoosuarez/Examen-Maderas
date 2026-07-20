@@ -140,4 +140,80 @@ Estas tres propiedades básicas (densidad, E₀, f_m) son las que, procesadas es
 
 ---
 
-*(Preguntas 1-3 de la parte teórica completas. Continúa en una próxima corrida: Preguntas 4-6 de la parte teórica y Partes a/b/c de la parte práctica.)*
+### Pregunta 4 (8 puntos)
+
+**Enunciado:** "Considere ahora la estructura representada en la figura del ejercicio práctico. Según el Código Técnico de la Edificación (CTE), ¿qué tipos de flechas deben limitarse en una estructura? ¿A qué corresponde cada una de ellas? Indique cuáles de estas limitaciones aplican a la cubierta del ejercicio y cuáles no, justificando su respuesta en cada caso."
+
+**Concepto:** el CTE (a través del anexo nacional de EC5) define **tres** verificaciones de flecha, cada una asociada a un objetivo de servicio distinto y por tanto relevante solo cuando existe, sobre el elemento en cuestión, algo que proteger frente a ese modo de daño concreto — no las tres aplican automáticamente a todo elemento estructural (S08E01, p.37).
+
+**Desarrollo — los tres tipos de flecha del CTE y a qué corresponden (S08E01, p.37):**
+
+1. **Flecha activa (w_activa)** — protege la **integridad de los elementos constructivos** (tabiques, cerramientos o acabados frágiles/rígidos) que se construyen o instalan **después** de la puesta en obra del elemento estructural portante. Es "activa" porque solo cuenta la deformación que ocurre a partir de ese momento (no toda la flecha final, sino la que puede fisurar/dañar lo construido encima o debajo con posterioridad):
+
+   w_activa = k_def·w_G + w_Q1 + k_def·ψ_2,1·w_Q1 + Σψ_0,i·w_Qi + Σk_def·ψ_2,i·w_Qi
+
+2. **Flecha instantánea de las cargas variables (w_instantánea)** — protege el **confort de los usuarios**: la deformación que se percibe bajo la acción de corta duración de las cargas variables (p.ej. al caminar sobre un piso), sin incluir el efecto diferido ni la deformación bajo las cargas permanentes (que el usuario no percibe como "movimiento" porque ya está presente de forma estable):
+
+   w_instantánea = w_Q1 + Σψ_0,i·w_Qi
+
+3. **Flecha neta final o a largo plazo (w_neta,final)** — protege la **apariencia en obra**: la deformación visible acumulada a largo plazo (instantánea+diferida, con las variables en su valor cuasi-permanente ψ₂), descontando la contraflecha de fabricación si existe:
+
+   w_net,f = (1+k_def)·w_G + Σψ_2,i·(1+k_def)·w_Qi − w_c
+
+**Aplicación a la cubierta del ejercicio (nave industrial, almacén de papel, cercha tipo Fink con correas y cordones):**
+
+- **Flecha activa (integridad): NO aplica.** El enunciado no menciona ningún elemento constructivo frágil o rígido apoyado sobre o colgado de la cercha/correas que deba protegerse frente a la deformación posterior a su puesta en obra (no hay cielorraso, tabiquería suspendida, ni acabados rígidos descritos para esta nave de almacenaje). Sin un elemento sensible que proteger, el criterio de integridad carece de objeto en este caso.
+- **Flecha instantánea (confort de usuarios): NO aplica** (o aplica de forma marginal, sin ser gobernante). Este criterio está pensado para elementos **transitables por personas** en su uso normal (típicamente entrepisos), donde la deformación bajo cargas variables de corta duración se percibe físicamente al caminar. La cubierta de una nave industrial de almacenaje no es un elemento transitable por los usuarios del edificio en su uso normal (el tránsito ocasional de mantenimiento no constituye el "uso normal" que este criterio busca proteger), por lo que no hay usuarios expuestos a percibir esa deformación.
+- **Flecha neta final (apariencia): SÍ aplica.** Es el criterio relevante para una estructura de cubierta: limita la deformación visible a largo plazo de la cercha y sus correas (relevante estéticamente si la cubierta queda vista desde el interior de la nave, como es habitual en construcciones industriales) y, adicionalmente —aunque el enunciado no lo pida explícitamente—, una deformación excesiva a largo plazo en una cubierta de poca pendiente puede favorecer la acumulación de agua de lluvia en las zonas más deformadas (riesgo de empozamiento), motivo adicional por el que este criterio es el que efectivamente gobierna en cubiertas.
+
+**Referencias:** S08E01 - Estado límite de deflexiones (p.5, por qué limitar las deformaciones —integridad, confort, apariencia—; p.37, definición y fórmula CTE de flecha activa/instantánea/neta final y a qué protege cada una).
+
+---
+
+### Pregunta 5 (5 puntos)
+
+**Enunciado:** "Escriba una combinación de acciones, incluyendo los efectos diferidos, para una de las flechas que deben limitarse en la cubierta del ejercicio. Explique la configuración de dicha combinación, justificando la selección de acciones, los factores de combinación aplicados y la consideración de los efectos a largo plazo en la deformación de la estructura."
+
+**Concepto:** de las tres flechas del CTE (Pregunta 4), la que aplica a esta cubierta es la **flecha neta final (w_net,f)**, criterio de apariencia/deformación a largo plazo. Se desarrolla su combinación de acciones con las cargas específicas del ejercicio (permanente q_PP, sobrecarga de uso q_SCU con ψ₂=0.3, viento q_W con ψ₂=0).
+
+**Desarrollo:**
+
+w_net,f = (1+k_def)·w_G + Σψ_2,i·(1+k_def)·w_Qi − w_c
+
+Con las acciones del ejercicio, G=q_PP (permanente) y dos variables, Q_1=q_SCU (ψ₂=0.3) y Q_2=q_W (ψ₂=0):
+
+**w_net,f = (1+k_def)·w_PP + ψ_2,SCU·(1+k_def)·w_SCU + ψ_2,W·(1+k_def)·w_W − w_c**
+
+**w_net,f = (1+k_def)·(w_PP + 0.3·w_SCU) − w_c** (el término del viento se anula porque ψ_2,W=0)
+
+donde w_PP, w_SCU son las deformaciones **instantáneas** (elásticas) bajo el valor característico de cada acción por separado (calculadas con las propiedades de rigidez de cordones/correas —E_0,mean, G— y la carga distribuida correspondiente, análogo a las fórmulas w_inst=5ql⁴/(384EI)·[1+(24/25)(E/G)(h/l)²] de S08E01 p.8), y w_c es la contraflecha de fabricación (si se hubiera dado en el enunciado; se asume w_c=0 si no se indica explícitamente).
+
+**Justificación de la configuración:**
+
+1. **Selección de acciones — por qué se incluyen G y SCU pero el viento se anula:** las tres acciones del ejercicio (permanente, SCU, viento) actúan sobre la cubierta, pero la flecha neta final usa el valor **cuasi-permanente (ψ₂)** de cada variable — es decir, el valor que la acción supera durante gran parte de la vida útil de la estructura (S06E02/S08E01 p.4). El viento es, por naturaleza, una acción de corta duración cuya intensidad característica se da solo durante ráfagas puntuales; su valor cuasi-permanente es **ψ₂,W=0** (dato del enunciado), reflejando que el viento no contribuye de forma sostenida a la deformación a largo plazo de la estructura. La sobrecarga de uso, en cambio, sí tiene un valor cuasi-permanente no nulo (ψ₂,SCU=0.3), porque parte de ella (p.ej. equipos o materiales de mantenimiento sobre la cubierta) puede estar presente de forma más prolongada.
+2. **Por qué se pondera con k_def y no con el efecto instantáneo puro:** el término (1+k_def) captura el hecho de que, bajo carga sostenida en el tiempo, la madera sigue deformándose por fluencia (deformación diferida, wcreep=winst·k_def) más allá de la deformación elástica instantánea inicial — este es el "efecto a largo plazo" que la pregunta pide considerar explícitamente. El coeficiente k_def depende de la clase de servicio del ambiente (aquí CS1, nave con HR 40-60%) y del material (distinto para madera aserrada/laminada que para tableros derivados de la madera — ver `TABLAS.md`).
+3. **Por qué se aplica el mismo (1+k_def) tanto a G como a Q_SCU (ponderada por ψ₂):** ambas contribuyen a la deformación a largo plazo porque ambas tienen parte de su efecto presente de forma sostenida (la permanente, siempre; la SCU, en su fracción cuasi-permanente ψ₂·Q_SCU) — de ahí que la fórmula general trate a G con factor pleno (1+k_def) y a cada variable con su fracción cuasi-permanente multiplicada por el mismo factor de fluencia.
+4. **Contraflecha w_c:** se resta al final porque, si la pieza se fabrica con una curvatura contraria a la deformación en servicio (típicamente entre 1.35 y 1.45 veces la flecha instantánea debida a las cargas permanentes, S08E01 p.21), la deformación neta observable respecto a la línea recta entre apoyos es menor que la flecha total calculada.
+
+**Referencias:** S08E01 - Estado límite de deflexiones (p.20-25, componentes de la deformación EC5: w_inst, w_creep=w_inst·k_def, contraflecha w_c; p.28, combinación cuasi-permanente ΣG_k+Σψ₂,i·Q_k,i; p.37, fórmula CTE de w_net,f); S06E02 - Acciones y combinaciones de acciones (definición de ψ₂, valor cuasi-permanente).
+
+---
+
+### Pregunta 6 (5 puntos)
+
+**Enunciado:** "¿Qué particularidades presenta el cálculo de deflexiones en estructuras de madera en comparación con otros materiales como el acero o el hormigón?"
+
+**Concepto:** la madera presenta varias particularidades en el cálculo de deformaciones que no tienen equivalente directo (o tienen una magnitud muy distinta) en acero u hormigón, derivadas de sus propiedades intrínsecas: bajo módulo de elasticidad, baja rigidez a cortante relativa, comportamiento viscoelástico (fluencia) marcado, y sensibilidad higroscópica.
+
+**Desarrollo — particularidades (S08E01 p.8-17; S02E03 p.62):**
+
+1. **Mayor influencia de la deformación por cortante en la flecha instantánea.** En la madera, la relación E/G≈16 (simplificación estructural, ver Pregunta 2: G≈E₀/16) es mucho más alta que en acero (E/G≈2.6) u hormigón (E/G≈2.5) — es decir, la madera es **comparativamente mucho más flexible a cortante** respecto a su propia rigidez a flexión que los otros dos materiales. Por eso el cálculo de la flecha instantánea en vigas de madera **debe incluir explícitamente el término de corrección por cortante** (p.ej. w_inst=[5ql⁴/(384EI)]·[1+(24/25)(E/G)(h/l)²] para carga uniforme, S08E01 p.8), término que en vigas esbeltas de acero u hormigón habitualmente se desprecia sin pérdida relevante de precisión.
+2. **Deformación diferida (fluencia, creep) significativa incluso a temperatura ambiente bajo carga sostenida.** La madera es un material marcadamente **viscoelástico**: bajo carga permanente, la deformación sigue aumentando con el tiempo (aunque con incrementos decrecientes) hasta estabilizarse en un valor final w_a, mucho mayor que la deformación elástica instantánea inicial (S08E01 p.10-13). Este efecto se modela con el coeficiente **k_def** (w_creep=w_inst·k_def), que depende de la **clase de servicio** (humedad del ambiente) — a mayor humedad, mayor k_def. El acero prácticamente no exhibe fluencia a temperatura ambiente (solo a alta temperatura), y si bien el hormigón también fluye, lo hace por un mecanismo físico distinto (migración de agua en la pasta de cemento) con una formulación y magnitud propias (no comparables directamente al k_def de la madera).
+3. **Sensibilidad de la deformación al contenido de humedad, más allá del efecto en la rigidez.** Los cambios de humedad ambiental producen directamente **cambios dimensionales** en la pieza de madera (hinchazón/merma, anisótropos: la contracción tangencial es varias veces mayor que la radial, y la longitudinal es prácticamente despreciable salvo condiciones especiales) que pueden inducir **deformaciones adicionales no debidas a la carga**: gradientes de humedad entre caras opuestas de una pieza (p.ej. una cara más expuesta que otra) generan una curvatura adicional por contracción diferencial (S08E01 p.45-46, ejemplo numérico de una viga con gradiente de humedad entre caras), y en estructuras hiperestáticas los cambios de humedad pueden inducir tensiones adicionales al restringirse el movimiento libre (S08E01 p.47, ejemplo de pórtico triarticulado). Este mecanismo de deformación —de origen higroscópico, no mecánico— no tiene equivalente relevante en acero, y en hormigón se manifiesta de forma distinta (retracción de fraguado, un fenómeno químico de otra naturaleza).
+4. **Menor módulo de elasticidad absoluto.** E_madera≈11 000 MPa, frente a E_hormigón≈25 000 MPa (∼2.3 veces mayor) y E_acero≈210 000 MPa (∼19 veces mayor) (S02E03 p.62) — para una misma solicitación y sección equivalente, la madera se deforma más, lo que hace que en muchos casos el dimensionado de piezas de madera esté gobernado por el **Estado Límite de Servicio (deformaciones)** antes que por el Estado Límite Último (resistencia) — situación menos frecuente en estructuras de acero u hormigón de proporciones habituales.
+
+**Referencias:** S08E01 - Estado límite de deflexiones (p.8, relación E/G≈16 en madera vs. ≈2.6 acero / ≈2.5 hormigón; p.10-13, deformación diferida por fluencia bajo carga permanente, coeficiente k_def; p.44-47, influencia del contenido de humedad en la deformación —contracción anisótropa, gradientes de humedad, estructuras hiperestáticas—); S02E03 - Propiedades mecánicas (p.62, comparación de E, resistencias entre madera/hormigón/acero).
+
+---
+
+*(Parte teórica completa: 6/6 preguntas resueltas. Continúa en una próxima corrida: Partes a/b/c de la parte práctica.)*

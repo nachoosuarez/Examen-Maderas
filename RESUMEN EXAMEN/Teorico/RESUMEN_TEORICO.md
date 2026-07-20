@@ -10,7 +10,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Clasificación visual vs. clasificación mecánica | 1 | EM 2026-03 (P2) |
 | Ensayo de flexión en 4 puntos (EN 408): E₀ local/global y f_m | 1 | EM 2026-03 (P3) |
 | Verificaciones estructurales en viguetas de entrepiso | 1 | EM 2026-03 (P4) |
-| Estado límite de deflexiones (ELS) | 1 | EM 2026-03 (P4) |
+| Estado límite de deflexiones (ELS) | 2 | EM 2026-03 (P4), EM 2025-03 (P4, P5) |
 | Estado límite de vibraciones en entrepisos (ELS) | 1 | EM 2026-03 (P5) |
 | Combinaciones de acciones ELU (elección de la acción variable principal) | 1 | EM 2026-03 (Parte a) |
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 1 | EM 2026-03 (Parte a) |
@@ -152,6 +152,21 @@ Una vigueta de entrepiso biapoyada bajo cargas gravitatorias uniformes trabaja *
 - *Integridad de elementos constructivos:* flecha relativa (solo deformación tras la puesta en obra, combinación característica) < 1/500 (tabiques frágiles/pavimentos rígidos sin juntas), 1/400 (tabiques ordinarios/pavimentos rígidos con juntas), 1/300 (resto de los casos).
 - *Confort de los usuarios:* flecha relativa (solo acciones de corta duración, combinación característica) < 1/350.
 - *Apariencia de la obra:* flecha relativa (combinación cuasi-permanente) < 1/300.
+
+### Los tres tipos de flecha del CTE (S08E01 p.37) y su aplicabilidad según el elemento
+
+El CTE define tres flechas, cada una protegiendo un objetivo de servicio distinto — **no las tres aplican automáticamente a todo elemento**, depende de si existe sobre/bajo ese elemento algo sensible al modo de daño correspondiente:
+
+1. **Flecha activa (w_activa)** → protege la **integridad de elementos constructivos** (tabiques/acabados frágiles construidos DESPUÉS de la puesta en obra del elemento portante, dañables por la deformación posterior). w_activa=k_def·w_G+w_Q1+k_def·ψ_2,1·w_Q1+Σψ_0,i·w_Qi+Σk_def·ψ_2,i·w_Qi. **Aplica** típicamente a vigas/forjados que soportan tabiquería o acabados rígidos; **no aplica** si no hay tal elemento sensible (p.ej. una cubierta de nave industrial sin cielorraso ni tabiques suspendidos).
+2. **Flecha instantánea de las variables (w_instantánea)** → protege el **confort de los usuarios** ante la deformación bajo cargas de corta duración. w_instantánea=w_Q1+Σψ_0,i·w_Qi. **Aplica** a elementos **transitables por personas** en su uso normal (típ. entrepisos); **no aplica** (o no gobierna) en cubiertas no transitables, donde los usuarios no perciben directamente la deformación de la estructura.
+3. **Flecha neta final o a largo plazo (w_neta,final)** → protege la **apariencia en obra** (deformación visible acumulada a largo plazo, también relevante para el drenaje/empozamiento en cubiertas de poca pendiente). w_net,f=(1+k_def)·w_G+Σψ_2,i·(1+k_def)·w_Qi−w_c. **Aplica** de forma general a estructuras de cubierta (cerchas, correas) vistas o con riesgo de empozamiento — ver aplicación completa (cubierta de nave industrial: activa y confort NO aplican, neta final SÍ) en `resueltos/Examen 2025-03/RESOLUCION.md`, Preguntas 4-5.
+
+### Particularidades del cálculo de deflexiones en madera vs. acero/hormigón (S08E01 p.8-17; S02E03 p.62)
+
+1. **Mayor peso de la deformación por cortante:** E/G≈16 en madera (por la simplificación E_0/G, ver tema 13) vs. ≈2.5-2.6 en acero/hormigón → la fórmula de flecha instantánea en madera debe incluir explícitamente el término de corrección por cortante (w_inst=[5ql⁴/(384EI)]·[1+(24/25)(E/G)(h/l)²] para carga uniforme), normalmente despreciable en vigas esbeltas de otros materiales.
+2. **Fluencia (deformación diferida) significativa a temperatura ambiente:** bajo carga sostenida, la madera sigue deformándose con el tiempo (w_creep=w_inst·k_def, k_def función de la clase de servicio/humedad) hasta estabilizarse en un valor mucho mayor que la deformación elástica instantánea — el acero prácticamente no fluye a temperatura ambiente; el hormigón sí fluye pero por un mecanismo físico distinto (migración de agua en la pasta de cemento), con formulación propia no comparable al k_def de la madera.
+3. **Deformaciones de origen higroscópico (no mecánico):** cambios de humedad ambiental producen cambios dimensionales anisótropos (contracción tangencial≫radial≫longitudinal) que pueden inducir curvatura adicional por gradiente de humedad entre caras de la pieza, o tensiones adicionales en estructuras hiperestáticas al restringirse el movimiento — mecanismo sin equivalente relevante en acero, y de naturaleza distinta en hormigón (retracción de fraguado).
+4. **Menor módulo de elasticidad absoluto:** E_madera≈11 000 MPa vs. E_hormigón≈25 000 MPa (∼2.3×) y E_acero≈210 000 MPa (∼19×) — el dimensionado de piezas de madera queda gobernado por el ELS (deformaciones) con más frecuencia que en acero/hormigón de proporciones habituales.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Estado límite de deflexiones".
 
