@@ -13,7 +13,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Estado límite de deflexiones (ELS) | 2 | EM 2026-03 (P4), EM 2025-03 (P4, P5) |
 | Estado límite de vibraciones en entrepisos (ELS) | 1 | EM 2026-03 (P5) |
 | Combinaciones de acciones ELU (elección de la acción variable principal) | 1 | EM 2026-03 (Parte a) |
-| Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 1 | EM 2026-03 (Parte a) |
+| Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 2 | EM 2026-03 (Parte a), EM 2025-03 (Parte b) |
 | Flexo-compresión / combinación de esfuerzos | 1 | EM 2026-03 (Parte b) |
 | Comprobación a fuego — método de la sección eficaz | 1 | EM 2026-03 (Parte b) |
 | Uniones tipo clavija con pernos — ecuaciones de Johansen | 1 | EM 2026-03 (Parte c) |
@@ -216,6 +216,11 @@ Consecuencia práctica: no necesariamente la variable de mayor valor caracterís
 ### Concepto
 Las barras de una cercha de nudos articulados trabajan a **esfuerzo axil puro** (tracción o compresión), nunca a flexión, porque las cargas se aplican en los nudos (o se transmiten a ellos, como en el caso de carga distribuida sobre el cordón superior de una cercha, que se reparte a los nudos del cordón vía el análisis del tramo como viga). Ante un mismo esquema de cargas (p.ej. cargas gravitatorias hacia abajo), el signo del esfuerzo en cada barra queda fijado por la geometría — de ahí que, si dos estados de carga independientes (p.ej. gravedad y viento de presión) producen el mismo signo en una barra, **esa barra tiene ese signo para cualquier combinación de ambos** (combinación lineal de términos del mismo signo).
 
+### Miembros de fuerza nula y determinación del signo del esfuerzo
+En un nudo de cercha donde concurren **solo 3 barras, 2 de ellas colineales**, y **no hay carga externa aplicada en ese nudo**, la tercera barra (no colineal) tiene necesariamente **fuerza nula**, para cualquier estado de carga (equilibrio perpendicular a las dos barras colineales). Esto es habitual en paneles de cordón inferior no cargados directamente entre apoyos y puntos de aplicación de carga (p.ej. un montante "contrapunta" cuya función es solo reducir la longitud de pandeo del cordón superior, sin participar de la transmisión de carga bajo el esquema de cargas dado). Es un resultado geométrico exacto, no una aproximación.
+
+Cuando la combinación de acciones incluye cargas de **sentidos físicos opuestos actuando en la misma dirección de análisis** (p.ej. una cubierta con permanente/sobrecarga gravitatorias hacia abajo, combinadas con viento de **succión** —perpendicular a la cubierta, hacia afuera, sentido contrario a la gravedad, a diferencia del viento de presión—), el signo final del esfuerzo en una barra determinada **no se puede asumir a priori**: cada acción por separado puede producir un signo distinto en la misma barra (p.ej. la gravedad sola traccionando un montante y el viento de succión solo comprimiéndolo), por lo que el signo de la combinación depende de qué acción domine numéricamente una vez aplicados los coeficientes de ponderación/combinación (γ, ψ) de la combinación considerada. Solo tras resolver la cercha bajo la combinación específica se puede saber si corresponde verificar tracción simple (sin inestabilidad) o compresión con pandeo (k_c).
+
 Las piezas comprimidas de una cercha (diagonales, montantes en compresión, cordones comprimidos) deben verificarse frente a dos modos de fallo distintos:
 1. **Agotamiento de la resistencia del material** (aplastamiento por compresión): σ_c,0,d≤f_c,0,d — válido solo si la pieza es poco esbelta (S07E01, p.19: "esta comprobación no tiene en cuenta la posibilidad de pandeo de la pieza").
 2. **Inestabilidad por pandeo flexional**, que puede gobernar (dar una resistencia efectiva menor) en piezas esbeltas: σ_c,0,d≤k_c·f_c,0,d, con k_c<1 (S07E04).
@@ -393,6 +398,6 @@ El coeficiente de vuelco lateral se llama **"k_m"** en las fórmulas de derivaci
 σ_m,y,d/(k_crit·f_m,y,d) + k_m·(σ_m,z,d/f_m,z,d) ≤ 1
 k_m·(σ_m,y,d/f_m,y,d) + (σ_m,z,d/f_m,z,d) ≤ 1
 
-Ver desarrollo numérico completo (correa 60×200mm C24, luz 4.00m, resultado NO CUMPLE con coeficiente ≈1.92, gobernado principalmente por el término del eje débil z incluso antes de aplicar k_crit) en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte a.
+Ver desarrollo numérico completo (correa 60×200mm C24, luz 4.00m, tributaria 1.677m, resultado NO CUMPLE con coeficiente ≈1.44, gobernado principalmente por el término del eje débil z incluso antes de aplicar k_crit) en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte a.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Vuelco lateral en vigas flexionadas (inestabilidad, ELU)" y §"Flexión esviada (biaxial, sin/con inestabilidad)"; tabla de k₁/k₂ en `TABLAS.md`.

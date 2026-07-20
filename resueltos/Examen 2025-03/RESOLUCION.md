@@ -20,16 +20,19 @@ Cercha simétrica, apoyos en A (izquierda, fijo) y B (derecha, móvil), luz tota
 
 **Nudos del cordón inferior** (y=0): A=(0,0) — P1=(3,0) — P2=(6,0) — C=(9,0), centro — P4=(12,0) — P5=(15,0) — B=(18,0). Panel constante de 3.00 m.
 
-**Nudos del cordón superior** (recta A–Apex–B, pendiente constante en cada mitad): A=(0,0) — Q1=(6, 3.00) — Apex=(9, 4.50) — Q2=(12, 3.00) — B=(18,0). A, Q1 y Apex son colineales (igual que Apex, Q2, B): el cordón superior es una única recta por mitad, con nudos intermedios en Q1/Q2 donde concurren las diagonales, no un quiebre geométrico.
+**Nudos del cordón superior** (recta A–Apex–B, pendiente constante en cada mitad, **6 paneles de igual longitud real**, no 4 como en una primera lectura menos cuidadosa de la figura): A=(0,0) — R1=(3, 1.50) — Q1=(6, 3.00) — Apex=(9, 4.50) — Q2=(12, 3.00) — R2=(15, 1.50) — B=(18,0). Los 7 puntos son colineales por mitad (A,R1,Q1,Apex por un lado; Apex,Q2,R2,B por el otro): el cordón superior es una única recta por faldón, con nudos intermedios en R1/Q1/Q2/R2 donde concurren diagonales o montantes, no quiebres geométricos. *(Nota de corrección: una primera reconstrucción de la geometría, a partir de imágenes de menor resolución, omitió los nudos R1 y R2 —ocultos entre las marcas de correas— y asumía solo 4 nudos de cordón superior (A,Q1,Apex,Q2,B). Un reexamen a resolución ultra-alta del PDF vectorial de la letra reveló los nudos adicionales R1/R2, cada uno con su propia diagonal descendente; esta corrección afecta la tributaria de correas de la Parte a y la fuerza axil del montante de la Parte b, ya corregidas más abajo.)*
 
 - Ángulo del cordón superior con la horizontal: α = atan(4.5/9.0) = **26.565°** (cos α=0.8944, sin α=0.4472), constante en toda la longitud de cada faldón.
-- Longitudes: A–Q1 = Q2–B = 6.708 m; Q1–Apex = Apex–Q2 = 3.354 m; P1–Q1 = C–Q1 = C–Q2 = P4–Q2 = 4.243 m (diagonales); P2–Q1 = P4–Q2 = 3.00 m (montantes, verticales); C–Apex = 4.50 m (pendolón/montante central).
+- Longitud de cada uno de los 6 paneles del cordón superior (A–R1, R1–Q1, Q1–Apex, Apex–Q2, Q2–R2, R2–B): **3.354 m** (=√(3²+1.5²), igual que el paso horizontal de 3.00 m del cordón inferior).
+- Otras longitudes: P1–R1 = **1.50 m** (vertical, =altura de R1 sobre el cordón inferior); R1–P2 (diagonal) = **3.354 m**; P2–Q1 (montante) = **3.00 m** (vertical); Q1–C (diagonal) = **4.243 m**; C–Apex (pendolón) = **4.50 m** (vertical).
 
-**Barras y patrón de triangulación (tipo Fink/"W"), todos los nudos articulados:**
+**Barras y patrón de triangulación (tipo Fink/"W"), todos los nudos articulados — 21 barras, 12 nudos, 3 reacciones (2·12=21+3=24, isostática):**
 - Cordón inferior: A–P1–P2–C–P4–P5–B (6 tramos de 3.00 m).
-- Cordón superior: A–Q1–Apex–Q2–B (recta por mitad).
-- Diagonales/montantes del semipórtico izquierdo: P1–Q1 (diagonal), **P2–Q1 (montante, vertical, el señalado "montante" en la figura)**, C–Q1 (diagonal), C–Apex (pendolón vertical). Semipórtico derecho, simétrico: C–Q2, P4–Q2 (montante), P5–Q2.
-- **Correas:** apoyadas sobre el cordón superior en puntos intermedios entre nudos (marcas perpendiculares en la figura), con espaciamiento uniforme dentro de cada tramo recto: 3 correas equiespaciadas a 2.236 m (=√5 m) en los tramos exteriores A–Q1 y Q2–B, y 2 correas equiespaciadas a 1.677 m en los tramos interiores Q1–Apex y Apex–Q2. La correa señalada en la figura ("correa") es la primera del tramo Q2–B contando desde Q2 (a 2.236 m de Q2, a 4.472 m de B) — usada en la Parte a.
+- Cordón superior: A–R1–Q1–Apex–Q2–R2–B (6 tramos de 3.354 m, recta por mitad).
+- Verticales: P1–R1, **P2–Q1 (montante, el señalado "montante" en la figura)**, C–Apex (pendolón central), P4–Q2 (montante simétrico), P5–R2.
+- Diagonales: R1–P2, Q1–C, Q2–C, R2–P4 (cada nudo intermedio del cordón superior conecta diagonalmente con el siguiente nudo del cordón inferior, patrón "en W" característico de la cercha Fink).
+- Nudo P1 (y simétricamente P5): solo 3 barras concurren (cordón inferior izquierdo, cordón inferior derecho —colineales— y la vertical a R1/R2) sin carga externa aplicada → por equilibrio, **P1–R1 y P5–R2 son barras de fuerza nula** para cualquier combinación de cargas aplicadas solo sobre el cordón superior (teorema de barra de fuerza nula: 2 barras colineales + 1 no colineal, sin carga en el nudo).
+- **Correas:** apoyadas sobre el cordón superior en puntos intermedios entre nudos (marcas perpendiculares en la figura), con espaciamiento uniforme dentro de cada uno de los 6 paneles de 3.354 m: **3 correas equiespaciadas a 1.118 m** en los paneles exteriores A–R1 y R2–B, y **2 correas equiespaciadas a 1.677 m** en los 4 paneles interiores (R1–Q1, Q1–Apex, Apex–Q2, Q2–R2). La correa señalada en la figura ("correa") es la que está en el punto medio del panel Q2–R2 (a 1.677 m tanto de Q2 como de R2) — usada en la Parte a.
 - **Cogote/apoyo (Parte c):** detalle en pág. 3 de la letra, ángulo entre cordón superior e inferior en el apoyo A (o B), con dimensiones **a** (longitud del cogote, medida horizontal sobre el cordón inferior) y **l** (ancho del apoyo, medido bajo el cordón inferior) a determinar.
 
 ### Materiales
@@ -230,14 +233,14 @@ donde w_PP, w_SCU son las deformaciones **instantáneas** (elásticas) bajo el v
 
 #### 1. Geometría de la correa y tributaria de carga
 
-La correa señalada en la figura se ubica sobre el tramo recto del cordón superior entre el nudo Q2 (a 12.0 m de A, sobre el cordón superior) y el apoyo B — el primero de los dos puntos de apoyo de correa marcados en ese tramo, contando desde Q2 (a 1/3 de la distancia Q2–B). Con la geometría reconstruida de la figura (ver "Datos generales" arriba):
+La correa señalada en la figura se ubica en el **punto medio del panel Q2–R2** del cordón superior (ver geometría corregida en "Datos generales" — nudos R1/R2 intermedios, cada panel de 3.354 m de longitud real). Con la geometría reconstruida de la figura:
 
 - Ángulo del faldón: **α = atan(4.5/9.0) = 26.565°** (cos α=0.8944, sin α=0.4472).
-- Todo el cordón superior entre Q2 y B es un único tramo recto (colineal con Apex–Q2), con **3 correas equiespaciadas** en ese tramo (2 marcas intermedias entre los nudos Q2 y B, verificado con zoom de alta resolución sobre el PDF vectorial de la letra). Longitud real del tramo Q2–B = 6.708 m (=2·√(3²+1.5²), con el rafter recorriendo Δx=6 m, Δy=−1.5 m por cada tercio) → **espaciamiento entre correas = 6.708/3 = √5 ≈ 2.236 m**, medido a lo largo de la pendiente real del faldón (no en proyección horizontal).
+- El panel Q2–R2 (longitud real 3.354 m) tiene **una única correa intermedia** en su punto medio (verificado con zoom ultra alta resolución sobre el PDF vectorial de la letra) → **espaciamiento entre correas = 3.354/2 = 1.677 m**, medido a lo largo de la pendiente real del faldón (no en proyección horizontal).
 - **Luz de la correa:** 4.00 m (separación entre cerchas — las correas apoyan de cercha a cercha, en la dirección de la cumbrera, perpendicular al plano de la cercha).
-- **Ancho tributario de carga:** 2.236 m (espaciamiento entre correas, ya que la carga se reparte "equitativamente" según el enunciado — para una correa interior con vecinas equiespaciadas a ambos lados, el ancho tributario iguala el espaciamiento).
+- **Ancho tributario de carga:** 1.677 m (espaciamiento entre correas a ambos lados de la marcada, ya que la carga se reparte "equitativamente" según el enunciado — para una correa interior con vecinas equiespaciadas a ambos lados, el ancho tributario iguala el espaciamiento).
 
-*(Nota de verificación: el zoom vectorial del PDF muestra 2 marcas de correa en el tramo A–Q1 (3 partes de 2.236 m) y 1 marca en Q1–Apex (2 partes de 1.677 m), patrón no uniforme pero simétrico repetido en Apex–Q2/Q2–B; la correa señalada explícitamente con la etiqueta "correa" en la figura es la primera del tramo Q2–B contando desde Q2, en la zona de espaciamiento 2.236 m.)*
+*(Nota de verificación: el cordón superior tiene 6 paneles de igual longitud real (3.354 m cada uno): A–R1, R1–Q1, Q1–Apex, Apex–Q2, Q2–R2, R2–B. Los paneles exteriores (A–R1, R2–B) tienen 3 correas equiespaciadas a 1.118 m; los 4 paneles interiores tienen 2 correas equiespaciadas a 1.677 m cada uno. La correa marcada con la etiqueta "correa" en la figura es la del panel Q2–R2, con tributaria 1.677 m.)*
 
 #### 2. Combinación de acciones (S06E02) y carga de diseño sobre la correa
 
@@ -247,28 +250,28 @@ q_d = γ_G·q_PP + γ_Q·q_SCU = 1.35·q_PP + 1.5·q_SCU
 
 q_d = 1.35·0.60 + 1.5·0.40 = 0.81 + 0.60 = **1.41 kN/m²**
 
-Multiplicando por el ancho tributario (2.236 m) se obtiene la carga lineal vertical sobre la correa:
+Multiplicando por el ancho tributario (1.677 m) se obtiene la carga lineal vertical sobre la correa:
 
-**q_d = 1.41 × 2.236 ≈ 3.153 kN/m** (vertical, por gravedad)
+**q_d = 1.41 × 1.677 ≈ 2.365 kN/m** (vertical, por gravedad)
 
 #### 3. Descomposición en ejes locales de la correa (flexión esviada)
 
 La correa está orientada con su mayor rigidez (h=200 mm) en el plano perpendicular a la cubierta (dato del enunciado). La carga vertical q_d, actuando sobre una correa inclinada un ángulo α respecto a la horizontal, se descompone en:
 
-- **Componente perpendicular a la cubierta** (flecta según el eje fuerte y): q_⊥ = q_d·cos α = 3.153×0.8944 ≈ **2.820 kN/m**
-- **Componente paralela a la cubierta, en la dirección de la pendiente** (flecta según el eje débil z): q_∥ = q_d·sin α = 3.153×0.4472 ≈ **1.410 kN/m**
+- **Componente perpendicular a la cubierta** (flecta según el eje fuerte y): q_⊥ = q_d·cos α = 2.365×0.8944 ≈ **2.115 kN/m**
+- **Componente paralela a la cubierta, en la dirección de la pendiente** (flecta según el eje débil z): q_∥ = q_d·sin α = 2.365×0.4472 ≈ **1.058 kN/m**
 
 Momentos de diseño (correa biapoyada, luz L=4.00 m, carga uniforme):
 
-M_y,d = q_⊥·L²/8 = 2.820×4.00²/8 ≈ **5.640 kN·m**
-M_z,d = q_∥·L²/8 = 1.410×4.00²/8 ≈ **2.820 kN·m**
+M_y,d = q_⊥·L²/8 = 2.115×4.00²/8 ≈ **4.230 kN·m**
+M_z,d = q_∥·L²/8 = 1.058×4.00²/8 ≈ **2.115 kN·m**
 
 #### 4. Tensiones de diseño (sección 60×200 mm²)
 
 W_y = b·h²/6 = 60×200²/6 = 400 000 mm³ ; W_z = h·b²/6 = 200×60²/6 = 120 000 mm³
 
-σ_m,y,d = M_y,d/W_y = 5.640×10⁶/400 000 ≈ **14.10 MPa**
-σ_m,z,d = M_z,d/W_z = 2.820×10⁶/120 000 ≈ **23.50 MPa**
+σ_m,y,d = M_y,d/W_y = 4.230×10⁶/400 000 ≈ **10.58 MPa**
+σ_m,z,d = M_z,d/W_z = 2.115×10⁶/120 000 ≈ **17.63 MPa**
 
 (Nótese que, pese a que M_z,d es la mitad de M_y,d, σ_m,z,d resulta **mayor** que σ_m,y,d: es la esencia de la flexión esviada en correas de sección esbelta — el módulo resistente del eje débil, W_z, es 3.33 veces menor que W_y, penalizando la componente paralela a la pendiente pese a ser la de menor momento.)
 
@@ -324,16 +327,106 @@ k_m·(σ_m,y,d/f_m,y,d) + (σ_m,z,d/f_m,z,d) ≤ 1
 
 con **k_m = 0.7** (secciones rectangulares en madera aserrada, MLE o microlaminada, S07E06 p.7,11).
 
-**Verificación 1:** 14.10/(0.807×16.25) + 0.7×(23.50/19.51) = 14.10/13.11 + 0.7×1.204 = 1.075 + 0.843 = **1.919**
+**Verificación 1:** 10.58/(0.807×16.25) + 0.7×(17.63/19.51) = 10.58/13.11 + 0.7×0.904 = 0.807 + 0.633 = **1.439**
 
-**Verificación 2:** 0.7×(14.10/16.25) + 23.50/19.51 = 0.7×0.868 + 1.204 = 0.608 + 1.204 = **1.812**
+**Verificación 2:** 0.7×(10.58/16.25) + 17.63/19.51 = 0.7×0.651 + 0.904 = 0.456 + 0.904 = **1.359**
 
-**Gobierna la Verificación 1: coeficiente de verificación a flexión esviada con inestabilidad ≈ 1.92 → 192 %. NO CUMPLE.**
+**Gobierna la Verificación 1: coeficiente de verificación a flexión esviada con inestabilidad ≈ 1.44 → 144 %. NO CUMPLE.**
 
-*(Para contexto: incluso sin considerar los efectos de inestabilidad —es decir, con k_crit=1 en la Verificación 1—, los coeficientes resultan 1.71 y 1.81 respectivamente: la sección **ya incumple por flexión esviada simple**, dominado casi enteramente por el término del eje débil z (σ_m,z,d/f_m,z,d≈1.20 por sí solo, antes de sumar el término del eje y). La inestabilidad por vuelco lateral empeora adicionalmente el término del eje y —de 0.868 a 1.075—, pero no es la causa principal del incumplimiento: la correa de 60×200 mm² en C24 resulta insuficiente frente a la componente de carga paralela a la pendiente (flexión según el eje débil), con el ancho tributario de ≈2.24 m que resulta de la separación de correas mostrada en la figura.)*
+*(Para contexto: incluso sin considerar los efectos de inestabilidad —es decir, con k_crit=1 en la Verificación 1—, los coeficientes resultan 1.28 y 1.36 respectivamente: la sección **ya incumple por flexión esviada simple**, dominado principalmente por el término del eje débil z (σ_m,z,d/f_m,z,d≈0.90 por sí solo). La inestabilidad por vuelco lateral empeora adicionalmente el término del eje y —de 0.651 a 0.807—, pero no es la causa principal del incumplimiento: la correa de 60×200 mm² en C24 resulta insuficiente frente a la componente de carga paralela a la pendiente (flexión según el eje débil).)*
 
 **Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen (ver nota al inicio del documento).
 
 **Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación fundamental ELU, sin concomitancia del viento por indicación expresa del enunciado); S07E01 - Flexión simple y tracción-compresión paralela a la fibra (p.9 Tabla 3.1 k_mod, p.8 Table 2.3 γ_M, p.12-13 k_h y k_sys); S07E05 - Inestabilidad en vigas flexionadas (p.4-9 M_crit/σ_m,crit de Flint 1950 y simplificación EC5 para sección rectangular; p.11-13 λ_rel,m, l_m,ef=L/(k1·kecc), Tabla B.3 caso (g) k1=1.13 para viga biapoyada con carga uniforme; p.15-16 φ_m, β_θ, β_m, k_crit, Tabla 8.2 factores de imperfección, e=1/400 aserrada); S07E06 - Combinación de esfuerzos (p.3-5 flexión esviada sin inestabilidad, k_red=0.7, ejemplo numérico de correa; p.16-17 fórmula combinada DIN 1052:2008 con k_crit y k_m, resumen de notación EC5 vs. DIN); S02E03 - Propiedades mecánicas (p.32, aproximación G≈E_0/16 usada para estimar G_0,05, no tabulado en EN 338 para madera aserrada); EN 338:2010 (valores característicos C24).
 
 *(Parte a completa.)*
+
+---
+
+### Parte b (23 puntos)
+
+**Enunciado:** "Calcular el coeficiente de verificación de tracción o compresión con inestabilidad del montante indicado en la figura para la combinación accidental de incendio que considera al viento como acción principal y a la sobrecarga de uso como acción concomitante. Para la verificación, tener en cuenta los siguientes puntos: todos los nudos de la cercha tienen impedido el desplazamiento perpendicular al plano de la cercha y restringen el giro torsional de los elementos; el montante está expuesto en ambas caras y en ambos cantos; el tiempo de exposición a fuego es de 30 minutos."
+
+**Comprobación que corresponde y por qué:** el montante (barra vertical P2–Q1, articulada en ambos extremos) trabaja únicamente a **esfuerzo axil** (tracción o compresión, sin flexión, por ser una barra de cercha de nudos articulados sin carga aplicada directamente sobre ella). El enunciado pide explícitamente considerar los **efectos de inestabilidad**, lo cual solo es relevante **si el resultado es compresión** (una barra traccionada no pandea) — por eso primero hay que **determinar el signo del esfuerzo** para esta combinación específica mediante el análisis de la cercha, y solo si resulta compresión corresponde además calcular k_c (S07E04). El dato "todos los nudos... restringen el giro torsional" fija la longitud de pandeo torsional (si aplicara) igual a la longitud real de la barra (sin reducción ni amplificación). Al ser una situación accidental de incendio, corresponde además la **comprobación a fuego por sección reducida** (S07E08), con las **cuatro caras expuestas** (ambas caras y ambos cantos, dato del enunciado) dado que el montante, a diferencia de los cordones, no tiene ninguna cara protegida por contacto con otro elemento.
+
+#### 1. Combinación de acciones accidental de incendio (S06E02)
+
+Situación accidental, con el **viento como acción principal** (entra con su valor **frecuente**, ψ_1,W=0.2) y la **sobrecarga de uso como concomitante** (entra con su valor **cuasi-permanente**, ψ_2,SCU=0.3); la carga permanente entra con su valor característico completo (sin mayorar, situación accidental):
+
+q_grav = q_PP + ψ_2,SCU·q_SCU = 0.60 + 0.3×0.40 = **0.72 kN/m²** (gravitatoria, vertical, hacia abajo)
+q_wind = ψ_1,W·q_W = 0.2×0.80 = **0.16 kN/m²** (perpendicular a la cubierta, dato de la figura: el viento actúa como **succión**, hacia afuera de la cubierta — sentido **opuesto** al de las cargas gravitatorias, a diferencia de considerarlo como presión)
+
+#### 2. Geometría corregida de la cercha y cargas nodales
+
+*(Ver "Datos generales" arriba para la reconstrucción geométrica completa, corregida tras un reexamen a resolución ultra-alta del PDF vectorial: el cordón superior tiene 6 paneles iguales de 3.354 m, con nudos A–R1–Q1–Apex–Q2–R2–B, y diagonales R1–P2, Q1–C, Q2–C, R2–P4.)*
+
+Convirtiendo a carga por metro de cordón superior (multiplicando por la separación entre cerchas, 4.00 m):
+
+q_grav = 0.72×4.00 = **2.88 kN/m** (vertical) ; q_wind = 0.16×4.00 = **0.64 kN/m** (perpendicular, succión)
+
+Vector de carga por metro sobre el faldón izquierdo (dirección perpendicular "hacia afuera" = (−sin α, cos α), succión):
+
+**q_izq = (0, −2.88) + 0.64·(−sin α, cos α) = (−0.286, −2.308) kN/m**
+
+Cargas nodales (lumping por mitad de panel adyacente, paneles de 3.354 m):
+
+F_A = q_izq×(3.354/2) = **(−0.48, −3.870) kN** ; F_R1 = q_izq×3.354 = **(−0.96, −7.740) kN**
+
+#### 3. Miembros de fuerza nula (por inspección, S07E01/geometría de cercha)
+
+En el nudo P1 concurren solo 3 barras: cordón inferior A–P1 y P1–P2 (colineales, horizontales) y la vertical P1–R1 — sin carga externa aplicada en P1. Por equilibrio perpendicular a las barras colineales: **N(P1–R1) = 0** (y, por simetría, N(P5–R2)=0 en el semipórtico derecho).
+
+#### 4. Método de los nudos: A → P1 → R1 → P2 (para hallar el montante)
+
+**Nudo A** (reacción Ay=23.219 kN —de la simetría de la cercha bajo esta carga simétrica—, Ax=0, carga local F_A): equilibrio de las 2 incógnitas N(A–P1) [horizontal] y N(A–R1) [según α]:
+
+N(A–P1) ≈ **+39.18 kN** (tracción) ; N(A–R1) ≈ **−43.27 kN** (compresión)
+
+**Nudo P1:** al ser N(P1–R1)=0 y no haber carga en P1, el cordón inferior no cambia de esfuerzo a través de este nudo: **N(P1–P2) = N(A–P1) ≈ +39.18 kN** (tracción).
+
+**Nudo R1** (carga local F_R1, entra N(A–R1) conocido, N(P1–R1)=0 conocido; incógnitas N(R1–Q1) [cordón superior] y N(R1–P2) [diagonal]):
+
+N(R1–Q1) ≈ **−34.08 kN** (compresión) ; N(R1–P2) ≈ **−8.12 kN** (compresión)
+
+**Nudo P2** (entra N(P1–P2) conocido y N(R1–P2) conocido, diagonal; incógnitas N(P2–C) [cordón inferior] y **N(P2–Q1) = N_montante** [vertical], sin carga externa en P2):
+
+N(P2–C) ≈ **+31.92 kN** (tracción)
+
+**N_montante = N(P2–Q1) ≈ +3.63 kN (TRACCIÓN)**
+
+*(Verificado con Python mediante el método de los nudos secuencial descrito arriba, y contrastado con una resolución completa e independiente de toda la cercha —12 nudos, 21 barras, isostática— por equilibrio matricial: coincide exactamente, N_montante=3.6299 kN. Nótese que, por separado, la gravedad por sí sola traccionaría el montante y el viento (succión) por sí solo lo comprimiría —de magnitudes 1.677·q_grav y 1.875·q_wind respectivamente, por unidad de carga—; en esta combinación, al ser la componente gravitatoria muy superior a la de viento (ψ_1,W=0.2 reduce mucho el peso del viento frente al ψ_2,SCU=0.3 y el 100% de la permanente), termina gobernando la gravedad y el montante resulta traccionado.)*
+
+Al resultar **tracción**, no corresponde verificar pandeo (una barra traccionada no pandea) — la comprobación se reduce a tracción simple sobre la sección reducida por fuego.
+
+#### 5. Comprobación a fuego — sección eficaz (S07E08), montante GL24h 120×120 mm², 4 caras expuestas
+
+**Velocidad de carbonización nominal:** montante de MLE de conífera, mismo criterio que en el cordón del examen EM 2026-03 (ρ_k≥290 kg/m³ para GL24h, ver `TABLAS.md`) → **β_n = 0.70 mm/min**.
+
+d_char,n = β_n·t = 0.70×30 = **21 mm**
+
+d_ef = d_char,n + k_0·d_0 = 21 + 1×7 = **28 mm** (k_0=1, t=30 min≥20 min)
+
+**Sección eficaz** (montante 120×120 mm, **4 caras expuestas** — "ambas caras y ambos cantos", dato del enunciado — se descuenta d_ef de las 2 dimensiones):
+
+b_ef = 120 − 2×28 = **64 mm** ; h_ef = 120 − 2×28 = **64 mm**
+A_ef = 64×64 = **4096 mm²**
+
+#### 6. Tensión y resistencia de diseño en situación de incendio
+
+σ_t,0,d = N_Ed/A_ef = 3.63×10³/4096 ≈ **0.886 MPa**
+
+f_t,0,d,fi = k_mod,fi·k_fi·f_t,0,k/γ_M,fi = 1×1.15×19.2/1 ≈ **22.08 MPa**
+
+(con **f_t,0,k=19.2 MPa** para GL24h, EN 14080, ver `TABLAS.md`; **k_fi=1.15** para madera laminada encolada, **γ_M,fi=1.00**, **k_mod,fi=1.00** para el método de la sección reducida — mismos valores y justificación que en el examen EM 2026-03, Parte b.)
+
+#### 7. Verificación
+
+σ_t,0,d/f_t,0,d,fi = 0.886/22.08 ≈ **0.040**
+
+**Coeficiente de verificación a tracción con sección reducida por fuego (situación de incendio, t=30 min) ≈ 0.040 → 4.0 %. CUMPLE**, con un margen de reserva muy amplio: el montante, aunque reducido a solo el 28% de su sección original (4096/14400 mm²) tras la carbonización de las 4 caras, resulta muy poco solicitado (N_Ed≈3.63 kN) frente a la resistencia a tracción de la madera laminada en situación de incendio (f_t,0,d,fi≈22.08 MPa aplicada sobre un área ya reducida).
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen (ver nota al inicio del documento).
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación accidental, viento como principal con ψ_1, SCU concomitante con ψ_2); S07E01 - Flexión simple y tracción-compresión paralela a la fibra (equilibrio de barras de cercha, miembros de fuerza nula); S07E04 - Inestabilidad en pilares comprimidos (no aplica aquí al resultar tracción, se documenta el criterio de decisión); S07E08 - Comprobación a fuego (β_n=0.70mm/min MLE conífera ρ≥290, d_ef=d_char,n+k_0·d_0, k_fi=1.15 MLE, f_d,fi=k_mod,fi·k_fi·f_k/γ_M,fi); EN 14080 (f_t,0,k GL24h).
+
+*(Parte b completa.)*
