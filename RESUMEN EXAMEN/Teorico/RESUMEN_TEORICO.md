@@ -21,6 +21,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
 | Contenido de humedad — métodos de medición y parámetros mínimos de caracterización | 1 | EM 2025-03 (P3) |
 | Flexión esviada en correas y vuelco lateral (k_crit) con formato Ayrton-Perry | 1 | EM 2025-03 (Parte a) |
+| Uniones tradicionales — ensamble en barbilla simple ("cogote") | 1 | EM 2025-03 (Parte c) |
 
 ---
 
@@ -401,3 +402,27 @@ k_m·(σ_m,y,d/f_m,y,d) + (σ_m,z,d/f_m,z,d) ≤ 1
 Ver desarrollo numérico completo (correa 60×200mm C24, luz 4.00m, tributaria 1.677m, resultado NO CUMPLE con coeficiente ≈1.44, gobernado principalmente por el término del eje débil z incluso antes de aplicar k_crit) en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte a.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Vuelco lateral en vigas flexionadas (inestabilidad, ELU)" y §"Flexión esviada (biaxial, sin/con inestabilidad)"; tabla de k₁/k₂ en `TABLAS.md`.
+
+---
+
+## 16. Uniones tradicionales — ensamble en barbilla simple ("cogote")
+
+**Referencias:** S09E01 - Tipos de uniones, p.7-16 (ensambles a compresión); CTE-SE-M, 2009.
+
+### Concepto — clasificación de las uniones y por qué importa aquí
+Las uniones en madera se clasifican, por el **medio de unión**, en tradicionales (trabajo de carpintería: ensambles, empalmes, acoplamientos), mecánicas (clavija: clavos/pernos/tirafondos/conectores; de superficie: anillos/placas) y encoladas; y por la **forma de encuentro**, en ensambles (piezas que se cortan formando un ángulo entre sí — el caso de un cordón superior de cercha apoyando sobre el cordón inferior), empalmes (piezas enlazadas por sus testas, prolongando un mismo eje) y acoplamientos (piezas superpuestas por sus caras, p.ej. la MLE). El "cogote" de una cercha tradicional (par apoyando en el arranque sobre el tirante) es un **ensamble a compresión**, específicamente el llamado **"embarbillado" o "barbilla simple"**.
+
+### Ensamble en barbilla simple — mecánica y comprobaciones (S09E01 p.14)
+El **par** (cordón superior, en compresión, fuerza de diseño **F_d** según su eje) apoya sobre el **tirante** (cordón inferior, en tracción) mediante un rebaje ("barbilla") tallado en este último, formando un ángulo **β** entre ambas piezas (el ángulo del faldón de cubierta, en una cercha). En el nudo, F_d se descompone en dos componentes que generan dos comprobaciones **independientes** sobre el tirante:
+
+1. **F_x = F_d·cos β** (empuje horizontal, according a la dirección del tirante): tiende a cortar/deslizar la cuña de madera del tirante situada por delante del corte (entre el frente de la barbilla y el extremo libre de la pieza) → comprobación de **cortante paralelo a la fibra** sobre el plano horizontal de longitud **a** ("longitud del cogote"): **σ (τ_d) = F_x/(a·b) ≤ f_v,d → a ≥ F_x/(b·f_v,d)**.
+2. **F_z = F_d·sin β** (componente vertical, que en un apoyo de cercha coincide con la **reacción de apoyo R_d**): se transmite del tirante al apoyo (muro/columna) por una superficie de contacto de ancho **l** → comprobación de **aplastamiento — compresión perpendicular a la fibra**: **σ_c,90,d = R_d/(l·b) ≤ f_c,90,d → l ≥ R_d/(b·f_c,90,d)**.
+3. Adicionalmente (no siempre pedida): el propio rebaje reduce la sección del tirante en una profundidad **t**, verificada a compresión paralela sobre esa cara — **σ_c,0,d = N_t,d/(t·b) ≤ f_c,0,d → t ≥ N_t,d/(b·f_c,0,d)** — sujeta además a un **límite constructivo** sobre la profundidad relativa del rebaje: **t ≤ h/4 para β≤50°** y **t ≤ h/6 para β≥60°** (interpolar linealmente en el rango intermedio), con h=canto total del tirante.
+4. **b** = ancho de la pieza (igual para ambas comprobaciones si el tirante tiene sección uniforme); notar que **a** y **l** se miden sobre el **mismo** ancho b, pero son longitudes independientes (una es la extensión del plano de corte a cortante, la otra el ancho de la superficie de apoyo bajo la reacción) — no confundir una con otra.
+
+### Por qué NO es el modelo de "viga entallada en el apoyo" (S07E02, Fig. 6.11, factor k_v)
+Aunque superficialmente ambas figuras muestran una reducción de canto cerca de un apoyo, son mecánicamente distintas: la **viga entallada** (S07E02) es una única pieza **continua** que atraviesa el apoyo con un rebaje local de canto (p.ej. el ala de una vigueta apoyada rebajada sobre una jácena), y su comprobación penaliza la resistencia a cortante de esa **misma pieza** con el factor k_v<1. El **"cogote"/embarbillado**, en cambio, es el encuentro de **dos piezas distintas** en ángulo (el par, que termina ahí, y el tirante, que también termina ahí, en el extremo de la cercha) — no hay una "viga continua" que se entalla, sino una unión tradicional a compresión con sus propias comprobaciones de cortante (a) y aplastamiento (l) del tirante, independientes del factor k_v.
+
+Ver desarrollo numérico completo (cordones GL24h 120×200mm², β=26.565°, combinación persistente SCU principal+viento concomitante, F_x≈53.54 kN, F_z=R_d≈30.83 kN, resultado a=178mm, l=143mm) en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte c.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Ensamble en barbilla simple (cogote) — uniones tradicionales".

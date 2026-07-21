@@ -217,19 +217,31 @@ Para vigueta biapoyada con carga uniformemente distribuida q: M_max = q·l²/8 (
 
 **Referencia:** S07E02 - Cortante, torsión y tracción-compresión perpendicular a la fibra, p.16-18 (EC5 ec. 6.61-6.63, imágenes verificadas).
 
-**Cuándo aplica:** vigas/pares (p.ej. el cordón superior de una cercha en el nudo de apoyo, unión tipo "cogote"/birdsmouth) con una reducción local de canto (entalladura) cerca del apoyo.
+**Cuándo aplica:** una **única pieza continua** que atraviesa el apoyo con una reducción local de canto (p.ej. el ala de una vigueta que se apoya rebajada sobre una jácena). **No aplica** al "cogote"/embarbillado de una cercha (dos piezas distintas —par y tirante— que se encuentran en ángulo y ambas terminan en el apoyo): ese caso es una unión tradicional a compresión, ver §"Ensamble en barbilla simple (cogote)" más abajo.
 
 τ_d ≤ k_v·f_v,d
 
 - **Entalladura en el lado OPUESTO al apoyo** (fig. 6.11b): **k_v=1.0** (no penaliza).
-- **Entalladura en el MISMO lado que el apoyo** (fig. 6.11a, el caso relevante para el "cogote"): k_v = mín{ 1 ; k_n·(1+1.1·i^1.5/√h) / [√h·(√(α(1−α)) + 0.8·(x/h)·√(1/α−α²))] }, con:
+- **Entalladura en el MISMO lado que el apoyo** (fig. 6.11a): k_v = mín{ 1 ; k_n·(1+1.1·i^1.5/√h) / [√h·(√(α(1−α)) + 0.8·(x/h)·√(1/α−α²))] }, con:
   - **i**: inclinación de la entalladura (pendiente del corte).
   - **h**: canto total de la pieza sin entalladura (mm).
   - **x**: distancia desde la línea de acción de la reacción en el apoyo hasta el arranque de la entalladura (mm).
   - **α = h_ef/h** (h_ef: canto remanente en la sección entallada).
   - **k_n**: 5 (madera maciza), 6.5 (madera laminada encolada), 4.5 (LVL/microlaminada).
 
-Ver aplicación al dimensionado del "cogote" (longitud mínima **a**, relacionada con x/geometría de la entalladura) en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte c (pendiente).
+## Ensamble en barbilla simple (cogote) — uniones tradicionales (ELU)
+
+**Referencia:** S09E01 - Tipos de uniones, p.14 ("Uniones tradicionales: Ensambles — 1.2. En barbilla simple", CTE-SE-M 2009, Argüelles y Arriaga 2000).
+
+**Cuándo aplica:** el **par** (p.ej. cordón superior de una cercha, en compresión) apoya en ángulo β sobre el **tirante** (p.ej. cordón inferior, en tracción) mediante un rebaje ("barbilla") tallado en este último — el "cogote" de una cercha tradicional en su apoyo. F_d = compresión de diseño en el par; se descompone en F_x=F_d·cos β (empuje horizontal sobre el tirante) y F_z=F_d·sin β (componente vertical, = reacción de apoyo R_d en un nudo de apoyo).
+
+- **a (longitud del cogote) — cortante paralelo a la fibra en el tirante:** τ_d = F_x/(a·b) ≤ f_v,d → **a ≥ F_x/(b·f_v,d)**.
+- **l (ancho del apoyo) — aplastamiento/compresión perpendicular bajo la reacción:** σ_c,90,d = R_d/(l·b) ≤ f_c,90,d → **l ≥ R_d/(b·f_c,90,d)** (fórmula simplificada de la unión tradicional, sin el factor k_c,90 de difusión de tensiones que sí se usa en el aplastamiento general de vigas continuas, ver §"Aplastamiento" arriba).
+- **t (profundidad del rebaje, si se pide) — compresión paralela sobre la cara tallada:** σ_c,0,d = N_t,d/(t·b) ≤ f_c,0,d → t ≥ N_t,d/(b·f_c,0,d); sujeto además al límite constructivo **t≤h/4 para β≤50°** y **t≤h/6 para β≥60°** (interpolar linealmente), h=canto total del tirante.
+- **b:** ancho de la pieza (común a las tres comprobaciones).
+- k_mod de la combinación: se usa el de la acción de **menor duración presente** en la combinación (no necesariamente la principal) — ver `TABLAS.md`.
+
+Ver aplicación numérica completa (cordones GL24h 120×200mm², β=26.565°, F_x≈53.54 kN, R_d≈30.83 kN → a=178mm, l=143mm) en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte c.
 
 ## Vuelco lateral en vigas flexionadas (inestabilidad, ELU)
 

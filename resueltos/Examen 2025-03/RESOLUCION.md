@@ -433,16 +433,94 @@ f_t,0,d,fi = k_mod,fi·k_fi·f_t,0,k/γ_M,fi = 1×1.15×19.2/1 ≈ **22.08 MPa**
 
 ---
 
-### Parte c (14 puntos) — PENDIENTE
+### Parte c (14 puntos)
 
 **Enunciado:** "Dimensionar la longitud mínima del cogote (a) y el ancho mínimo del apoyo (l) para la combinación persistente que considera a la sobrecarga de uso como acción principal y al viento como acción concomitante. En ambos casos expresar las dimensiones en mm, sin necesidad de incluir valores después de la coma."
 
-**Notas para continuar (próxima corrida):** el "cogote" es la unión tradicional a media madera/entalladura ("birdsmouth") entre el cordón superior y el cordón inferior en el apoyo (detalle en pág. 3 de la letra, `page3_img1.png`/`page3_full.png` en el scratchpad de esta sesión — no está en el material teórico bajo ese nombre, pero corresponde a la combinación de dos comprobaciones ya cubiertas en S07E02):
+**Corrección de una nota de la corrida anterior:** un examen preliminar de la figura de la pág. 3 de la letra (detalle del apoyo A, cordón superior encontrando al cordón inferior) había quedado sin resolver sobre cuál de los dos cordones lleva la entalladura, con una hipótesis (equivocada) de aplicar el modelo de **viga con entalladura en el apoyo** (S07E02, Fig. 6.11, k_v). Un reexamen a resolución ultra-alta de esa figura muestra que **no es ese el caso**: el corte no es la entalladura de una viga continua, sino la unión tradicional a compresión llamada **"ensamble en barbilla simple" ("embarbillado")**, cubierta en **S09E01 - Tipos de uniones, p.14** ("UNIONES TRADICIONALES: Ensambles — 1.2. En barbilla simple"), con el mismo par de dimensiones **a** y **l** (allí llamada ℓ) que pide el enunciado — coincidencia que confirma que ésta es la referencia correcta y no S07E02/Fig.6.11.
 
-1. **"a" (longitud del cogote):** se relaciona con la comprobación de **cortante en piezas con entalladuras en el apoyo** (S07E02, ver `FORMULARIO.md` §"Cortante en piezas con entalladuras en los apoyos" — fórmula k_v con parámetro x=distancia desde la reacción al arranque de la entalladura, ya transcripta). Corresponde verificar el cordón superior (o inferior, según cuál de los dos esté entallado en la figura) con la entalladura en el **mismo lado del apoyo** (caso más desfavorable, k_v<1), despejando la longitud mínima "a"≈"x" que satisface τ_d≤k_v·f_v,d.
-2. **"l" (ancho del apoyo):** se relaciona con la comprobación de **aplastamiento — compresión perpendicular a la fibra** (S07E02, ver `FORMULARIO.md` §"Aplastamiento" — **pendiente de completar el valor de k_mat** citado ahí, y verificar k_c,90 con el ejemplo numérico de S07E02 antes de aplicarlo), despejando el ancho de apoyo mínimo l tal que σ_c,90,d=R_d/(l·b)≤k_mat·k_c,90·f_c,90,d.
-3. **Reacción de diseño (R_d):** para la combinación persistente con SCU principal y viento concomitante (γ_G=1.35, γ_Q,SCU=1.5, γ_Q,W=1.5·ψ_0,W=1.5×0.6=0.9), calcular la reacción en el apoyo (A o B, según cuál se acote en la figura) de la cercha completa con la geometría corregida (nudos A,R1,Q1,Apex,Q2,R2,B — ver "Datos generales").
-4. Sección a verificar: la del **cordón** que se apoya directamente (aclarar en la figura cuál de los dos, superior o inferior, es el entallado) — en este examen, cordones GL24h 120×200 mm².
-5. Recordar expresar "a" y "l" en mm enteros (sin decimales), redondeando hacia el lado seguro (hacia arriba).
+**Comprobación que corresponde y por qué (S09E01 p.14):** el "cogote" es el punto donde el cordón superior (el **"par"**, en compresión) apoya sobre el cordón inferior (el **"tirante"**, en tracción) tallando en este último un rebaje ("barbilla") que recibe la punta del par. La fuerza de compresión de diseño en el par, F_d, se descompone en el nudo en dos efectos que hay que verificar por separado en el tirante:
 
-**Referencias para continuar:** S07E02 - Cortante, torsión y tracción-compresión perpendicular a la fibra (p.16-18 k_v con entalladura; p.35-49 aplastamiento/compresión perpendicular, k_c,90, k_mat — completar); S09E01 - Tipos de uniones (verificar si trata uniones tradicionales tipo "cogote"/entalladura, no revisado aún en esta sesión).
+- **Componente horizontal (F_x = F_d·cos β):** se transmite al tirante como un empuje que tiende a hacer deslizar/cortar la cuña de madera situada por delante del corte (entre el frente de la barbilla y el extremo del tirante) — de ahí que la comprobación relevante sea de **cortante paralelo a la fibra** sobre el plano horizontal de longitud **a** (el "cogote"): τ_d = F_x/(a·b) ≤ f_v,d.
+- **Componente vertical (F_z, que coincide con la reacción de apoyo R_d):** se transmite del tirante al apoyo (muro/columna) a través de la superficie de contacto de ancho **l**, en la dirección perpendicular a la fibra del tirante — de ahí la comprobación de **compresión perpendicular a la fibra (aplastamiento)**: σ_c,90,d = R_d/(l·b) ≤ f_c,90,d.
+
+No corresponde el modelo de "viga entallada en el apoyo" (S07E02 Fig. 6.11, factor k_v) porque ese modelo aplica a una **viga continua** que atraviesa el apoyo con una reducción de canto local (p.ej. el ala de un forjado que se apoya rebajada sobre una viga), mientras que aquí el cordón inferior **termina** en el apoyo (es el extremo de la cercha) y lo que se apoya sobre él, en ángulo, es **otra barra distinta** (el cordón superior) — es exactamente la configuración de la Fig. de S09E01 p.14 (ensamble en barbilla entre "par" y "tirante"), con β=ángulo entre ambos cordones = α = 26.565° (el ángulo del faldón, dato ya establecido en "Datos generales").
+
+*(Nota geométrica, sólo a título de verificación de la razonabilidad del corte: para β=26.565°<50°, el criterio constructivo de la barbilla simple —S09E01 p.14, tabla "Embarbillado simple"— exige t≤h/4=200/4=**50 mm** para la profundidad del rebaje; no se pide dimensionar t en este enunciado, pero confirma que la geometría de la figura, con un rebaje pequeño frente al canto total de 200 mm del cordón inferior, es consistente con este tipo de unión.)*
+
+#### 1. Combinación de acciones (S06E02) — persistente, SCU principal, viento concomitante
+
+Combinación fundamental ELU con la sobrecarga de uso como acción variable principal (entra con γ_Q completo) y el viento como acción concomitante (entra con γ_Q·ψ_0,W):
+
+q_d,grav = γ_G·q_PP + γ_Q·q_SCU = 1.35×0.60 + 1.5×0.40 = **1.41 kN/m²** (igual que en la Parte a, pues son los mismos términos gravitatorios)
+
+q_d,viento = γ_Q·ψ_0,W·q_W = 1.5×0.6×0.80 = **0.72 kN/m²** (perpendicular a la cubierta, succión — mismo sentido que en la Parte b)
+
+Multiplicando por la separación entre cerchas (4.00 m):
+
+q_d,grav,lin = 1.41×4.00 = **5.64 kN/m** ; q_d,viento,lin = 0.72×4.00 = **2.88 kN/m**
+
+#### 2. Reacción de apoyo (R_A = R_B, carga simétrica)
+
+La carga (permanente + SCU, verticales, y viento en succión con igual magnitud y sentido "hacia afuera" en ambos faldones, por simetría del enunciado y de la figura) es **simétrica** respecto del eje de la cercha: la componente horizontal neta del viento se anula al sumar ambos faldones, y las reacciones resultan iguales en A y B, sin reacción horizontal en A (aunque sea el apoyo fijo).
+
+Vector de carga por metro sobre el faldón izquierdo (dirección perpendicular "hacia afuera" = (−sin α, cos α), succión, mismo criterio que en la Parte b):
+
+q_izq = (0, −5.64) + 2.88·(−sin α, cos α) = (0,−5.64) + (−1.288, 2.576) = **(−1.288, −3.064) kN/m**
+
+La componente vertical neta (3.064 kN/m, hacia abajo) es constante a lo largo de todo el faldón (longitud real A–Apex = 3×3.354 = 10.062 m, = √(9²+4.5²)). Por simetría:
+
+**R_A = R_B = 3.064 × 10.062 ≈ 30.83 kN** (verificado también por equilibrio global: carga vertical neta total ≈ 61.66 kN sobre toda la cubierta, repartida en partes iguales entre A y B)
+
+#### 3. Fuerzas en las barras del primer panel (método de los nudos en A)
+
+Carga nodal en A (lumping de la mitad del primer panel, 3.354/2=1.677 m):
+
+F_A = q_izq × 1.677 = **(−2.160, −5.138) kN**
+
+Equilibrio en el nudo A (R_A vertical, A_x=0 por simetría, F_A externa, incógnitas N(A–R1) [cordón superior, dirección (cos α, sin α)] y N(A–P1) [cordón inferior, horizontal]):
+
+N(A–R1) = −(R_A + F_A,y)/sin α = −(30.83 − 5.138)/0.4472 ≈ **−57.45 kN (compresión)**
+
+N(A–P1) = −F_A,x − N(A–R1)·cos α = 2.160 + 57.45×0.8944 ≈ **+53.54 kN (tracción)**
+
+Es decir, en la notación de la figura del "ensamble en barbilla" (S09E01 p.14): **F_d = 57.45 kN** (compresión en el par, cordón superior), **F_x = N(A–P1) = 53.54 kN** (tracción/empuje horizontal transmitido al tirante, cordón inferior — algo mayor que F_d·cos α=51.38 kN por la contribución de la carga nodal horizontal F_A,x propia del viento), **F_z = R_A = 30.83 kN** (reacción vertical de apoyo).
+
+*(Verificado con Python: el mismo método de los nudos empleado en la Parte b, con los nuevos coeficientes de esta combinación.)*
+
+#### 4. Resistencias de diseño (cordón inferior, GL24h, S09E01/EN 14080)
+
+**k_mod:** la combinación incluye el viento (duración **corta**) como acción concomitante — aunque la SCU (duración media) es la acción principal, rige el k_mod de la acción de **menor duración presente** en la combinación (criterio general EC5, ya registrado en `TABLAS.md`): **k_mod=0.90** (MLE, Clase de Servicio 1, duración corta).
+
+**γ_M = 1.25** (madera laminada encolada, EC5 Tabla 2.3, ver `TABLAS.md`).
+
+f_v,d = k_mod·f_v,g,k/γ_M = 0.90×3.5/1.25 = **2.52 MPa** (f_v,g,k=3.5 MPa, GL24h, EN 14080, todas las clases — ver `TABLAS.md`)
+
+f_c,90,d = k_mod·f_c,90,g,k/γ_M = 0.90×2.5/1.25 = **1.80 MPa** (f_c,90,g,k=2.5 MPa, GL24h, EN 14080, todas las clases)
+
+#### 5. Dimensionado de "a" (cortante en el cogote) y "l" (aplastamiento en el apoyo)
+
+Ancho de las piezas (cordones, 120×200 mm²): **b = 120 mm** (igual para el par y el tirante).
+
+**a** (longitud mínima del cogote, cortante paralelo a la fibra en el tirante bajo el empuje horizontal F_x):
+
+a ≥ F_x/(b·f_v,d) = 53 540/(120×2.52) ≈ **177.1 mm** → **a = 178 mm** (redondeado hacia arriba, lado seguro)
+
+**l** (ancho mínimo del apoyo, aplastamiento/compresión perpendicular bajo la reacción F_z):
+
+l ≥ F_z/(b·f_c,90,d) = 30 830/(120×1.80) ≈ **142.7 mm** → **l = 143 mm** (redondeado hacia arriba, lado seguro)
+
+#### 6. Resultado
+
+**Longitud mínima del cogote: a = 178 mm.**
+**Ancho mínimo del apoyo: l = 143 mm.**
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen (ver nota al inicio del documento).
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación fundamental persistente, SCU principal con γ_Q completo, viento concomitante con γ_Q·ψ_0; criterio de k_mod de la acción de menor duración presente en la combinación); S07E01 - Flexión simple y tracción-compresión paralela a la fibra (equilibrio de barras de cercha, método de los nudos, γ_M Tabla 2.3); S09E01 - Tipos de uniones (p.14, "Ensambles a compresión — En barbilla simple": F_d compresión en el par, F_x=F_d·cos β empuje horizontal sobre el tirante con a≥F_x/(b·f_v,d), F_z=F_d·sin β=R_d reacción vertical con l≥R_d/(b·f_c,90,d), criterio geométrico t≤h/4 para β≤50°); EN 14080 (f_v,g,k, f_c,90,g,k, γ_M de GL24h).
+
+*(Parte c completa. Examen resuelto en su totalidad: 6/6 preguntas teóricas + Parte a + Parte b + Parte c.)*
+
+---
+
+**ESTADO: COMPLETO**
