@@ -22,6 +22,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Contenido de humedad — métodos de medición y parámetros mínimos de caracterización | 1 | EM 2025-03 (P3) |
 | Flexión esviada en correas y vuelco lateral (k_crit) con formato Ayrton-Perry | 1 | EM 2025-03 (Parte a) |
 | Uniones tradicionales — ensamble en barbilla simple ("cogote") | 1 | EM 2025-03 (Parte c) |
+| Diferencias conífera/frondosa: en el árbol, macroscópicas y microscópicas | 1 | 2025-02 (P1) |
 
 ---
 
@@ -426,3 +427,19 @@ Aunque superficialmente ambas figuras muestran una reducción de canto cerca de 
 Ver desarrollo numérico completo (cordones GL24h 120×200mm², β=26.565°, combinación persistente SCU principal+viento concomitante, F_x≈53.54 kN, F_z=R_d≈30.83 kN, resultado a=178mm, l=143mm) en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte c.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Ensamble en barbilla simple (cogote) — uniones tradicionales".
+
+---
+
+## 17. Diferencias conífera/frondosa: en el árbol, macroscópicas y microscópicas
+
+**Referencias:** S02E01 - Anatomía y especies (p.4-8, 42-47, 64-69).
+
+Coníferas (gimnospermas, *softwood*) y frondosas (angiospermas, *hardwood*) se distinguen sin necesidad de identificar la especie, en tres niveles de observación:
+
+- **En el árbol (en pie):** hojas aciculares/lineales (coníferas) vs. hojas anchas/laminares, típicamente caducas (frondosas); semillas en piñas/conos (coníferas, semilla desnuda) vs. flores+frutos+semilla protegida (frondosas); madera con resina, frecuente en coníferas del género *Pinus* (canales resiníferos) vs. sin resina en frondosas.
+- **Macroscópico (sección de madera, simple vista/lupa):** las coníferas no tienen vasos → anillo de crecimiento percibido solo por contraste de densidad primavera/verano, transición gradual, y **a mayor anchura de anillo, menor densidad**. Las frondosas sí tienen vasos (poros visibles) → anillo **poroso** (vasos concentrados en primavera, transición abrupta, a mayor anchura de anillo **mayor** densidad — relación opuesta a coníferas) o anillo **difuso** (vasos repartidos uniformemente, p.ej. *E. globulus*). Canales resiníferos visibles solo en coníferas resinosas.
+- **Microscópico:** coníferas — estructura homogénea, un único tipo celular (**traqueida**, 90-95%) con función dual sostén+conducción, diferenciada en madera de primavera/verano dentro del anillo, más radios leñosos (5-10%) y canales resiníferos en *Pinus*. Frondosas — estructura heterogénea, funciones **separadas** en dos tipos celulares: **fibras** (sostén) y **vasos/tráqueas** (conducción, son los poros macroscópicos), más radios leñosos (más desarrollados que en coníferas) y parénquima axial.
+
+Ver tabla comparativa completa en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 1.
+
+**Formulario asociado:** ninguna fórmula — tema puramente conceptual/anatómico.
