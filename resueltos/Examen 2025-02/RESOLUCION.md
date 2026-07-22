@@ -34,6 +34,22 @@ Se desprecia el peso propio de la estructura. Estructura protegida al interior (
 
 ---
 
+## Notas de continuación para la Parte práctica (a, b, c) — pendiente de resolver
+
+**Estado:** Parte teórica (preguntas 1-4, 35 puntos) completa. Parte práctica (a, b, c, 65 puntos) NO iniciada — se deja constancia aquí del análisis preliminar de la holgura/comportamiento hiperestático hecho en esta corrida, para no repetir el razonamiento en la próxima.
+
+**Verificación numérica de que la holgura de 0.5 mm se cierra casi de inmediato bajo cualquier combinación con SCU o P_PP relevantes** (cálculo de comprobación, viga GL24h 120×400mm², L_AB=3.00m, tratada como biapoyada simple A-B, ignorando el pilar, con E_0,g,mean=11500 N/mm² e I=b·h³/12=640×10⁶ mm⁴ → EI≈7.36×10¹² N·mm²):
+- Bajo el q_PP completo sin mayorar (40 kN/m = 40 N/mm): w_centro (q) = 5qL⁴/(384EI) ≈ 5.7 mm.
+- Bajo solo P_SCU con su valor frecuente ψ₁=0.5 (10 kN aplicado en el centro): w_centro (P) = PL³/(48EI) ≈ 0.77 mm.
+
+Ambos, por separado, ya superan ampliamente los 0.5 mm de holgura. **Conclusión preliminar (a verificar/confirmar al resolver cada parte):** en cualquier combinación con carga gravitatoria apreciable (Partes a y b, donde la SCU es la acción principal), la holgura se cierra casi de inmediato y la estructura debe resolverse como **hiperestática** (viga apoyada en A, B, y adicionalmente propada por el pilar en C, con el pilar aportando una reacción vertical proporcional a su rigidez axial —el pilar es biarticulado C-D, sin flexión por carga vertical— más su propia flexión por el viento horizontal que actúa directamente sobre él). En la Parte c, que **minimiza expresamente las cargas gravitatorias** (γ_inf=0.8 en la permanente, SCU ausente por no ser favorable), la carga vertical neta en C podría no alcanzar a cerrar la holgura — a verificar numéricamente con los coeficientes exactos de esa combinación; si no se cierra, la viga se comporta como biapoyada simple A-B (pilar sin carga vertical) y el perno en C solo trabaja a cortante horizontal (transmitiendo la reacción de tope del pilar bajo el viento, ya que la holgura de 0.5mm es solo vertical — el perno no tiene holgura horizontal mencionada en el enunciado, por lo que la transmisión horizontal en C es inmediata en todos los casos, incluso con la holgura vertical abierta).
+
+**Modelo del pilar CD bajo viento (a desarrollar):** el pilar (D18, sección doble 2×60×200mm², separadores con pernos cada 625 mm — longitud total 2.50m, 4 tramos de 625mm) está articulado en D (terreno) y conectado en C mediante un único perno que, si transmite horizontal siempre pero vertical solo tras cerrar la holgura, actúa como un apoyo que restringe horizontal (siempre) y vertical (condicional) pero **no momento** (unión de un solo perno = articulación) — el pilar bajo el viento q_v=8kN/m se comporta entonces, para su propia flexión, como una "viga" vertical biapoyada (horizontalmente) entre C y D, independientemente de si la holgura vertical está cerrada o no. **Pendiente:** determinar si corresponde tratar el pilar doble con esbeltez efectiva λ_ef (procedimiento de pilares compuestos con separadores, S07E04 p.31-41, aún no usado en ningún examen resuelto — ver `FORMULARIO.md` §"Compresión paralela a la fibra sin/con inestabilidad") para la Parte b (flexo-compresión con inestabilidad del pilar), dado el enunciado especifica arriostramiento por compresión en ambos sentidos en los extremos y por flexión en toda la longitud (lo que podría simplificar evitando la esbeltez efectiva de pilares compuestos, a confirmar leyendo S07E04 p.31-41 con detenimiento).
+
+**Plan sugerido para la próxima corrida:** (1) releer S07E04 p.31-41 (pilares compuestos) antes de resolver la Parte b; (2) resolver primero la Parte a (cortante en la viga, combinación accidental de incendio, SCU principal), determinando el modelo hiperestático de la viga propada en C (o justificando por qué no hace falta resolverlo como tal si el enunciado de esa combinación específica lo simplifica) y aplicando después la sección reducida por fuego (viga expuesta en ambas caras y canto inferior, t=30 min); (3) Parte b (flexo-compresión con inestabilidad del pilar, combinación persistente); (4) Parte c (comprobación de la unión, combinación que minimiza cargas gravitatorias, viento principal — probablemente el caso con holgura abierta, perno solo a cortante horizontal).
+
+---
+
 ## Parte teórica
 
 ### Pregunta 1 (7 puntos)
