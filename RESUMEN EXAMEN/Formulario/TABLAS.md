@@ -241,3 +241,44 @@ Relaciones directas con E_L: G_TL=E_L/17.25; G_LR=E_L/14.9 (coníferas).
 | h) | Momento M en un extremo + carga uniforme p | M | 1.31 | 0.41 |
 
 Notas: k₁ y k₂ dependen de la forma del diagrama de momento flector (a mayor variación del momento a lo largo de la luz, menor l_ef relativo, más eficiente frente a vuelco lateral). El caso g) (carga uniformemente repartida) es el habitual para correas/viguetas de cubierta o entrepiso bajo carga distribuida — usado en `resueltos/Examen 2025-03/RESOLUCION.md`, Parte a. Tablas B.4 (vigas biempotradas) y B.5 (voladizos) existen en la misma fuente para otras condiciones de apoyo, no transcriptas por no haberse usado aún en ningún examen resuelto.
+
+## Clases de uso, durabilidad natural e impregnabilidad
+
+**Referencia:** S05E02 - Clases de uso, durabilidad e impregnabilidad (p.6-13 EN 335; p.30-38 EN 350-2; p.42-44 impregnabilidad; p.51-57 CTE-SE-M).
+
+**Clases de uso (EN 335:2013) — función del riesgo de humectación, independiente de la especie:**
+
+| Clase de uso | Descripción | CH ambiente |
+|---|---|---|
+| CU1 | Interior, no expuesta al ambiente ni a humedad elevada | CH<20% |
+| CU2 | Bajo cubierta, no expuesta a lluvia, humectación ocasional/condensación posible | CH puede superar 20% localmente |
+| CU3.1 | Exterior, sin contacto con el suelo; el agua NO se acumula (protección por diseño/orientación adecuada) | — |
+| CU3.2 | Exterior, sin contacto con el suelo; el agua SÍ se acumula (sin diseño que evacúe) | — |
+| CU4 | Contacto con el suelo o con agua dulce | — |
+| CU5 | Contacto con agua salada (riesgo adicional de xilófagos marinos: *Limnoria*, *Teredo*, *Pholads*) | — |
+
+**Durabilidad natural (EN 350-2):** escala de 1 (muy durable) a 5 (no durable) frente a hongos, referida siempre al **duramen**; frente a insectos/termitas y xilófagos marinos se usa escala de sensibilidad (S/NS). **La albura de cualquier especie se considera siempre Clase 5 (no durable) frente a hongos y siempre atacable frente a insectos/termitas/xilófagos marinos.**
+
+**Impregnabilidad (EN 350-2):** escala de 1 (impregnable) a 4 (no impregnable), referida al duramen; la albura es, en general, impregnable en la mayoría de las especies.
+
+**Casos uruguayos verificados (S05E02 p.37, 39):**
+| Especie | Durabilidad natural (hongos) | Sensibilidad a insectos/termitas | Nota |
+|---|---|---|---|
+| *P. taeda* / *P. elliottii* | No durable (por asignación EN 350-2, sin ensayo local) | Sensible | Madera joven, sin duramen formado → toda la pieza equivale a albura |
+| *E. grandis* (madera adulta/transición) | Durable (frente a *G. trabeum*, Böthig et al. 2008) | Moderada a seriamente atacable por termitas | — |
+| *E. grandis* (madera juvenil) | Moderadamente durable | Moderada a seriamente atacable por termitas | — |
+
+**Niveles de penetración exigidos según clase de uso (CTE-SE-M, S05E02 p.51-57):**
+
+| Clase de uso | Nivel de penetración | Profundidad de penetración |
+|---|---|---|
+| CU1 | NP1 | Superficial |
+| CU2 | NP1 | Superficial |
+| CU3.1 | **NP2** | Media, ≥3 mm |
+| CU3.2 | NP3 | Media, ≥6 mm |
+| CU4 | NP5 | Profunda, total en albura |
+| CU5 | NP6 | Profunda, total en albura + 6 mm en duramen |
+
+**Formulaciones de tratamiento en profundidad según destino (S05E04 p.12-13):** interior — boratos, insecticidas; exterior expuesta (CU3.1/3.2) — amonio cuaternario de cobre (ACQ), cromo-cobre-boro (CCB), Cu-HDO; contacto con suelo (CU4) — creosota, cromo-cobre-arsénico (CCA); contacto con agua marina (CU5) — creosota, CCA. Nota: CCA, creosota y pentaclorofenato de sodio están restringidos/prohibidos en diversas jurisdicciones (Directivas UE 1998/8/CE, 2003/2/CE, REACH 2006/12).
+
+Ver desarrollo conceptual completo en `RESUMEN EXAMEN/Teorico/RESUMEN_TEORICO.md` §18 y aplicación en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 2.

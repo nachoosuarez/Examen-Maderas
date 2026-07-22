@@ -23,6 +23,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Flexión esviada en correas y vuelco lateral (k_crit) con formato Ayrton-Perry | 1 | EM 2025-03 (Parte a) |
 | Uniones tradicionales — ensamble en barbilla simple ("cogote") | 1 | EM 2025-03 (Parte c) |
 | Diferencias conífera/frondosa: en el árbol, macroscópicas y microscópicas | 1 | 2025-02 (P1) |
+| Evaluación de durabilidad, impregnabilidad y tratamientos protectores | 1 | 2025-02 (P2) |
 
 ---
 
@@ -443,3 +444,30 @@ Coníferas (gimnospermas, *softwood*) y frondosas (angiospermas, *hardwood*) se 
 Ver tabla comparativa completa en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 1.
 
 **Formulario asociado:** ninguna fórmula — tema puramente conceptual/anatómico.
+
+---
+
+## 18. Evaluación de durabilidad, impregnabilidad y tratamientos protectores
+
+**Referencias:** S05E02 - Clases de uso, durabilidad e impregnabilidad; S05E03 - Protección por diseño; S05E04 - Tratamientos protectores.
+
+### Concepto — procedimiento en cadena (S05E02 p.28)
+La necesidad de tratamiento protector se decide comparando dos variables independientes: la **clase de uso** (EN 335, destino/exposición de la pieza en servicio, función del riesgo de humectación — CU1 interior seco, CU2 bajo cubierta con humectación ocasional, **CU3.1** exterior sin contacto con el suelo y sin acumulación de agua, CU3.2 ídem pero con acumulación de agua, CU4 contacto con el suelo/agua dulce, CU5 contacto con agua salada) contra la **durabilidad natural** de la especie (EN 350-2, resistencia intrínseca del **duramen** a hongos/insectos/xilófagos marinos, 5 clases de 1=muy durable a 5=no durable — **la albura de cualquier especie se considera siempre Clase 5/no durable y siempre atacable**, la durabilidad favorable es exclusiva del duramen). Si la durabilidad natural no alcanza para la clase de uso de destino, se evalúa la **impregnabilidad** de la especie (EN 350-2, capacidad de penetración de un líquido, normalmente favorable en albura) y se aplica un **tratamiento protector** con el nivel de penetración exigido (CTE-SE-M).
+
+### Caso de las especies estructurales uruguayas (S05E02 p.37, 39)
+*P. taeda*/*P. elliottii* (por asignación desde EN 350-2, sin datos locales): no durables frente a hongos, sensibles a insectos. *E. grandis* (Böthig et al. 2008, Uruguay): madera adulta/transición durable frente a *G. trabeum*, madera juvenil solo moderadamente durable; moderada a seriamente atacable por termitas. En ambos casos, las plantaciones uruguayas son de **ejemplares jóvenes que no forman duramen** → toda la pieza se comporta como albura: **no durable, pero impregnable** — por eso en la práctica uruguaya casi siempre debe evaluarse el tratamiento para cualquier uso con exposición a humedad.
+
+### Niveles de penetración exigidos por clase de uso (CTE-SE-M, S05E02 p.51-57)
+NP1 (superficial, CU1-CU2) → **NP2 (media, ≥3mm, CU3.1)** → NP3 (media, ≥6mm, CU3.2) → NP5 (profunda, total en albura, CU4) → NP6 (profunda, total en albura+6mm en duramen, CU5). **Desde CU3.1 en adelante la protección superficial (NP1) ya no alcanza** — se exige penetración en profundidad.
+
+### Tratamientos disponibles (S05E04)
+1. **Protección superficial** (recubrimientos: pinturas, barnices, lasures, aceites) — solo NP1, insuficiente sola desde CU3.1.
+2. **Protección en profundidad (impregnación a presión)** — la opción que logra NP2+: formulación según destino (interior: boratos/insecticidas; **exterior expuesta —CU3.1/3.2—: ACQ, CCB, Cu-HDO**; contacto con suelo/agua dulce —CU4—: creosota, CCA; agua marina —CU5—: creosota, CCA).
+3. **Modificación de la madera** (sin biocidas, actúa a nivel celular): **térmica** (ThermoWood®, PlatoWood®, etc., 100-240°C — mejora durabilidad/estabilidad dimensional pero **reduce resistencia mecánica**, relevante para uso estructural) o **química** (acetilación: satura la pared celular con anhídrido acético, reemplaza OH libres; furfurilación: alcohol furfurílico — ambas mejoran durabilidad y estabilidad dimensional sin ser biocidas per se).
+
+### Aspectos a considerar al aplicar el tratamiento
+Impregnabilidad real de la pieza (duramen vs. albura); nivel NP exigido según destino; **momento de aplicación en el proceso de MLE** (CU2: pieza terminada tras mecanizado; CU3.1: pieza terminada o láminas antes de encolar; CU3.2/CU4: láminas antes de encolar, con producto compatible con el encolado); restricciones normativas sobre biocidas (Directivas UE 1998/8/CE, 2003/2/CE, REACH — CCA, creosota y pentaclorofenato restringidos/prohibidos en varias jurisdicciones); compromiso durabilidad-vs-resistencia mecánica en modificación térmica; y **complementariedad con la protección por diseño** (S05E03: uniones exteriores sin retención de agua, pilares separados ≥20cm del suelo con barrera anti-humedad, encuentros viga-muro ≥15mm con ventilación) — el tratamiento no sustituye al buen diseño constructivo.
+
+Ver desarrollo completo en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 2.
+
+**Formulario asociado:** ver `TABLAS.md` §"Clases de uso, durabilidad natural e impregnabilidad" para las tablas de clasificación.
