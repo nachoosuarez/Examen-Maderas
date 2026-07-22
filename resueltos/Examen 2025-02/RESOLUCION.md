@@ -126,3 +126,72 @@ El CTE-SE-M exige, según la clase de uso, un **nivel de penetración (NP)** cre
 **Referencias:** S05E01 - Agentes que degradan la madera (contexto de agentes bióticos: hongos, insectos, xilófagos marinos); S05E02 - Clases de uso, durabilidad e impregnabilidad (p.6-13 clases de uso EN 335; p.28 diagrama de decisión; p.30-38 durabilidad natural EN 350-2 y casos uruguayos; p.42-44 impregnabilidad EN 350-2; p.51-57 niveles de penetración NP1-NP6 CTE-SE-M; p.59-61 protección de MLE según etapa del proceso); S05E03 - Protección por diseño (uniones exteriores evitando retención de agua; apoyos de pilares ≥20cm del suelo con barrera anti-humedad; encuentros viga-muro ≥15mm con ventilación); S05E04 - Tratamientos protectores (protección superficial, en profundidad, modificación térmica y química).
 
 ---
+
+### Pregunta 3 (8 puntos)
+
+**Enunciado:** "Ahora, considere una unión a corte doble madera-madera-madera mediante un único perno, tal cual se representa en el dibujo de la parte práctica. ¿Qué parámetros geométricos y materiales intervienen en las ecuaciones de Johansen? ¿Qué es el efecto soga y cómo afecta las ecuaciones? ¿Cuándo puede considerarse y cuándo no es correcto incluir este efecto?"
+
+**Concepto:** las ecuaciones de Johansen (1949, S09E02 p.3) determinan la capacidad de carga por plano de cortadura de un medio de fijación tipo clavija, bajo dos hipótesis: (1) rozamiento entre piezas mínimo/despreciable, y (2) **sin fuerzas axiles en el medio de unión** (válidas para uniones que trabajan solo a cortante). El **efecto soga** es, precisamente, la contribución adicional que aparece cuando esa segunda hipótesis se relaja — de ahí que se sume como término aparte, no derivado de la teoría de Johansen propiamente dicha.
+
+La unión de la parte práctica (perno único, doble cortadura, tres piezas de madera: dos laterales de espesor t₁ —los cordones del pilar doble— y una central de espesor t₂ —el extremo de la viga, engastado entre los cordones— EC5 Ec. 8.7, S09E02 p.20) es exactamente el caso de referencia para esta pregunta.
+
+**Desarrollo:**
+
+**1) Parámetros geométricos y materiales de las ecuaciones de Johansen (Ec. 8.6 cortadura simple / Ec. 8.7 doble cortadura, S09E02 p.9, 20):**
+
+- **Geométricos:**
+  - **d**: diámetro del perno (interviene en todos los términos: en el aplastamiento linealmente, en M_y,Rk con exponente 2.6, y dentro de las raíces).
+  - **t₁, t₂**: espesores de las piezas de madera (lateral y central respectivamente); en doble cortadura t₁ es el espesor de **cada** pieza lateral (ambas iguales por simetría) y t₂ el de la pieza central.
+- **Materiales — madera:**
+  - **f_h,1,k, f_h,2,k**: valores característicos de la resistencia al aplastamiento de cada pieza de madera (dependen de ρ_k de cada especie/pieza, de d, y del ángulo de la carga respecto a la fibra, Ec. 8.31/8.32 — en esta unión, con el perno horizontal atravesando el extremo de la viga (carga paralela a su fibra) y los cordones del pilar (carga perpendicular a la fibra del pilar, pues el eje del perno es horizontal y el pilar es vertical), corresponde evaluar f_h,k de cada pieza con el ángulo α real entre la dirección del perno y la fibra de esa pieza).
+  - **β = f_h,2,k/f_h,1,k** (Ec. 8.8): relación entre las resistencias al aplastamiento de la pieza central y las laterales — parámetro adimensional que gobierna cuál modo de falla resulta más desfavorable.
+- **Materiales — acero del perno:**
+  - **M_y,Rk**: momento de plastificación característico del perno (Ec. 8.30, M_y,Rk=0.3·f_u,k·d^2.6), función de f_u,k (resistencia a tracción del acero) y d.
+  - **F_ax,Rk**: valor característico de la capacidad de carga al arranque del medio de fijación (necesario únicamente para el término de efecto soga, ver punto 2).
+- El **1.05** y **1,15** que multiplican los términos con hinca de rótula(s) (modos j, k) no son propiedades de material sino **coeficientes empíricos de ajuste** de la teoría de Johansen frente a ensayos — el teórico identifica el factor **1.15** del modo de dos rótulas como asociado al **rozamiento** entre piezas que restringe parcialmente el giro en la rótula (aumentando la capacidad más allá de la teoría de plastificación pura), pese a que la hipótesis de partida lo desprecie — es decir, un ajuste empírico que compensa una simplificación del propio modelo (S09E02 p.18).
+
+**2) ¿Qué es el efecto soga y cómo afecta las ecuaciones?**
+
+El efecto soga (*rope effect*) es la contribución **adicional** a la capacidad de carga por cortante que aparece cuando el medio de fijación, al deformarse (formar una o más rótulas plásticas y girar/flectar apreciablemente), queda **anclado axialmente en sus extremos** (por la cabeza/tuerca+arandela del perno, o el roscado de un tirafondo, o la cabeza de un clavo con suficiente penetración) — de modo que, igual que una **soga o cuerda tendida** que al recibir una carga transversal desarrolla tensión a lo largo de su eje (efecto catenaria/membrana), el perno deformado desarrolla una **tracción según su propio eje** que se traduce en una componente adicional de resistencia transversal (de ahí el nombre). Esta contribución se cuantifica mediante el término **F_ax,Rk/4** que se **suma** a cada modo de falla en el que interviene (Ec. 8.6 c-f y Ec. 8.7 j-k) — es decir, **no reemplaza** ni modifica el término de Johansen (aplastamiento+plastificación), sino que se **agrega** aparte, precisamente porque no se deduce de la teoría de Johansen (que excluye explícitamente fuerzas axiles) sino que representa un mecanismo resistente distinto y complementario.
+
+**3) ¿Cuándo puede considerarse y cuándo NO es correcto incluirlo?**
+
+- **Solo puede considerarse en los modos de falla donde se forma al menos una rótula plástica en el perno** (con giro/flexión apreciable del medio de fijación) — es decir, en los modos (c), (d), (e), (f) de cortadura simple y (j), (k) de doble cortadura (ver Pregunta 4). **No corresponde** en los modos de aplastamiento puro sin rótula —(a), (b) cortadura simple; (g), (h) doble cortadura— porque, sin deformación/giro del perno, no existe el mecanismo geométrico (deflexión lateral con extremos anclados) que genera la tracción axial tipo "soga".
+- Requiere además que el medio de fijación tenga **capacidad de anclaje axial real en sus extremos** (F_ax,Rk>0): un perno con tuerca y arandela de dimensión suficiente (que no se punzone/aplaste contra la madera bajo la tracción desarrollada) sí la tiene; un medio de fijación sin anclaje efectivo en la punta o cabeza (p.ej. que pudiera simplemente deslizar o arrancarse a una carga axial baja) no aporta efecto soga real, aunque geométricamente se forme una rótula.
+- **No es correcto incluirlo** cuando el enunciado/norma lo excluye explícitamente por simplificación de cálculo (como en la Parte práctica de este mismo examen — "despreciando el efecto soga" — y como en el examen EM 2026-03, Parte c), o cuando no se ha verificado/calculado F_ax,Rk para ese medio de fijación en esa unión específica (usarlo sin ese dato sería una capacidad de carga no sustentada). Tampoco corresponde asumirlo en fijaciones explícitamente diseñadas o clasificadas para trabajar solo a cortante puro (coherente con la 2ª hipótesis base de Johansen).
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S09E02 - Cálculo de uniones tipo clavija (p.3 hipótesis de Johansen; p.9 Ec. 8.6 cortadura simple, modos a-f; p.18 deducción del modo f, con el factor 1.15 asociado al rozamiento y el término F_ax,Rk/4 al efecto soga; p.20 Ec. 8.7/8.8 doble cortadura, modos g,h,j,k); `FORMULARIO.md` §"Uniones tipo clavija con pernos — ecuaciones de Johansen (EC5, cap. 8)".
+
+---
+
+### Pregunta 4 (8 puntos)
+
+**Enunciado:** "Dibuje todos los modos de falla de la unión, indicando en cada caso la formación de rótulas plásticas y las zonas de aplastamiento de la madera. ¿En qué modos de falla podría tenerse en cuenta el efecto soga?"
+
+**Concepto:** para la unión de la parte práctica (perno único, **doble cortadura madera-madera-madera**: dos piezas laterales de espesor t₁ —cordones del pilar— y una pieza central de espesor t₂ —extremo de la viga—), la teoría de Johansen define **4 modos de falla posibles** (EC5 Ec. 8.7, S09E02 p.19-20, modos g/h/j/k), agrupados en dos familias: **aplastamiento puro de la madera** (perno recto, sin rótulas) y **aplastamiento + plastificación del perno** (con una o dos rótulas plásticas).
+
+**Desarrollo — los 4 modos de falla (S09E02 p.19-20):**
+
+**Familia A — Aplastamiento puro de la madera (perno recto, sin formación de rótulas plásticas):**
+
+- **Modo (g):** F_v,Rk = f_h,1,k·t₁·d — **aplastamiento uniforme de las DOS piezas laterales** (t₁, los cordones del pilar) a lo largo de todo su espesor; el perno permanece recto (línea horizontal sin quiebres en el esquema), girando como cuerpo rígido si acaso, pero sin flectar. Zona de aplastamiento: franja completa de espesor t₁ en cada pieza lateral, del mismo lado (coherente con la dirección de F_v,Rk). Sin rótulas.
+- **Modo (h):** F_v,Rk = 0.5·f_h,2,k·t₂·d — **aplastamiento uniforme de la pieza central** (t₂, el extremo de la viga) a lo largo de todo su espesor; perno recto, sin rótulas. El factor **0.5** refleja que, en doble cortadura, la reacción total sobre la pieza central (que recibe la carga axial N transmitida por la viga) se reparte entre **dos** planos de cortadura simétricos (uno a cada lado), de modo que cada plano de cortadura moviliza la mitad de la capacidad de aplastamiento de la pieza central. Zona de aplastamiento: franja completa de espesor t₂, en el sentido opuesto a las piezas laterales (equilibrio).
+
+Cuál de (g) o (h) gobierna depende de β=f_h,2,k/f_h,1,k y de la relación t₂/t₁ — no hay rótulas en ninguno de los dos, por lo que en ambos el perno se comporta como un elemento rígido que solo aplasta la madera.
+
+**Familia B — Aplastamiento + plastificación del perno (con formación de rótula(s) plásticas):**
+
+- **Modo (j):** una **única rótula plástica**, formada en el perno **en el/los plano(s) de corte, en la interfaz pieza central/piezas laterales** — el esquema muestra el perno quebrándose (línea en "V", vértice hacia dentro de la pieza central) simétricamente hacia ambos lados: el tramo de perno dentro de cada pieza lateral (t₁) rota como cuerpo rígido aplastando esa pieza en el extremo más alejado del plano de corte, mientras la rótula (una sola, por simetría de la doble cortadura) permite que el tramo central se plastifique localmente. Zonas de aplastamiento: en cada pieza lateral, concentrada hacia el extremo alejado de la interfaz (aplastamiento no uniforme, mayor en el borde); en la pieza central, concentrada cerca de la interfaz con cada lateral. Análogo, por simetría, al modo (d) de cortadura simple (una rótula, aplastamiento no uniforme de la pieza gruesa t₁).
+- **Modo (k):** **dos rótulas plásticas**, una en cada plano de corte (perno esbelto respecto a la resistencia al aplastamiento de la madera) — el esquema muestra el perno quebrado en dos puntos, formando una "V" invertida completa dentro de la pieza central: cada tramo lateral del perno rota y se plastifica cerca de cada interfaz, con aplastamiento concentrado de la madera muy cerca de cada plano de corte (en las piezas laterales, cerca de la cara interior; en la pieza central, cerca de ambas caras). Es el modo más dúctil (mayor capacidad de deformación antes del colapso) y, por eso, el más favorable para activar el efecto soga (ver abajo). Análogo, por simetría, al modo (f) de cortadura simple (dos rótulas).
+
+**¿En qué modos podría tenerse en cuenta el efecto soga?**
+
+**Únicamente en los modos con formación de rótula plástica: (j) y (k)** — ambos incluyen expresamente el término +F_ax,Rk/4 en la fórmula de Johansen (Ec. 8.7). **No corresponde considerarlo en los modos (g) y (h)** (aplastamiento puro, perno recto): al no haber giro/flexión del perno, no se genera el mecanismo de deflexión lateral con extremos anclados que da lugar a la tracción axial tipo "soga" — coherente con la hipótesis base de Johansen (sin fuerzas axiles), que solo se relaja cuando el propio mecanismo de falla exige y permite la deformación del perno.
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen (no se incluyen aquí los dibujos, ya que este documento es de texto — se describe la geometría de cada modo en palabras, siguiendo el esquema del teórico S09E02 p.19).
+
+**Referencias:** S09E02 - Cálculo de uniones tipo clavija (p.19 esquemas de los 4 modos de falla en doble cortadura g/h/j/k; p.20 Ec. 8.7 con el término F_ax,Rk/4 presente solo en j y k); Pregunta 3 de esta misma resolución (parámetros y definición del efecto soga).
+
+---

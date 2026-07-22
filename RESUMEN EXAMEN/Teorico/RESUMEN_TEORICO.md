@@ -16,7 +16,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 2 | EM 2026-03 (Parte a), EM 2025-03 (Parte b) |
 | Flexo-compresión / combinación de esfuerzos | 1 | EM 2026-03 (Parte b) |
 | Comprobación a fuego — método de la sección eficaz | 1 | EM 2026-03 (Parte b) |
-| Uniones tipo clavija con pernos — ecuaciones de Johansen | 1 | EM 2026-03 (Parte c) |
+| Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga y modos de falla) | 2 | EM 2026-03 (Parte c), 2025-02 (P3, P4) |
 | Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
 | Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
 | Contenido de humedad — métodos de medición y parámetros mínimos de caracterización | 1 | EM 2025-03 (P3) |
@@ -302,6 +302,34 @@ Sus dos hipótesis principales: (1) fricción entre piezas mínima (despreciable
 
 ### Por qué gobierna el mínimo entre "aplastamiento puro" y "plastificación del perno"
 El primer término de cada fórmula de Johansen (0.5·f_h,k·t·d en doble cortadura con placas laterales) representa la capacidad si la madera se aplasta sin que el perno llegue a plastificarse (perno muy rígido/grueso respecto a la resistencia de la madera). El segundo término (con M_y,Rk) representa la capacidad si el perno plastifica antes de agotar la resistencia al aplastamiento de la madera (perno esbelto respecto a la madera). Cuál gobierna depende de la relación entre la resistencia al aplastamiento de la madera y la resistencia/rigidez del acero del conector para ese diámetro — por eso hay que calcular ambos y tomar el menor. Ver desarrollo numérico completo (piezas de distinta clase resistente conectadas con el mismo perno, cada una con su propio f_h,k y por tanto su propio modo de fallo gobernante) en `resueltos/Examen EM 2026-03/RESOLUCION.md`, Parte c.
+
+### Modos de falla completos — uniones madera-madera (Ec. 8.6 cortadura simple, Ec. 8.7 doble cortadura, S09E02 p.9, 19-20)
+
+**Cortadura simple (dos piezas, t₁ y t₂), 6 modos:**
+- **(a)** f_h,1,k·t₁·d — aplastamiento puro de la pieza 1, perno recto (sin rótula).
+- **(b)** f_h,2,k·t₂·d — aplastamiento puro de la pieza 2, perno recto (sin rótula).
+- **(c)** aplastamiento combinado de ambas piezas con el perno rotando como cuerpo rígido (sin plastificar) — único modo "sin rótula" que sin embargo SÍ incluye el término +F_ax,Rk/4 (ver más abajo, nota de excepción).
+- **(d)** una rótula plástica, formada dentro de la pieza 1 (más gruesa) cerca del plano de corte.
+- **(e)** una rótula plástica, formada dentro de la pieza 2 cerca del plano de corte (simétrico de (d)).
+- **(f)** dos rótulas plásticas (una en cada pieza) — perno esbelto, modo más dúctil.
+
+**Doble cortadura madera-madera-madera (dos piezas laterales t₁ + una central t₂), 4 modos — Ec. 8.7 (usado en la unión de la Parte práctica de 2025-02):**
+- **(g)** f_h,1,k·t₁·d — aplastamiento puro de las DOS piezas laterales, perno recto, sin rótula.
+- **(h)** 0.5·f_h,2,k·t₂·d — aplastamiento puro de la pieza central, perno recto, sin rótula (factor 0.5 porque la reacción de la pieza central se reparte entre los dos planos de cortadura simétricos).
+- **(j)** una única rótula plástica (por simetría), formada en el perno en la interfaz central/lateral, a ambos lados simultáneamente — análogo a (d)/(e) de cortadura simple.
+- **(k)** dos rótulas plásticas, una en cada plano de corte — modo más dúctil, análogo a (f) de cortadura simple.
+
+Ver desarrollo completo con descripción de zonas de aplastamiento y rótulas en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 4.
+
+### Efecto soga (*rope effect*) — S09E02 p.13-18
+
+**Qué es:** contribución **adicional** a la capacidad de la unión (no derivada de la teoría de Johansen, que excluye explícitamente fuerzas axiles en el conector) que aparece cuando el medio de fijación, al deformarse (rótula(s) plástica(s), giro/flexión apreciable), está **anclado axialmente en sus extremos** (tuerca+arandela en un perno, cabeza en un clavo con penetración suficiente, roscado en un tirafondo): igual que una soga tendida que desarrolla tensión axial bajo carga transversal (efecto catenaria), el conector deformado desarrolla tracción según su eje, que aporta una componente adicional de resistencia transversal. Se cuantifica con el término **F_ax,Rk/4** (F_ax,Rk = capacidad de carga al arranque del medio de fijación), que se **suma** (no reemplaza) al término de Johansen.
+
+**Cuándo puede considerarse:** únicamente en los modos de falla **con formación de rótula plástica** (c-f en cortadura simple; j-k en doble cortadura — ver arriba), y solo si el conector tiene capacidad de anclaje axial real verificada (F_ax,Rk>0, p.ej. arandela de tamaño suficiente que no se punzone). **Cuándo NO es correcto incluirlo:** en los modos de aplastamiento puro sin rótula (a,b / g,h — sin giro del perno no hay mecanismo de deflexión-con-anclaje que genere tracción tipo soga); cuando el enunciado/norma indica despreciarlo por simplificación (examen EM 2026-03 Parte c; examen 2025-02 Parte c); o cuando no se ha verificado/calculado F_ax,Rk para ese medio de fijación específico.
+
+**Nota sobre el coeficiente 1.15 (modo de dos rótulas):** el teórico (S09E02 p.18) señala que el factor empírico 1.15 que multiplica el término de dos rótulas plásticas está asociado al **rozamiento** entre piezas que restringe parcialmente el giro en la rótula (aumentando la capacidad real por encima de la teoría de plastificación pura) — un ajuste empírico que compensa, en parte, la primera hipótesis simplificadora de Johansen (rozamiento despreciable).
+
+Ver desarrollo completo (parámetros geométricos/materiales de las ecuaciones y aplicación al caso de la unión de la Parte práctica) en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 3.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Uniones tipo clavija con pernos — ecuaciones de Johansen (EC5, cap. 8)".
 

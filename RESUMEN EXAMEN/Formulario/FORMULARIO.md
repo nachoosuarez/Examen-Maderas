@@ -124,6 +124,23 @@ Para un ángulo α entre la carga y la fibra (Ec. 8.31): f_h,α,k = f_h,0,k / (k
 
 M_y,Rk = 0.3·f_u,k·d^2.6 [N·mm, con f_u,k en N/mm² (resistencia a tracción característica del acero del perno), d en mm]
 
+### 2.bis Modos de falla y efecto soga — uniones madera-madera (Ec. 8.6 cortadura simple, Ec. 8.7 doble cortadura, S09E02 p.9, 19-20)
+
+**Cortadura simple** (piezas t₁, t₂; β=f_h,2,k/f_h,1,k, Ec. 8.8):
+
+F_v,Rk = mín{ f_h,1,k·t₁·d (a) ; f_h,2,k·t₂·d (b) ; [f_h,1,k·t₁·d/(1+β)]·[√(β+2β²(1+t₂/t₁+(t₂/t₁)²)+β³(t₂/t₁)²) − β(1+t₂/t₁)] + F_ax,Rk/4 (c) ; 1.05·[f_h,1,k·t₁·d/(2+β)]·[√(2β(1+β)+4β(2+β)M_y,Rk/(f_h,1,k·d·t₁²)) − β] + F_ax,Rk/4 (d) ; 1.05·[f_h,1,k·t₂·d/(1+2β)]·[√(2β²(1+β)+4β(1+2β)M_y,Rk/(f_h,1,k·d·t₂²)) − β] + F_ax,Rk/4 (e) ; 1.15·√(2β/(1+β))·√(2·M_y,Rk·f_h,1,k·d) + F_ax,Rk/4 (f) }
+
+**Doble cortadura madera-madera-madera** (dos piezas laterales t₁ + una central t₂ — caso de la unión de la Parte práctica del examen 2025-02):
+
+F_v,Rk = mín{ f_h,1,k·t₁·d (g) ; 0.5·f_h,2,k·t₂·d (h) ; 1.05·[f_h,1,k·t₁·d/(2+β)]·[√(2β(1+β)+4β(2+β)M_y,Rk/(f_h,1,k·d·t₁²)) − β] + F_ax,Rk/4 (j) ; 1.15·√(2β/(1+β))·√(2·M_y,Rk·f_h,1,k·d) + F_ax,Rk/4 (k) }
+
+**Descripción de los modos** (S09E02 p.9, 19 — ver dibujos descritos en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 4):
+- **Sin rótula plástica (perno recto):** (a),(b) cortadura simple — aplastamiento puro de la pieza 1 o 2; (g),(h) doble cortadura — aplastamiento puro de las piezas laterales o de la central (factor 0.5 en (h) porque la pieza central reparte su reacción entre los dos planos de cortadura).
+- **Con rótula(s) plástica(s):** (c) cortadura simple, aplastamiento combinado con rotación rígida del perno (caso límite, sin plastificar pero con el término de efecto soga); (d),(e) una rótula (en pieza 1 o 2); (f) dos rótulas; (j) una rótula (por simetría, doble cortadura); (k) dos rótulas (doble cortadura, modo más dúctil).
+- El factor **1.05** (modos d,e,j) y **1.15** (modos f,k) son ajustes empíricos frente a la teoría de plastificación pura — el **1.15** de los modos de dos rótulas se asocia en el teórico al **rozamiento** entre piezas que restringe parcialmente el giro (S09E02 p.18), pese a que la 1ª hipótesis de Johansen lo desprecie.
+
+**Efecto soga (*rope effect*, S09E02 p.13-18):** contribución adicional **+F_ax,Rk/4**, presente **solo** en los modos con formación de rótula plástica — (c)-(f) cortadura simple, (j)-(k) doble cortadura — porque requiere que el conector se deforme (gire/flecte) Y esté anclado axialmente en sus extremos (tuerca+arandela, cabeza, rosca) para desarrollar tracción según su propio eje (efecto "cuerda/catenaria" bajo carga transversal). **No aplica** a los modos de aplastamiento puro sin rótula (a,b/g,h): sin deformación del perno no hay mecanismo que genere esa tracción axial. Se desprecia si el enunciado lo indica (p.ej. Parte c del examen EM 2026-03 y del examen 2025-02) o si no se ha determinado F_ax,Rk para ese conector.
+
 ### 3. Capacidad de carga por plano de cortadura — uniones madera-acero, doble cortadura, placas de acero laterales (madera central), S09E02 p.39
 
 **Clasificación de la placa** (según su espesor t_placa relativo al diámetro d del perno, S09E02 p.36):
