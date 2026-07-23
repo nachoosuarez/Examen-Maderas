@@ -44,6 +44,29 @@ Sin mayorar ninguna acción (coeficientes parciales=1, γ_M para el material tam
 - Combinación frecuente: ΣG_k,j + ψ_1,1·Q_k,1 + Σψ_2,i·Q_k,i
 - Combinación cuasi-permanente: ΣG_k,j + Σψ_2,i·Q_k,i
 
+## Vigas hiperestáticas con apoyo elástico (puntal/pilar como resorte axial) — método de las fuerzas
+
+**Referencia:** análisis estructural clásico (método de las fuerzas / compatibilidad de desplazamientos) — no es contenido específico de esta materia, pero es necesario para obtener los esfuerzos internos en estructuras de madera con configuraciones hiperestáticas (p.ej. una viga propada por un pilar/puntal con holgura, `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a).
+
+**Cuándo aplica:** una viga biapoyada (A, B) recibe un apoyo adicional intermedio (C) aportado por un elemento axialmente deformable —típicamente un pilar/puntal biarticulado (sin flexión, dos fuerzas) cuya rigidez axial NO es infinita—, de modo que **no corresponde tratar C como un apoyo rígido**: la reacción real es menor que la de un apoyo indeformable, porque parte del "descenso" en C se debe al propio acortamiento elástico del puntal.
+
+**1. Estructura primaria:** se libera la redundante (reacción R_C del puntal) y se calcula, en la viga biapoyada A-B con las cargas reales aplicadas, la deflexión en C: **w_C0** (superposición de las fórmulas de flecha habituales, p.ej. 5qL⁴/(384EI) para carga uniforme, PL³/(48EI) para carga puntual, ambas si C está a media luz).
+
+**2. Flexibilidad de la viga en C:** **f_C** = deflexión en C debida a una carga unitaria aplicada en C sobre la viga primaria (misma fórmula de flecha puntual, con P=1; si C es el punto medio de A-B, f_C=L³/(48EI)).
+
+**3. Rigidez axial del puntal/pilar (resorte):** **k_C = E·A/L** (E, A, L del puntal — módulo de elasticidad, área de la sección, longitud). Para un pilar compuesto (varios cordones conectados, p.ej. con separadores), A=suma de las áreas de los cordones, siempre que trabajen en paralelo compartiendo la misma deformación axial (caso de compresión pura, sin flexión).
+
+**4. Ecuación de compatibilidad y redundante:** el descenso neto de la viga en C (bajo las cargas y la reacción R_C, hacia arriba) debe igualar el acortamiento del resorte bajo esa misma R_C:
+
+w_C0 − R_C·f_C = R_C/k_C ⟹ **R_C = w_C0 / (f_C + 1/k_C)**
+
+- Si k_C→∞ (apoyo rígido), R_C→w_C0/f_C (resultado de la viga continua clásica sobre 3 apoyos indeformables) — **mayor** que el valor con resorte finito: un apoyo rígido sobreestima la reacción intermedia.
+- Verificación de compatibilidad: el acortamiento del resorte R_C/k_C debe coincidir con el descenso neto de la viga w_C0−R_C·f_C.
+
+**5. Reacciones en los apoyos originales y diagrama de esfuerzos:** una vez conocida R_C, se aplican las cargas reales **más** R_C (como fuerza conocida, en sentido opuesto a como actúa sobre el puntal) sobre la viga biapoyada A-B, y se obtienen R_A, R_B y los diagramas de corte/momento por estática simple (superposición o equilibrio directo).
+
+**Nota:** si el apoyo intermedio es mucho más rígido que la propia viga a flexión (k_C≫1/f_C), la reacción R_C puede resultar grande en relación a las reacciones de los apoyos extremos, produciendo un salto de cortante en C **mayor** que el cortante en los apoyos — la sección crítica a cortante puede estar en el apoyo intermedio y no en los extremos (contraintuitivo, pero resultado directo del equilibrio; ver aplicación numérica en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a).
+
 ## Compresión paralela a la fibra sin/con inestabilidad (pandeo flexional)
 
 **Referencia:** S07E01 (fórmula base) + S07E04 (coeficiente k_c).
@@ -211,13 +234,19 @@ Para vigueta biapoyada con carga uniformemente distribuida q: M_max = q·l²/8 (
 
 ## Cortante (ELU)
 
-**Referencia:** S07E02 - Cortante, torsión y tracción-compresión perpendicular a la fibra.
+**Referencia:** S07E02 - Cortante, torsión y tracción-compresión perpendicular a la fibra, p.5-6.
 
-**Cuándo aplica:** todo elemento flectado con esfuerzo cortante; se evalúa normalmente a una distancia igual al canto h desde el apoyo (no en el propio apoyo).
+**Cuándo aplica:** todo elemento flectado con esfuerzo cortante; en piezas con cargas próximas al apoyo su efecto puede despreciarse (p.13-14), y en piezas con entalladura en el apoyo se usa la comprobación específica (ver más abajo) en vez de la de sección plena.
 
-τ_d ≤ f_v,d = k_mod·(f_v,k/γ_M)
+**Tensión de cálculo (distribución parabólica en sección rectangular):**
 
-**Condición específica — piezas con entalladura en los apoyos:** la resistencia a cortante se reduce con un factor k_v<1 (función de la geometría de la entalladura); no usar la comprobación de sección plena en ese caso.
+τ_d = 1.5·V_d/(b_ef·h), con **b_ef=k_cr·b** (anchura eficaz que tiene en cuenta la presencia de fendas, EC5 EN1995-1-1:2006/A1:2008): **k_cr=0.67 para madera maciza y MLE**; k_cr=1 para otros productos derivados de la madera (EN 13986, EN 14374). k_cr puede tomar valores distintos según el país (anejo nacional).
+
+**Resistencia de cálculo:** τ_d ≤ f_v,d = k_mod·(f_v,k/γ_M)
+
+**Condición específica — piezas con entalladura en los apoyos:** la resistencia a cortante se reduce con un factor k_v<1 (función de la geometría de la entalladura); no usar la comprobación de sección plena en ese caso — ver §"Cortante en piezas con entalladuras en los apoyos" más abajo.
+
+**Cortante bajo comprobación a fuego (sección reducida, S07E08 p.49-52):** se aplica la misma fórmula de tensión parabólica pero sustituyendo b y h por la sección eficaz de incendio (**b_ef,fi, h_ef,fi**, ver §"Comprobación a fuego" más abajo) **directamente**, sin superponer además el factor k_cr=0.67 de fisuras (verificado reproduciendo el ejemplo numérico de S07E08 p.49-52: τ_d=1.5·V_d/(b_ef,fi·h_ef,fi) reproduce exactamente el valor publicado en el teórico): τ_d=1.5·V_d/(b_ef,fi·h_ef,fi) ≤ f_v,d,fi.
 
 ## Aplastamiento (compresión perpendicular a la fibra en apoyos, ELU)
 

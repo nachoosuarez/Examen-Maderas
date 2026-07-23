@@ -43,6 +43,27 @@
 | ρ_g,k (kg/m³) | ρ_g,k | 340 | 370 | 385 | 405 | 425 | 430 | 440 |
 | ρ_g,mean (kg/m³) | ρ_g,mean | 370 | 410 | 420 | 445 | 460 | 480 | 490 |
 
+## EN 338:2010 — Clases resistentes, frondosas (valor verificado: D18)
+
+**Referencia:** S03E01 - Madera aserrada 1, p.52 (imagen verificada, Tabla 1 EC5/EN338:2010, columna D18 — pilar doble CD del examen 2025-02, madera aserrada de frondosa). Otras clases frondosas (D24-D70) visibles en la misma tabla pero no transcriptas aún por no haberse usado en ningún examen resuelto.
+
+| Propiedad | Símbolo | D18 |
+|---|---|---|
+| f_m,k (flexión, N/mm²) | f_m,k | 18 |
+| f_t,0,k (tracción ∥, N/mm²) | f_t,0,k | 11 |
+| f_t,90,k (tracción ⊥, N/mm²) | f_t,90,k | 0.6 |
+| f_c,0,k (compresión ∥, N/mm²) | f_c,0,k | 18 |
+| f_c,90,k (compresión ⊥, N/mm²) | f_c,90,k | 7.5 |
+| f_v,k (cortante, N/mm²) | f_v,k | 3.4 |
+| E_0,mean (N/mm²) | E_0,mean | 9500 |
+| E_0,05 (N/mm²) | E_0,05 | 8000 |
+| E_90,mean (N/mm²) | E_90,mean | 630 |
+| G_mean (N/mm²) | G_mean | 590 |
+| ρ_k (kg/m³) | ρ_k | 475 |
+| ρ_mean (kg/m³) | ρ_mean | 570 |
+
+Usado en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a (rigidez axial del pilar doble CD, k_C=E_0,mean·A_pilar/L_pilar, para el método de las fuerzas de la viga propada).
+
 **Nota — GL24h, discrepancia menor con el examen EM 2026-03:** la solución oficial del examen usa **ρ_k=380 kg/m³** para GL24h (Parte c, para calcular f_h,k del cordón inferior), mientras que esta tabla del teórico (EN 14080) da ρ_g,k=**385** kg/m³ para GL24h. Diferencia pequeña (~1.3%), probablemente por redondeo o versión de tabla distinta usada en la letra del examen; se usa el valor del enunciado/solución oficial (380 kg/m³) al resolver ese examen puntual, y el valor de tabla (385 kg/m³) como referencia general.
 
 ## EC5 — Tabla 3.1: valores de k_mod

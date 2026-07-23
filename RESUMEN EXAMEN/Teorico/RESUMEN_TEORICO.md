@@ -12,10 +12,10 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Verificaciones estructurales en viguetas de entrepiso | 1 | EM 2026-03 (P4) |
 | Estado límite de deflexiones (ELS) | 2 | EM 2026-03 (P4), EM 2025-03 (P4, P5) |
 | Estado límite de vibraciones en entrepisos (ELS) | 1 | EM 2026-03 (P5) |
-| Combinaciones de acciones ELU (elección de la acción variable principal) | 1 | EM 2026-03 (Parte a) |
+| Combinaciones de acciones ELU (elección de la acción variable principal; combinación accidental) | 2 | EM 2026-03 (Parte a), 2025-02 (Parte a) |
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 2 | EM 2026-03 (Parte a), EM 2025-03 (Parte b) |
 | Flexo-compresión / combinación de esfuerzos | 1 | EM 2026-03 (Parte b) |
-| Comprobación a fuego — método de la sección eficaz | 1 | EM 2026-03 (Parte b) |
+| Comprobación a fuego — método de la sección eficaz | 2 | EM 2026-03 (Parte b), 2025-02 (Parte a) |
 | Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga y modos de falla) | 2 | EM 2026-03 (Parte c), 2025-02 (P3, P4) |
 | Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
 | Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
@@ -24,6 +24,8 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Uniones tradicionales — ensamble en barbilla simple ("cogote") | 1 | EM 2025-03 (Parte c) |
 | Diferencias conífera/frondosa: en el árbol, macroscópicas y microscópicas | 1 | 2025-02 (P1) |
 | Evaluación de durabilidad, impregnabilidad y tratamientos protectores | 1 | 2025-02 (P2) |
+| Cortante en vigas de madera (ELU) — tensión parabólica y factor k_cr | 1 | 2025-02 (Parte a) |
+| Vigas hiperestáticas con apoyo elástico (puntal/pilar como resorte axial) — método de las fuerzas | 1 | 2025-02 (Parte a) |
 
 ---
 
@@ -208,6 +210,10 @@ La combinación fundamental de acciones en ELU es Σγ_G,j·G_k,j + γ_Q,1·Q_k,
 
 Consecuencia práctica: no necesariamente la variable de mayor valor característico produce el efecto más desfavorable — depende de cómo entra cada una (con γ_Q completo la principal, con γ_Q·ψ_0 las concomitantes) y de la sensibilidad del esfuerzo buscado a cada carga. Ver aplicación completa (dos combinaciones candidatas, C1 y C2, con la determinante resultando ser la de **viento como principal** pese a que su carga característica es menor que la de sobrecarga de uso) en `resueltos/Examen EM 2026-03/RESOLUCION.md`, Parte a.
 
+### Situación accidental (p.ej. incendio)
+
+F_d = Σ G_k,j + A_d + ψ_1,1·Q_k,1 + Σ_i≥2 ψ_2,i·Q_k,i (S06E02 p.21) — **ninguna acción se mayora** (coeficientes parciales=1, a diferencia de la combinación fundamental): la permanente entra con su valor característico íntegro (no con γ_inf/γ_sup, que solo pertenecen al formato de la combinación persistente/transitoria), la variable principal con su **valor frecuente** ψ_1, y las concomitantes con su **valor cuasi-permanente** ψ_2. El término A_d (la acción accidental propiamente dicha, p.ej. impacto) puede no representar una carga mecánica adicional en absoluto: en el caso del incendio, el "accidente" se traduce estructuralmente en la reducción de la sección resistente (método de la sección reducida, ver tema 10), no en una fuerza extra a sumar. **Efecto notable:** si el ψ_2 de una variable concomitante es 0 (p.ej. viento, ψ_2=0 según la tabla EC0 genérica de `TABLAS.md`), esa variable **desaparece por completo** de la combinación accidental aunque tenga un valor característico grande — no es un error, es la consecuencia directa del formato de la combinación (ver aplicación en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a, donde el viento se anula en la combinación accidental de incendio pero sí participa en la combinación persistente de la Parte b).
+
 **Formulario asociado:** ver `FORMULARIO.md` §"Combinación de acciones (S06E02)".
 
 ---
@@ -281,6 +287,10 @@ Calcula la capacidad portante de la sección remanente **manteniendo inalteradas
 3. Sección eficaz: se descuenta d_ef de cada cara expuesta (b_ef, h_ef, según cuántas caras estén expuestas al fuego).
 4. Resistencias de cálculo en incendio: f_d,fi=k_mod,fi·k_fi·f_k/γ_M,fi, con γ_M,fi=1.00 siempre, k_mod,fi=1.00 en el método de la sección reducida, y k_fi (Table 2.1 EC5) que convierte el valor característico (percentil 5%) en un valor cercano a la media (percentil 20%) — porque en el análisis a fuego, dado el carácter accidental y excepcional de la situación, se trabaja con un nivel de fractil menos conservador que en el diseño ordinario.
 5. Se aplican las verificaciones de resistencia habituales (flexión, compresión, flexo-compresión...) sobre la sección eficaz, comparando contra f_d,fi.
+
+### Número de caras expuestas y su efecto en la sección eficaz
+
+El descuento d_ef se resta de **cada cara realmente expuesta al fuego**, no automáticamente de las 4 caras de la sección: una viga con sus caras laterales y el canto inferior expuestos pero el canto superior protegido (p.ej. por un forjado/entablonado apoyado encima, o por estar unida a otro elemento en esa cara) tiene **3 caras expuestas** → b_ef=b−2·d_ef (ambos laterales) pero h_ef=h−d_ef (un solo descuento, no dos, porque el canto superior no se carboniza). Confundir esto con una pieza de 4 caras expuestas (exenta, sin ninguna protección) subestimaría la sección eficaz remanente. Ver aplicación numérica (viga GL24h 120×400mm², 3 caras expuestas, t=30min → b_ef=64mm, h_ef=372mm) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a — y el cortante correspondiente sobre esa sección eficaz en el tema 19.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Comprobación a fuego — método de la sección eficaz (reducida)" y tablas de β_n/k_fi en `TABLAS.md`.
 
@@ -499,3 +509,43 @@ Impregnabilidad real de la pieza (duramen vs. albura); nivel NP exigido según d
 Ver desarrollo completo en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 2.
 
 **Formulario asociado:** ver `TABLAS.md` §"Clases de uso, durabilidad natural e impregnabilidad" para las tablas de clasificación.
+
+---
+
+## 19. Cortante en vigas de madera (ELU) — tensión parabólica y factor k_cr
+
+**Referencias:** S07E02 - Cortante, torsión y tracción-compresión perpendicular a la fibra, p.5-6.
+
+### Concepto
+El fallo por cortante en una viga de madera flectada no ocurre por corte transversal (como en una viga de acero de alma delgada), sino por **deslizamiento entre fibras en dirección paralela**, cerca de los apoyos: rotura por **rasante**, un plano horizontal de deslizamiento paralelo a la fibra, coherente con que la resistencia a cortante de la madera (f_v,k) es mucho menor que su resistencia a compresión/flexión paralela — la fibra longitudinal, muy resistente en su propia dirección, ofrece poca resistencia al deslizamiento entre fibras adyacentes.
+
+### Distribución de tensiones y anchura eficaz
+En una sección rectangular, la tensión tangencial se distribuye parabólicamente (máxima en el eje neutro, nula en los bordes): τ_max=1.5·V_d/(b·h). Para tener en cuenta la presencia de fendas (grietas de secado, inevitables en piezas de escuadría estructural) que reducen la anchura efectiva que realmente resiste el cortante, se sustituye b por una **anchura eficaz b_ef=k_cr·b**, con **k_cr=0.67** para madera maciza y MLE (equivale a admitir que una fenda de profundidad 1/3 de b ya está presente) y k_cr=1 para tableros derivados (EN 13986/EN 14374, donde ese modo de fallo no es relevante de la misma manera).
+
+### Relación con la comprobación a fuego
+En la verificación de cortante sobre la sección reducida por incendio (tema 10), la fórmula parabólica se aplica **directamente sobre la sección eficaz de incendio** (b_ef,fi, h_ef,fi ya descontadas por carbonización), **sin superponer además** el factor k_cr=0.67 — son dos reducciones de sección con objetivos distintos (fisuras vs. carbonización) y el método de la sección reducida por fuego no las acumula (verificado reproduciendo el ejemplo numérico del teórico). Ver aplicación numérica completa (viga GL24h, cortante crítico en un apoyo intermedio elástico, sección reducida por fuego de 3 caras) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Cortante (ELU)".
+
+---
+
+## 20. Vigas hiperestáticas con apoyo elástico (puntal/pilar como resorte axial) — método de las fuerzas
+
+**Referencias:** análisis estructural clásico (compatibilidad de desplazamientos), aplicado en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a, a una viga propada por un pilar de madera.
+
+### Concepto
+Cuando una viga biapoyada recibe un apoyo intermedio adicional aportado por otro elemento estructural deformable (p.ej. un pilar/puntal que solo trabaja a axil, biarticulado en ambos extremos), la estructura se vuelve **hiperestática**, y **el apoyo intermedio no debe tratarse como infinitamente rígido**: la reacción real que aporta depende de su propia rigidez axial (k=EA/L) en relación con la rigidez a flexión de la viga en ese punto — un pilar "blando" (EA/L pequeño frente a la rigidez de la viga) apenas participa (la mayor parte de la carga sigue yendo a los apoyos originales), mientras que uno muy rígido se aproxima al caso de apoyo indeformable, pero **nunca lo iguala exactamente** salvo en el límite k→∞.
+
+### Por qué importa distinguir esto en piezas de madera
+La madera tiene módulos de elasticidad relativamente bajos (E≈7 000-16 000 N/mm² en madera aserrada, algo mayor en MLE) comparados con acero/hormigón, por lo que la rigidez relativa entre dos elementos de madera de distinta geometría (p.ej. una viga esbelta de gran luz vs. un pilar corto y robusto) puede ser muy dispar — en el ejemplo resuelto, el pilar (área de sección grande, longitud corta, k_C=91 200 N/mm) resultó mucho más rígido que la propia flexibilidad de la viga en el punto de apoyo (1/f_C≈13 000 N/mm), de modo que el pilar terminó absorbiendo una fracción muy grande de la carga total —y generando, como consecuencia, un cortante en el punto de apoyo intermedio **mayor** que en los apoyos originales de la viga—, un resultado que **no se puede anticipar sin resolver la hiperestática con la rigidez real del puntal**.
+
+### Procedimiento (método de las fuerzas, un grado de hiperestaticidad)
+1. Liberar la redundante (reacción del puntal), dejando la viga primaria biapoyada.
+2. Calcular la deflexión en el punto liberado bajo las cargas reales (w_C0, por superposición de fórmulas de flecha).
+3. Calcular la flexibilidad de la viga en ese punto ante una carga unitaria (f_C).
+4. Plantear la compatibilidad: el descenso neto de la viga debe igualar el acortamiento del resorte (puntal) bajo la misma fuerza redundante → R_C=w_C0/(f_C+1/k_C).
+5. Con R_C conocida, obtener el resto de reacciones y los diagramas de esfuerzos por estática directa sobre la viga primaria con las cargas reales más R_C.
+
+Ver desarrollo numérico completo (viga GL24h propada por un pilar D18, R_C≈74.3 kN, cortante crítico en el punto de apoyo intermedio y no en los apoyos extremos) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Vigas hiperestáticas con apoyo elástico (puntal/pilar como resorte axial) — método de las fuerzas".

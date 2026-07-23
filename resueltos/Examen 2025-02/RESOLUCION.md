@@ -34,19 +34,96 @@ Se desprecia el peso propio de la estructura. Estructura protegida al interior (
 
 ---
 
-## Notas de continuación para la Parte práctica (a, b, c) — pendiente de resolver
+## Parte práctica
 
-**Estado:** Parte teórica (preguntas 1-4, 35 puntos) completa. Parte práctica (a, b, c, 65 puntos) NO iniciada — se deja constancia aquí del análisis preliminar de la holgura/comportamiento hiperestático hecho en esta corrida, para no repetir el razonamiento en la próxima.
+### Parte a (20 puntos)
 
-**Verificación numérica de que la holgura de 0.5 mm se cierra casi de inmediato bajo cualquier combinación con SCU o P_PP relevantes** (cálculo de comprobación, viga GL24h 120×400mm², L_AB=3.00m, tratada como biapoyada simple A-B, ignorando el pilar, con E_0,g,mean=11500 N/mm² e I=b·h³/12=640×10⁶ mm⁴ → EI≈7.36×10¹² N·mm²):
-- Bajo el q_PP completo sin mayorar (40 kN/m = 40 N/mm): w_centro (q) = 5qL⁴/(384EI) ≈ 5.7 mm.
-- Bajo solo P_SCU con su valor frecuente ψ₁=0.5 (10 kN aplicado en el centro): w_centro (P) = PL³/(48EI) ≈ 0.77 mm.
+**Enunciado:** calcular el coeficiente de verificación de cortante de la viga AB para la combinación **accidental de incendio** que considera la sobrecarga de uso como acción principal y el viento como acción concomitante. La resolución de la estructura debe hacerse **antes** de aplicar el método de la sección reducida (con la sección íntegra); la viga está expuesta al fuego en ambas caras y en el canto inferior; tiempo de exposición t=30 min.
 
-Ambos, por separado, ya superan ampliamente los 0.5 mm de holgura. **Conclusión preliminar (a verificar/confirmar al resolver cada parte):** en cualquier combinación con carga gravitatoria apreciable (Partes a y b, donde la SCU es la acción principal), la holgura se cierra casi de inmediato y la estructura debe resolverse como **hiperestática** (viga apoyada en A, B, y adicionalmente propada por el pilar en C, con el pilar aportando una reacción vertical proporcional a su rigidez axial —el pilar es biarticulado C-D, sin flexión por carga vertical— más su propia flexión por el viento horizontal que actúa directamente sobre él). En la Parte c, que **minimiza expresamente las cargas gravitatorias** (γ_inf=0.8 en la permanente, SCU ausente por no ser favorable), la carga vertical neta en C podría no alcanzar a cerrar la holgura — a verificar numéricamente con los coeficientes exactos de esa combinación; si no se cierra, la viga se comporta como biapoyada simple A-B (pilar sin carga vertical) y el perno en C solo trabaja a cortante horizontal (transmitiendo la reacción de tope del pilar bajo el viento, ya que la holgura de 0.5mm es solo vertical — el perno no tiene holgura horizontal mencionada en el enunciado, por lo que la transmisión horizontal en C es inmediata en todos los casos, incluso con la holgura vertical abierta).
+**Concepto — por qué esta comprobación y con qué combinación:** el enunciado exige explícitamente "cortante" y "combinación accidental de incendio", por lo que corresponde: (1) construir la combinación de acciones de la situación accidental (S06E02 p.21, Ec. `Σ G_k,j + A_d + ψ_1,1·Q_k,1 + Σψ_2,i·Q_k,i`, γ=1 en todos los términos — a diferencia de la combinación fundamental persistente/transitoria, que sí mayora con γ_G/γ_Q); (2) resolver la estructura (hiperestática, ver más abajo) con esas cargas y la sección **íntegra** (sin reducir, por indicación expresa del enunciado — la sección reducida se aplica recién al verificar la resistencia, no al calcular los esfuerzos); (3) obtener el cortante de diseño V_d en la sección crítica; (4) aplicar el método de la sección reducida (S07E08) para obtener la sección eficaz de la viga carbonizada; (5) verificar τ_d≤f_v,d,fi (S07E02 + S07E08).
 
-**Modelo del pilar CD bajo viento (a desarrollar):** el pilar (D18, sección doble 2×60×200mm², separadores con pernos cada 625 mm — longitud total 2.50m, 4 tramos de 625mm) está articulado en D (terreno) y conectado en C mediante un único perno que, si transmite horizontal siempre pero vertical solo tras cerrar la holgura, actúa como un apoyo que restringe horizontal (siempre) y vertical (condicional) pero **no momento** (unión de un solo perno = articulación) — el pilar bajo el viento q_v=8kN/m se comporta entonces, para su propia flexión, como una "viga" vertical biapoyada (horizontalmente) entre C y D, independientemente de si la holgura vertical está cerrada o no. **Pendiente:** determinar si corresponde tratar el pilar doble con esbeltez efectiva λ_ef (procedimiento de pilares compuestos con separadores, S07E04 p.31-41, aún no usado en ningún examen resuelto — ver `FORMULARIO.md` §"Compresión paralela a la fibra sin/con inestabilidad") para la Parte b (flexo-compresión con inestabilidad del pilar), dado el enunciado especifica arriostramiento por compresión en ambos sentidos en los extremos y por flexión en toda la longitud (lo que podría simplificar evitando la esbeltez efectiva de pilares compuestos, a confirmar leyendo S07E04 p.31-41 con detenimiento).
+**Desarrollo:**
 
-**Plan sugerido para la próxima corrida:** (1) releer S07E04 p.31-41 (pilares compuestos) antes de resolver la Parte b; (2) resolver primero la Parte a (cortante en la viga, combinación accidental de incendio, SCU principal), determinando el modelo hiperestático de la viga propada en C (o justificando por qué no hace falta resolverlo como tal si el enunciado de esa combinación específica lo simplifica) y aplicando después la sección reducida por fuego (viga expuesta en ambas caras y canto inferior, t=30 min); (3) Parte b (flexo-compresión con inestabilidad del pilar, combinación persistente); (4) Parte c (comprobación de la unión, combinación que minimiza cargas gravitatorias, viento principal — probablemente el caso con holgura abierta, perno solo a cortante horizontal).
+**1) Combinación de acciones (accidental de incendio, SCU principal, viento concomitante):**
+
+`F_d = Σ G_k,j + ψ_1,SCU·P_SCU + ψ_2,viento·q_v` (S06E02 p.21; A_d no aporta una acción mecánica adicional — el "accidente" es el propio incendio, cuyo efecto estructural se captura en el punto 4-5 vía la sección reducida, no como una carga extra).
+
+- Permanente: entra **sin mayorar** (coeficiente 1, no el γ_inf=0.8 del enunciado, que solo aplica a la combinación fundamental persistente/transitoria cuando el efecto de la permanente es favorable — en situación accidental el formato de S06E02 usa G_k,j directamente): q_PP=**40 kN/m** sobre toda la viga AB.
+- SCU (principal, Q_k,1): entra con su **valor frecuente** ψ_1=0.5 → P_SCU,d = 0.5×20 = **10 kN** en C.
+- Viento (concomitante, Q_k,i): entra con su **valor cuasi-permanente** ψ_2. El enunciado da **ψ_2,viento=0** → **q_v,d = 0** — el viento **desaparece por completo** de esta combinación (no es un error de simplificación: es la consecuencia directa de que la combinación pedida usa el valor cuasi-permanente del viento, y ese valor es nulo). En consecuencia, en esta Parte el pilar CD no recibe ninguna carga lateral y solo puede intervenir a través de su rigidez **axial**.
+
+**2) Modelo estructural — verificación de que la holgura se cierra y grado de hiperestaticidad:**
+
+Con q_PP=40 kN/m (íntegro) y P_SCU,d=10 kN en C actuando sobre la viga AB (L=3.00 m) tratada como biapoyada simple A-B (ignorando el pilar), con E_0,g,mean=11500 N/mm² (GL24h, verificado en `TABLAS.md`) e I=b·h³/12=120×400³/12=6.40×10⁸ mm⁴ (EI≈7.36×10¹² N·mm²):
+
+w_C0 = 5·q·L⁴/(384EI) + P·L³/(48EI) = 5.732 mm + 0.764 mm = **6.496 mm** ≫ 0.5 mm de holgura.
+
+La holgura se cierra ampliamente → la estructura es **hiperestática de grado 1**: viga AB apoyada en A (fijo) y B (móvil), **propada adicionalmente en C** por el pilar, que —al no recibir carga lateral en esta combinación (punto 1) y estar articulado en ambos extremos (perno único en C, apoyo fijo en D)— se comporta como un **resorte axial puro** en la dirección vertical (biela/puntal biarticulado, sin flexión), de rigidez k_C=E_pilar·A_pilar/L_pilar. **No corresponde tratar C como apoyo rígido**: la rigidez axial del pilar, aunque grande, es finita, y su valor (que depende de los datos de sección/especie del pilar dados en el enunciado) forma parte necesaria de la resolución — un apoyo perfectamente rígido sobreestimaría la reacción en C (ver punto 3).
+
+**3) Redundante en C — método de las fuerzas (resorte axial):**
+
+Se libera el apoyo en C (estructura primaria: viga AB biapoyada) y se plantea la ecuación de compatibilidad: el descenso neto de la viga en C bajo las cargas y la redundante R_C (hacia arriba) debe igualar el acortamiento del resorte (pilar) bajo esa misma R_C:
+
+w_C0 − R_C·f_C = R_C/k_C ⟹ **R_C = w_C0 / (f_C + 1/k_C)**
+
+- f_C = L³/(48EI) = 7.643×10⁻⁵ mm/N (flexibilidad de la viga en C ante carga unitaria en C, mismo punto de aplicación por ser C el centro de la luz A-B).
+- Rigidez axial del pilar (D18, doble sección 2×60×200mm² → A_pilar=24 000 mm²; E_0,mean=9500 N/mm², **verificado en `TABLAS.md`**; L_pilar=2500 mm): k_C = 9500×24000/2500 = **91 200 N/mm**.
+- R_C = 6.496 / (7.643×10⁻⁵ + 1.096×10⁻⁵) = 6.496/8.740×10⁻⁵ = **74.34 kN**.
+- Verificación de compatibilidad: acortamiento del pilar = R_C/k_C ≈ 0.815 mm = descenso neto de la viga en C con R_C aplicada — coherente (>0.5mm, confirma que la holgura efectivamente se cierra bajo esta R_C, sin necesidad de iterar).
+
+**4) Reacciones y diagrama de cortante:**
+
+Fuerza neta concentrada en C (P_SCU hacia abajo, R_C del pilar hacia arriba): P_net = 10 − 74.34 = **−64.34 kN** (neta hacia arriba). Por simetría de la luz (C es el punto medio de A-B):
+
+R_A = R_B = q·L/2 + P_net/2 = 60 + (−64.34)/2 = **27.83 kN**
+
+(Verificación global: R_A+R_B+R_C = 27.83+27.83+74.34 = 130.0 kN = q·L+P_SCU = 120+10 = 130 kN ✓.)
+
+Cortante por tramos (x medido desde A):
+- V(0⁺) = R_A = **27.83 kN**
+- V(1500⁻) = R_A − q·1500 = 27.83−60 = **−32.17 kN**
+- V(1500⁺) = V(1500⁻) − P_net = −32.17−(−64.34) = **+32.17 kN**
+- V(3000⁻) = −R_B = **−27.83 kN**
+
+**La sección crítica a cortante no está en los apoyos A/B, sino inmediatamente a cada lado de C** (|V|=32.17 kN > 27.83 kN en los apoyos): el pilar, mucho más rígido axialmente (k_C=91 200 N/mm) que la propia viga a flexión, atrae una reacción R_C tan grande que el salto de cortante que produce en C supera al cortante en los extremos — resultado no evidente a priori, propio de un apoyo intermedio muy rígido cercano al centro de la luz. **V_d = 32.17 kN** (valor de diseño para la verificación).
+
+**5) Sección reducida por incendio (método de la sección eficaz, S07E08):**
+
+Viga GL24h 120×400mm², expuesta en ambas caras laterales + canto inferior (3 caras expuestas, canto superior protegido), t=30 min:
+
+- β_n = 0.70 mm/min (MLE/glulam de conífera, ρ_k≥290 kg/m³, EC5 Tabla 3.1a — **verificado por imagen**, `TABLAS.md`).
+- d_char,n = β_n·t = 0.70×30 = **21 mm**.
+- k_0=1 (t=30min≥20min); d_0=7mm → d_ef = d_char,n+k_0·d_0 = 21+7 = **28 mm**.
+- b_ef = b−2·d_ef = 120−56 = **64 mm** (ambas caras laterales expuestas).
+- h_ef = h−d_ef = 400−28 = **372 mm** (solo el canto inferior expuesto; el superior no reduce).
+
+**6) Verificación de cortante sobre la sección reducida:**
+
+Tensión de cálculo (S07E02 p.6, distribución parabólica en sección rectangular, aplicada directamente sobre la sección eficaz —sin superponer además el factor k_cr=0.67 de fisuras, que en el método de la sección reducida no se aplica por separado; verificado contra el ejemplo numérico de vigueta de S07E08 p.49-52, donde τ_d=1.5V_d/(b_ef·h_ef) reproduce exactamente el valor publicado):
+
+τ_d = 1.5·V_d/(b_ef·h_ef) = 1.5×32 167.6/(64×372) = 1.5×32167.6/23 808 = **2.027 N/mm²**
+
+Resistencia de cálculo en incendio (S07E08 p.43-44, método de la sección reducida): f_v,d,fi = k_mod,fi·k_fi·(f_v,g,k/γ_M,fi), con k_mod,fi=1.00, γ_M,fi=1.00 (siempre, cualquier material), k_fi=1.15 (MLE, Tabla 2.1 EC5, **verificado por imagen**, `TABLAS.md`), f_v,g,k=3.5 N/mm² (GL24h, "todas las clases", EN 14080, **verificado**, `TABLAS.md`):
+
+f_v,d,fi = 1.00×1.15×(3.5/1.00) = **4.025 N/mm²**
+
+**Coeficiente de verificación:**
+
+**η = τ_d/f_v,d,fi = 2.027/4.025 = 0.504 (50.4%) — CUMPLE**
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (p.21, combinación accidental); S07E01 - Flexión simple (p.9, Tabla 3.1 k_mod — no usada aquí por ser situación de incendio, ver S07E08); S07E02 - Cortante (p.5-6, τ_max=1.5V_d/(b_ef·h), distribución parabólica en sección rectangular); S07E08 - Comprobación a fuego (p.25-32 carbonización ficticia y sección eficaz de 3 caras expuestas, ejemplo numérico p.33-36/49-52 usado para verificar el formato de τ_d en incendio; p.38-44 combinación de acciones en incendio y f_d,fi); `TABLAS.md` (E_0,g,mean GL24h; E_0,mean D18; β_n MLE conífera; k_fi MLE; f_v,g,k GL24h); método de las fuerzas para la redundante en C (análisis estructural clásico, compatibilidad de desplazamientos con apoyo elástico) — ver también la nota de la corrida anterior de este mismo documento (verificación preliminar de cierre de holgura, íntegramente reutilizada aquí con la misma combinación de cargas).
+
+---
+
+## Notas de continuación para la Parte práctica (b, c) — pendiente de resolver
+
+**Estado:** Parte teórica (preguntas 1-4, 35 puntos) y Parte práctica a (20 puntos) completas. Parte práctica b y c (45 puntos) pendientes.
+
+**Reutilizable para la Parte b:** la combinación de la Parte b es persistente (no accidental), con SCU como principal y viento concomitante — el viento en esa combinación **si** aportará carga lateral al pilar (los ψ de la combinación persistente no anulan el viento como en la Parte a), por lo que el modelo del pilar deberá incluir su propia flexión bajo q_v además del axil transmitido desde C. La rigidez axial del pilar (k_C=91 200 N/mm, D18) y el procedimiento de método de las fuerzas de la Parte a son reutilizables si la Parte b requiere los esfuerzos de la viga/pilar en el mismo punto C, pero con las cargas mayoradas de la combinación persistente (γ_G, γ_Q) en vez de las de la combinación accidental. **Pendiente:** releer S07E04 p.31-41 (pilares compuestos con separadores, esbeltez efectiva λ_ef) antes de resolver — a confirmar si el arriostramiento indicado en el enunciado (compresión en ambos sentidos en los extremos, flexión en toda la longitud) simplifica evitando ese procedimiento.
+
+**Reutilizable para la Parte c:** la Parte c usa la combinación persistente que **minimiza** las cargas gravitatorias (γ_inf=0.8 en la permanente, SCU ausente) con viento como principal — a diferencia de la Parte a, aquí sí es plausible que la holgura **no** se cierre (carga vertical neta en C mucho menor); si no se cierra, la viga se comporta como biapoyada simple A-B y el perno en C transmite solo la reacción horizontal de tope del pilar bajo el viento (la holgura de 0.5mm es solo vertical). A verificar numéricamente con los coeficientes exactos de esa combinación.
 
 ---
 
