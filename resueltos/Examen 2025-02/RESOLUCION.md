@@ -60,32 +60,32 @@ w_C0 = 5·q·L⁴/(384EI) + P·L³/(48EI) = 5.732 mm + 0.764 mm = **6.496 mm** �
 
 La holgura se cierra ampliamente → la estructura es **hiperestática de grado 1**: viga AB apoyada en A (fijo) y B (móvil), **propada adicionalmente en C** por el pilar, que —al no recibir carga lateral en esta combinación (punto 1) y estar articulado en ambos extremos (perno único en C, apoyo fijo en D)— se comporta como un **resorte axial puro** en la dirección vertical (biela/puntal biarticulado, sin flexión), de rigidez k_C=E_pilar·A_pilar/L_pilar. **No corresponde tratar C como apoyo rígido**: la rigidez axial del pilar, aunque grande, es finita, y su valor (que depende de los datos de sección/especie del pilar dados en el enunciado) forma parte necesaria de la resolución — un apoyo perfectamente rígido sobreestimaría la reacción en C (ver punto 3).
 
-**3) Redundante en C — método de las fuerzas (resorte axial):**
+**3) Redundante en C — método de las fuerzas (resorte axial, con la holgura como "recorrido libre"):**
 
-Se libera el apoyo en C (estructura primaria: viga AB biapoyada) y se plantea la ecuación de compatibilidad: el descenso neto de la viga en C bajo las cargas y la redundante R_C (hacia arriba) debe igualar el acortamiento del resorte (pilar) bajo esa misma R_C:
+Se libera el apoyo en C (estructura primaria: viga AB biapoyada) y se plantea la ecuación de compatibilidad. **La holgura de 0.5 mm no debe omitirse en esta ecuación**: es un recorrido libre que la viga recorre sin que el pilar oponga resistencia, y solo a partir de ahí el pilar empieza a comprimirse — el descenso total de la viga en C (bajo las cargas y la redundante R_C hacia arriba) se reparte entre ese recorrido libre (0.5 mm) y el acortamiento elástico del resorte más allá del primer contacto:
 
-w_C0 − R_C·f_C = R_C/k_C ⟹ **R_C = w_C0 / (f_C + 1/k_C)**
+w_C0 − R_C·f_C = 0.5 + R_C/k_C ⟹ **R_C = (w_C0 − 0.5) / (f_C + 1/k_C)**
 
 - f_C = L³/(48EI) = 7.643×10⁻⁵ mm/N (flexibilidad de la viga en C ante carga unitaria en C, mismo punto de aplicación por ser C el centro de la luz A-B).
 - Rigidez axial del pilar (D18, doble sección 2×60×200mm² → A_pilar=24 000 mm²; E_0,mean=9500 N/mm², **verificado en `TABLAS.md`**; L_pilar=2500 mm): k_C = 9500×24000/2500 = **91 200 N/mm**.
-- R_C = 6.496 / (7.643×10⁻⁵ + 1.096×10⁻⁵) = 6.496/8.740×10⁻⁵ = **74.34 kN**.
-- Verificación de compatibilidad: acortamiento del pilar = R_C/k_C ≈ 0.815 mm = descenso neto de la viga en C con R_C aplicada — coherente (>0.5mm, confirma que la holgura efectivamente se cierra bajo esta R_C, sin necesidad de iterar).
+- R_C = (6.496 − 0.5) / (7.643×10⁻⁵ + 1.096×10⁻⁵) = 5.996/8.740×10⁻⁵ = **68.61 kN**.
+- Verificación de compatibilidad: acortamiento del pilar = R_C/k_C ≈ 0.752 mm; descenso neto de la viga en C con R_C aplicada = w_C0−R_C·f_C ≈ 1.252 mm = 0.5+0.752 ✓ coherente.
 
 **4) Reacciones y diagrama de cortante:**
 
-Fuerza neta concentrada en C (P_SCU hacia abajo, R_C del pilar hacia arriba): P_net = 10 − 74.34 = **−64.34 kN** (neta hacia arriba). Por simetría de la luz (C es el punto medio de A-B):
+Fuerza neta concentrada en C (P_SCU hacia abajo, R_C del pilar hacia arriba): P_net = 10 − 68.61 = **−58.61 kN** (neta hacia arriba). Por simetría de la luz (C es el punto medio de A-B):
 
-R_A = R_B = q·L/2 + P_net/2 = 60 + (−64.34)/2 = **27.83 kN**
+R_A = R_B = q·L/2 + P_net/2 = 60 + (−58.61)/2 = **30.69 kN**
 
-(Verificación global: R_A+R_B+R_C = 27.83+27.83+74.34 = 130.0 kN = q·L+P_SCU = 120+10 = 130 kN ✓.)
+(Verificación global: R_A+R_B+R_C = 30.69+30.69+68.61 = 130.0 kN = q·L+P_SCU = 120+10 = 130 kN ✓.)
 
 Cortante por tramos (x medido desde A):
-- V(0⁺) = R_A = **27.83 kN**
-- V(1500⁻) = R_A − q·1500 = 27.83−60 = **−32.17 kN**
-- V(1500⁺) = V(1500⁻) − P_net = −32.17−(−64.34) = **+32.17 kN**
-- V(3000⁻) = −R_B = **−27.83 kN**
+- V(0⁺) = R_A = **30.69 kN**
+- V(1500⁻) = R_A − q·1500 = 30.69−60 = **−29.31 kN**
+- V(1500⁺) = V(1500⁻) − P_net = −29.31−(−58.61) = **+29.31 kN**
+- V(3000⁻) = −R_B = **−30.69 kN**
 
-**La sección crítica a cortante no está en los apoyos A/B, sino inmediatamente a cada lado de C** (|V|=32.17 kN > 27.83 kN en los apoyos): el pilar, mucho más rígido axialmente (k_C=91 200 N/mm) que la propia viga a flexión, atrae una reacción R_C tan grande que el salto de cortante que produce en C supera al cortante en los extremos — resultado no evidente a priori, propio de un apoyo intermedio muy rígido cercano al centro de la luz. **V_d = 32.17 kN** (valor de diseño para la verificación).
+Con la R_C correctamente calculada (incluyendo el recorrido libre de la holgura), el cortante en los apoyos (30.69 kN) resulta ligeramente **mayor** que el salto en C (29.31 kN) — la sección crítica es la habitual, en los apoyos A/B, aunque por un margen pequeño (≈5%) respecto a C: la rigidez del pilar, aunque grande, ya no domina tan ampliamente la distribución de cargas una vez descontado el recorrido libre de 0.5 mm que reduce la reacción efectiva del puntal. **V_d = 30.69 kN** (valor de diseño para la verificación, en los apoyos).
 
 **5) Sección reducida por incendio (método de la sección eficaz, S07E08):**
 
@@ -101,7 +101,7 @@ Viga GL24h 120×400mm², expuesta en ambas caras laterales + canto inferior (3 c
 
 Tensión de cálculo (S07E02 p.6, distribución parabólica en sección rectangular, aplicada directamente sobre la sección eficaz —sin superponer además el factor k_cr=0.67 de fisuras, que en el método de la sección reducida no se aplica por separado; verificado contra el ejemplo numérico de vigueta de S07E08 p.49-52, donde τ_d=1.5V_d/(b_ef·h_ef) reproduce exactamente el valor publicado):
 
-τ_d = 1.5·V_d/(b_ef·h_ef) = 1.5×32 167.6/(64×372) = 1.5×32167.6/23 808 = **2.027 N/mm²**
+τ_d = 1.5·V_d/(b_ef·h_ef) = 1.5×30 693.1/(64×372) = 1.5×30693.1/23 808 = **1.934 N/mm²**
 
 Resistencia de cálculo en incendio (S07E08 p.43-44, método de la sección reducida): f_v,d,fi = k_mod,fi·k_fi·(f_v,g,k/γ_M,fi), con k_mod,fi=1.00, γ_M,fi=1.00 (siempre, cualquier material), k_fi=1.15 (MLE, Tabla 2.1 EC5, **verificado por imagen**, `TABLAS.md`), f_v,g,k=3.5 N/mm² (GL24h, "todas las clases", EN 14080, **verificado**, `TABLAS.md`):
 
@@ -109,7 +109,7 @@ f_v,d,fi = 1.00×1.15×(3.5/1.00) = **4.025 N/mm²**
 
 **Coeficiente de verificación:**
 
-**η = τ_d/f_v,d,fi = 2.027/4.025 = 0.504 (50.4%) — CUMPLE**
+**η = τ_d/f_v,d,fi = 1.934/4.025 = 0.480 (48.0%) — CUMPLE**
 
 **Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
 
@@ -135,11 +135,11 @@ F_d = γ_G·G_k + γ_Q,SCU·P_SCU + γ_Q,viento·ψ_0,viento·q_v (S06E02 p.20)
 
 **2) Axil de diseño N_Ed — mismo modelo de la Parte a (resorte axial en C), con las cargas nuevas:**
 
-El viento no participa de la compatibilidad vertical en C (actúa perpendicular al eje del pilar, no produce acortamiento axial de 1er orden) → se reutiliza íntegramente el método de las fuerzas de la Parte a con q_PP,d=54 kN/m y P_SCU,d=30 kN sobre la viga:
+El viento no participa de la compatibilidad vertical en C (actúa perpendicular al eje del pilar, no produce acortamiento axial de 1er orden) → se reutiliza íntegramente el método de las fuerzas de la Parte a (incluyendo el recorrido libre de 0.5 mm de la holgura en la ecuación de compatibilidad, ver Parte a punto 3) con q_PP,d=54 kN/m y P_SCU,d=30 kN sobre la viga:
 
 w_C0 = 5·q_PP,d·L⁴/(384EI) + P_SCU,d·L³/(48EI) = 10.031 mm
 
-**N_Ed = R_C = w_C0/(f_C+1/k_C) = 114.78 kN** (compresión constante en toda la altura del pilar, ya que no hay otras cargas verticales aplicadas sobre él).
+**N_Ed = R_C = (w_C0−0.5)/(f_C+1/k_C) = (10.031−0.5)/8.740×10⁻⁵ = 109.06 kN** (compresión constante en toda la altura del pilar, ya que no hay otras cargas verticales aplicadas sobre él).
 
 **3) Momento flector de diseño M_Ed — flexión propia del pilar bajo el viento:**
 
@@ -174,13 +174,13 @@ k_c = 1/(φ_c+√(φ_c²−λ_rel²)) = 1/(0.765+√(0.585−0.427)) = **0.862**
 
 Tensiones por cordón (N_Ed y M_Ed se reparten igual entre los dos cordones, por simetría: ambos ocupan el mismo rango de la dimensión de 200mm, sin desfase, y el perno de C está centrado):
 
-N_Ed,cordón=57.39 kN; A_cordón=60×200=12 000 mm² → σ_c,0,d=57 391/12 000=**4.783 N/mm²**
+N_Ed,cordón=54.53 kN; A_cordón=60×200=12 000 mm² → σ_c,0,d=54 530/12 000=**4.544 N/mm²**
 
 M_Ed,cordón=2.8125 kN·m; W_cordón=60×200²/6=400 000 mm³ → σ_m,d=2 812 500/400 000=**7.031 N/mm²**
 
 **Verificación (flexo-compresión con inestabilidad, k_crit=1 por estar arriostrado, S07E06):**
 
-η_individual = σ_c,0,d/(k_c·f_c,0,d) + σ_m,d/f_m,d = 4.783/(0.862×12.462) + 7.031/12.462 = 0.445+0.564 = **1.010**
+η_individual = σ_c,0,d/(k_c·f_c,0,d) + σ_m,d/f_m,d = 4.544/(0.862×12.462) + 7.031/12.462 = 0.423+0.564 = **0.988**
 
 **6) Modo compuesto — verificación de compresión pura (pilar completo):**
 
@@ -198,15 +198,15 @@ i_comp=√(I_tot/A_tot)=√(201 600 000/24 000)=**91.65 mm** → λ=2500/91.65=*
 
 k_c = 1/(1.050+√(1.050²−0.955²)) = **0.673**
 
-σ_c,0,d = N_Ed/A_tot = 114 782/24 000 = **4.783 N/mm²** (igual que por cordón, ya que A_tot=2·A_cordón y la carga se reparte igual)
+σ_c,0,d = N_Ed/A_tot = 109 061/24 000 = **4.544 N/mm²** (igual que por cordón, ya que A_tot=2·A_cordón y la carga se reparte igual)
 
-**η_compuesto = σ_c,0,d/(k_c·f_c,0,d) = 4.783/(0.673×12.462) = 0.570**
+**η_compuesto = σ_c,0,d/(k_c·f_c,0,d) = 4.544/(0.673×12.462) = 0.542**
 
 **7) Resultado — gobierna el modo individual:**
 
-η_individual (1.010) > η_compuesto (0.570) → **gobierna el modo individual** (en el plano de la estructura, el mismo eje en el que actúa la flexión del viento).
+η_individual (0.988) > η_compuesto (0.542) → **gobierna el modo individual** (en el plano de la estructura, el mismo eje en el que actúa la flexión del viento).
 
-**η = 1.010 (101.0%) — NO CUMPLE** (por un margen mínimo, ~1%, en el cordón solicitado simultáneamente por axil y por la flexión del viento; el modo de pandeo fuera del plano, reforzado por la separación entre cordones, cumple con holgura, al 57%).
+**η = 0.988 (98.8%) — CUMPLE**, por un margen muy ajustado (~1%), en el cordón solicitado simultáneamente por axil y por la flexión del viento; el modo de pandeo fuera del plano, reforzado por la separación entre cordones, cumple con más holgura (54%).
 
 **Nota sobre la hipótesis de separación de conectores:** el Anexo F de EC5 exige, para separadores, una relación entre la separación de los conectores a lo largo de la longitud (l₁) y el espesor del cordón (h) —S07E04 p.32, hipótesis 4—; con l₁=625 mm y h=60 mm, esa relación resulta muy por encima de lo habitual para separadores (más propia de presillas). No se dispone en el repo del texto completo del Anexo F para confirmar si esto invalida el procedimiento en este caso puntual; se resuelve igualmente con los datos del enunciado, siguiendo el mismo procedimiento verificado contra el ejemplo numérico del teórico, y se deja esta nota como observación.
 
@@ -218,9 +218,27 @@ k_c = 1/(1.050+√(1.050²−0.955²)) = **0.673**
 
 ### Parte c (20 puntos) — pendiente de resolver
 
-**Estado:** Parte teórica (35 pts), Parte práctica a (20 pts) y b (25 pts) completas. Falta la Parte c (20 pts, comprobación de la unión, combinación que minimiza cargas gravitatorias con viento como principal).
+**Estado:** Parte teórica (35 pts), Parte práctica a (20 pts) y b (25 pts) completas. Falta la Parte c (20 pts, comprobación de la unión —Johansen, despreciando el efecto soga—, combinación que minimiza cargas gravitatorias con viento como principal).
 
-**Reutilizable para la Parte c:** usa la combinación persistente que **minimiza** las cargas gravitatorias (γ_inf=0.8 en la permanente, SCU ausente por no ser favorable) con viento como principal — a diferencia de las Partes a y b, aquí sí es plausible que la holgura **no** se cierre (carga vertical neta en C mucho menor, sin el aporte de la SCU); si no se cierra, la viga se comporta como biapoyada simple A-B y el perno en C transmite solo la reacción horizontal de tope del pilar bajo el viento (la holgura de 0.5mm es solo vertical). A verificar numéricamente con los coeficientes exactos de esa combinación antes de aplicar Johansen (Preguntas 3-4 de la Parte teórica, ya desarrolladas, son la base conceptual directa de esta parte práctica).
+**IMPORTANTE — corrección de esta misma corrida respecto a la especulación previa:** la nota anterior de este documento planteaba que la holgura *podría* no cerrarse en la Parte c. Verificado numéricamente (ver abajo): **la holgura SÍ se cierra** incluso en esta combinación minimizada — no es necesario volver a comprobarlo, solo aplicar los valores ya calculados.
+
+**Combinación (persistente que minimiza cargas gravitatorias, viento principal):** F_d=γ_G,inf·G_k+γ_Q,viento·q_v (SCU ausente por no ser favorable a este objetivo). Con γ_G,inf=0.8 (dado en el enunciado, **aquí sí corresponde usarlo** —a diferencia de las Partes a/b— porque en esta combinación la permanente **es** favorable/se busca minimizar) y γ_Q,viento=1.5 (principal, sin ψ, entra con su valor de cálculo completo):
+
+q_PP,d = 0.8×40 = **32 kN/m**; P_SCU,d = **0**; q_v,d = 1.5×8 = **12 kN/m** (sobre el pilar).
+
+**Verificación de la holgura (viga A-B biapoyada simple, ignorando el pilar, solo con q_PP,d=32kN/m, sin SCU):**
+
+w_C0 = 5×32×3000⁴/(384×EI) = **4.586 mm** ≫ 0.5 mm de holgura → **la holgura se cierra**, la estructura es hiperestática igual que en las Partes a y b (el pilar sigue actuando como resorte axial en C, pues el viento no aporta acortamiento axial de 1er orden).
+
+**Axil de diseño en el pilar (redundante R_C, mismo procedimiento con el recorrido libre de 0.5mm ya corregido en la Parte a):**
+
+**N_Ed = R_C = (w_C0−0.5)/(f_C+1/k_C) = (4.586−0.5)/8.740×10⁻⁵ ≈ 46.75 kN** (vertical, transmitida por el perno en C hacia el pilar).
+
+**Reacción horizontal en C (flexión propia del pilar bajo el viento, biapoyado C-D, igual esquema que la Parte b):**
+
+H_C = q_v,d·L_pilar/2 = 12×2.5/2 = **15.00 kN** (cortante de apoyo del pilar bajo carga uniforme, transmitido horizontalmente por el mismo perno).
+
+**Planteo para la próxima corrida:** el perno en C queda solicitado por una fuerza **resultante** de dos componentes de distinta naturaleza — N_Ed≈46.75 kN vertical (perpendicular a la fibra de la viga, **paralela** a la fibra del pilar) y H_C=15.00 kN horizontal (**paralela** a la fibra de la viga, perpendicular a la fibra del pilar) —, con resultante ≈49.1 kN a ≈72° de la horizontal. Para aplicar Johansen (doble cortadura madera-madera-madera, Ec. 8.7, como en las Preguntas 3-4 ya desarrolladas) corresponde: (1) confirmar si el enunciado/dibujo de esta parte pide verificar la resultante combinada o solo una componente dominante; (2) calcular f_h,α,k de cada pieza (viga y cada cordón del pilar) según el ángulo real entre la resultante y la fibra de cada pieza (Ec. 8.31/8.32, con k_90 distinto para conífera —viga GL24h— y frondosa —pilar D18—); (3) aplicar Ec. 8.7 con efecto soga despreciado (por indicación expresa del enunciado); (4) verificar F_v,Rd≥fuerza de diseño. ρ_k de GL24h y D18 ya verificados en `TABLAS.md`.
 
 ---
 
