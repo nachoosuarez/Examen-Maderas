@@ -117,13 +117,110 @@ f_v,d,fi = 1.00×1.15×(3.5/1.00) = **4.025 N/mm²**
 
 ---
 
-## Notas de continuación para la Parte práctica (b, c) — pendiente de resolver
+### Parte b (25 puntos)
 
-**Estado:** Parte teórica (preguntas 1-4, 35 puntos) y Parte práctica a (20 puntos) completas. Parte práctica b y c (45 puntos) pendientes.
+**Enunciado:** realizar la verificación a flexo-compresión con inestabilidad del pilar para la combinación **persistente** que considera la sobrecarga de uso como acción principal y el viento como acción concomitante. Asumir que el pilar está arriostrado ante inestabilidad por compresión en los dos sentidos en ambos extremos (sin arriostramiento intermedio) y ante inestabilidad por flexión en toda la longitud (despreciar vuelco lateral).
 
-**Reutilizable para la Parte b:** la combinación de la Parte b es persistente (no accidental), con SCU como principal y viento concomitante — el viento en esa combinación **si** aportará carga lateral al pilar (los ψ de la combinación persistente no anulan el viento como en la Parte a), por lo que el modelo del pilar deberá incluir su propia flexión bajo q_v además del axil transmitido desde C. La rigidez axial del pilar (k_C=91 200 N/mm, D18) y el procedimiento de método de las fuerzas de la Parte a son reutilizables si la Parte b requiere los esfuerzos de la viga/pilar en el mismo punto C, pero con las cargas mayoradas de la combinación persistente (γ_G, γ_Q) en vez de las de la combinación accidental. **Pendiente:** releer S07E04 p.31-41 (pilares compuestos con separadores, esbeltez efectiva λ_ef) antes de resolver — a confirmar si el arriostramiento indicado en el enunciado (compresión en ambos sentidos en los extremos, flexión en toda la longitud) simplifica evitando ese procedimiento.
+**Concepto — por qué esta comprobación y con qué combinación:** el pilar CD recibe simultáneamente **axil** (transmitido desde C, vía el mismo mecanismo de propeo de la Parte a) y **flexión propia** (por el viento, que ahora sí actúa: a diferencia de la Parte a, en la combinación persistente el viento entra con su valor de combinación γ_Q·ψ_0, no nulo) → corresponde **flexo-compresión** (S07E06); y al ser un pilar esbelto de sección doble, corresponde considerar **inestabilidad** en ambas verificaciones del axil (pandeo, S07E04) y, en principio, del vuelco lateral de la flexión (S07E05) — este último se **descarta explícitamente** por indicación del enunciado (arriostrado en toda la longitud → k_crit=1). Al tratarse de un **pilar compuesto** (2 cordones con separadores empernados), el pandeo por compresión debe verificarse con el procedimiento específico de **pilares compuestos** (S07E04 p.31-41, Anexo F EC5) en vez del procedimiento simple de pilar macizo.
 
-**Reutilizable para la Parte c:** la Parte c usa la combinación persistente que **minimiza** las cargas gravitatorias (γ_inf=0.8 en la permanente, SCU ausente) con viento como principal — a diferencia de la Parte a, aquí sí es plausible que la holgura **no** se cierre (carga vertical neta en C mucho menor); si no se cierra, la viga se comporta como biapoyada simple A-B y el perno en C transmite solo la reacción horizontal de tope del pilar bajo el viento (la holgura de 0.5mm es solo vertical). A verificar numéricamente con los coeficientes exactos de esa combinación.
+**Desarrollo:**
+
+**1) Combinación de acciones (persistente, SCU principal, viento concomitante):**
+
+F_d = γ_G·G_k + γ_Q,SCU·P_SCU + γ_Q,viento·ψ_0,viento·q_v (S06E02 p.20)
+
+- Permanente: γ_G=**1.35** (γ_G,sup — la permanente es desfavorable para la compresión del pilar, aumenta la reacción R_C; no corresponde el γ_inf=0.8 del enunciado, reservado al caso en que la permanente sea favorable): q_PP,d = 1.35×40 = **54 kN/m**.
+- SCU (principal): γ_Q=1.5 → P_SCU,d = 1.5×20 = **30 kN** en C.
+- Viento (concomitante): γ_Q·ψ_0 = 1.5×0.6 = 0.9 → q_v,d = 0.9×8 = **7.2 kN/m**, sobre el pilar CD (a diferencia de la Parte a, aquí **sí** actúa).
+
+**2) Axil de diseño N_Ed — mismo modelo de la Parte a (resorte axial en C), con las cargas nuevas:**
+
+El viento no participa de la compatibilidad vertical en C (actúa perpendicular al eje del pilar, no produce acortamiento axial de 1er orden) → se reutiliza íntegramente el método de las fuerzas de la Parte a con q_PP,d=54 kN/m y P_SCU,d=30 kN sobre la viga:
+
+w_C0 = 5·q_PP,d·L⁴/(384EI) + P_SCU,d·L³/(48EI) = 10.031 mm
+
+**N_Ed = R_C = w_C0/(f_C+1/k_C) = 114.78 kN** (compresión constante en toda la altura del pilar, ya que no hay otras cargas verticales aplicadas sobre él).
+
+**3) Momento flector de diseño M_Ed — flexión propia del pilar bajo el viento:**
+
+El pilar CD, articulado en ambos extremos (perno único en C; apoyo fijo en D) y sin arriostramiento intermedio, se comporta —para su propia flexión bajo q_v,d, horizontal— como una viga biapoyada de luz L_pilar=2.50 m (ver nota de la corrida anterior de este documento):
+
+**M_Ed = q_v,d·L_pilar²/8 = 7.2×2500²/8 = 5 625 000 N·mm = 5.625 kN·m** (a media altura, z=1.25 m desde C o D).
+
+**4) Sección compuesta — dos modos de pandeo (S07E04 p.31-41, pilares compuestos con separadores, Anexo F EC5):**
+
+El pilar (2 cordones 60×200mm² separados a=120mm, inscriptos en 240×200mm²; separadores empernados cada l₁=625 mm, 4 tramos ≥3 exigidos por la norma) tiene un comportamiento distinto según el eje de pandeo:
+
+- **Modo individual** (pandeo con deflexión en el plano de la estructura, misma dirección que la flexión del viento — eje "y" de EC5 Anexo F, donde ambos cordones comparten el mismo rango de la dimensión de 200mm, sin desfase entre ellos): **no hay ganancia de inercia por composición** → se verifica **cada cordón individualmente**, sumando sus capacidades (S07E04 p.33: "capacidad de carga dada por la suma de las capacidades individuales de los cordones"). Es también la dirección en la que actúa la flexión del viento (mismo eje).
+- **Modo compuesto** (pandeo con deflexión perpendicular al plano de la estructura, en el sentido de la separación entre cordones — eje "z" de EC5 Anexo F): los cordones sí ganan inercia compuesta por su separación (a=120mm), pero conectados solo por separadores discretos (no un alma continua) → se usa una **esbeltez efectiva λ_ef** (Ec. F.11) que penaliza esa conexión imperfecta. En esta dirección la flexión del viento es nula (M_z=0) → verificación de **compresión pura**.
+
+**5) Modo individual — verificación por cordón (flexo-compresión con inestabilidad):**
+
+Datos D18 (**verificados en `TABLAS.md`**): f_c,0,k=18 N/mm², f_m,k=18 N/mm², E_0,05=8000 N/mm². k_mod=0.90 (corta duración —la de menor duración presente, el viento—, madera aserrada, CS1; **verificado en `TABLAS.md`**). γ_M=1.3 (madera aserrada). k_h=1 (canto de flexión del cordón=200mm≥150mm). e=1/400 (madera aserrada).
+
+f_c,0,d = f_m,d = 0.90×18/1.3 = **12.462 N/mm²**
+
+Esbeltez del cordón individual (i=b_cordón/√12, con b_cordón=200mm la dimensión en el plano de flexión, l_ef=L_pilar=2500mm por estar arriostrado solo en los extremos):
+
+i = 200/√12 = 57.74 mm → λ = 2500/57.74 = **43.30**
+
+λ_rel = (λ/π)·√(f_c,0,k/E_0,05) = (43.30/π)·√(18/8000) = **0.654**
+
+β_c = e·π·√(3·E_0,05/f_c,0,k)·(f_c,0,k/f_m,k) = (1/400)·π·√(3×8000/18)·(18/18) = **0.287**
+
+φ_c = 0.5·[1+β_c·(λ_rel−0.3)+λ_rel²] = 0.5·[1+0.287×0.354+0.427] = **0.765**
+
+k_c = 1/(φ_c+√(φ_c²−λ_rel²)) = 1/(0.765+√(0.585−0.427)) = **0.862**
+
+Tensiones por cordón (N_Ed y M_Ed se reparten igual entre los dos cordones, por simetría: ambos ocupan el mismo rango de la dimensión de 200mm, sin desfase, y el perno de C está centrado):
+
+N_Ed,cordón=57.39 kN; A_cordón=60×200=12 000 mm² → σ_c,0,d=57 391/12 000=**4.783 N/mm²**
+
+M_Ed,cordón=2.8125 kN·m; W_cordón=60×200²/6=400 000 mm³ → σ_m,d=2 812 500/400 000=**7.031 N/mm²**
+
+**Verificación (flexo-compresión con inestabilidad, k_crit=1 por estar arriostrado, S07E06):**
+
+η_individual = σ_c,0,d/(k_c·f_c,0,d) + σ_m,d/f_m,d = 4.783/(0.862×12.462) + 7.031/12.462 = 0.445+0.564 = **1.010**
+
+**6) Modo compuesto — verificación de compresión pura (pilar completo):**
+
+A_tot=2×60×200=24 000 mm²; I_tot=b·[(2h+a)³−a³]/12=200×[(2×60+120)³−120³]/12 = 200×(240³−120³)/12 = **201 600 000 mm⁴** (b=200mm dimensión no afectada por la separación; h=60mm espesor de cada cordón; a=120mm separación).
+
+i_comp=√(I_tot/A_tot)=√(201 600 000/24 000)=**91.65 mm** → λ=2500/91.65=**27.28**
+
+λ₁ = máx(l₁·√12/h ; 30) = máx(625×3.464/60 ; 30) = máx(36.08;30) = **36.08** (esbeltez de un tramo de cordón entre conectores, l₁=625mm)
+
+λ_ef = √(λ²+η·λ₁²) (Ec. F.11 EC5 Anexo F), con **η=2.5** (separadores de madera empernados — **verificado reproduciendo el ejemplo numérico de S07E04 p.36-41**, mismo tipo de conector que en este examen): λ_ef=√(27.28²+2.5×36.08²)=**63.24**
+
+λ_rel = (63.24/π)·√(18/8000) = **0.955**
+
+φ_c = 0.5·[1+0.287×(0.955−0.3)+0.955²] = **1.050**
+
+k_c = 1/(1.050+√(1.050²−0.955²)) = **0.673**
+
+σ_c,0,d = N_Ed/A_tot = 114 782/24 000 = **4.783 N/mm²** (igual que por cordón, ya que A_tot=2·A_cordón y la carga se reparte igual)
+
+**η_compuesto = σ_c,0,d/(k_c·f_c,0,d) = 4.783/(0.673×12.462) = 0.570**
+
+**7) Resultado — gobierna el modo individual:**
+
+η_individual (1.010) > η_compuesto (0.570) → **gobierna el modo individual** (en el plano de la estructura, el mismo eje en el que actúa la flexión del viento).
+
+**η = 1.010 (101.0%) — NO CUMPLE** (por un margen mínimo, ~1%, en el cordón solicitado simultáneamente por axil y por la flexión del viento; el modo de pandeo fuera del plano, reforzado por la separación entre cordones, cumple con holgura, al 57%).
+
+**Nota sobre la hipótesis de separación de conectores:** el Anexo F de EC5 exige, para separadores, una relación entre la separación de los conectores a lo largo de la longitud (l₁) y el espesor del cordón (h) —S07E04 p.32, hipótesis 4—; con l₁=625 mm y h=60 mm, esa relación resulta muy por encima de lo habitual para separadores (más propia de presillas). No se dispone en el repo del texto completo del Anexo F para confirmar si esto invalida el procedimiento en este caso puntual; se resuelve igualmente con los datos del enunciado, siguiendo el mismo procedimiento verificado contra el ejemplo numérico del teórico, y se deja esta nota como observación.
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S06E02 (p.20, combinación persistente/transitoria); S07E04 - Inestabilidad en pilares comprimidos (p.26-29, procedimiento k_c pilar simple, formato Ayrton-Perry; p.31-41, pilares compuestos con separadores, Anexo F EC5 — Ec. F.11/F.12 λ_ef, tabla F.1 η, verificado numéricamente reproduciendo el ejemplo de p.36-41: λ_composite=81.45≈81.44 del teórico, λ_ef=130.05≈130 del teórico); S07E06 - Combinación de esfuerzos (p.16-17, flexo-compresión con inestabilidad, formato DIN 1052/EC5); `TABLAS.md` (D18: f_c,0,k, f_m,k, E_0,05; k_mod corta duración); método de las fuerzas de la Parte a de esta misma resolución (redundante R_C, reutilizado con las cargas de esta combinación).
+
+---
+
+### Parte c (20 puntos) — pendiente de resolver
+
+**Estado:** Parte teórica (35 pts), Parte práctica a (20 pts) y b (25 pts) completas. Falta la Parte c (20 pts, comprobación de la unión, combinación que minimiza cargas gravitatorias con viento como principal).
+
+**Reutilizable para la Parte c:** usa la combinación persistente que **minimiza** las cargas gravitatorias (γ_inf=0.8 en la permanente, SCU ausente por no ser favorable) con viento como principal — a diferencia de las Partes a y b, aquí sí es plausible que la holgura **no** se cierre (carga vertical neta en C mucho menor, sin el aporte de la SCU); si no se cierra, la viga se comporta como biapoyada simple A-B y el perno en C transmite solo la reacción horizontal de tope del pilar bajo el viento (la holgura de 0.5mm es solo vertical). A verificar numéricamente con los coeficientes exactos de esa combinación antes de aplicar Johansen (Preguntas 3-4 de la Parte teórica, ya desarrolladas, son la base conceptual directa de esta parte práctica).
 
 ---
 

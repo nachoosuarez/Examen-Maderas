@@ -84,7 +84,27 @@ w_C0 − R_C·f_C = R_C/k_C ⟹ **R_C = w_C0 / (f_C + 1/k_C)**
 
 **Si λ_rel≤0.3, k_c=1** (no hace falta calcular la curva de pandeo — la pieza no es lo bastante esbelta para que el pandeo gobierne sobre la resistencia de sección).
 
-Para **pilares compuestos** (2/3/4 cordones con separadores o presillas) existe un procedimiento adicional con esbeltez efectiva λ_ef (S07E04 p.31-41) — no usado aún en ningún examen resuelto.
+### Pilares compuestos (2/3/4 cordones con separadores o presillas) — Anexo F EC5
+
+**Referencia:** S07E04 - Inestabilidad en pilares comprimidos, p.31-41 (imágenes verificadas, Figure F.1 "Spaced columns"). **Verificado numéricamente reproduciendo el ejemplo del teórico** (p.36-41: dos cordones 45×180mm, a=75mm, l₁=833mm → λ_composite=81.45≈81.44 del teórico, λ_1=64.12≈64.3, λ_ef=√(λ²+η·λ₁²)=130.05≈130 del teórico, λ_rel=2.20, k_c,y=0.17).
+
+**Hipótesis de partida (EC5 Anexo F, S07E04 p.32):** sección compuesta por 2, 3 ó 4 cordones iguales, simétrica respecto a ambos ejes; al menos 3 vanos entre conectores (conectados en extremos y en los tercios de la longitud); separación entre conectores a lo largo de la longitud ≤3h (separadores) o ≤6h (presillas); mínimo 4 clavos o 2 pernos con conectores en cada plano de cortadura; cargas axiales centradas.
+
+**Geometría (notación EC5 Anexo F, sección con n=2 cordones):** cada cordón de dimensiones h (espesor, en la dirección de la separación entre cordones) × b (canto, perpendicular a esa separación); separación entre cordones = a; A_tot=n·h·b.
+
+**Dos modos de pandeo, según el eje:**
+
+1. **Modo "suma de capacidades individuales"** (pandeo en el plano que contiene la dimensión b de los cordones, sin desfase entre ellos — no hay ganancia de inercia por composición): se verifica **cada cordón individualmente** como una columna simple de sección h×b, con **i=b/√12** (radio de giro de un cordón usando su propia dimensión b) y λ=l_ef/i, aplicando el procedimiento estándar de k_c (Ayrton-Perry, ver arriba) a cada cordón por separado. La capacidad total del pilar en este modo es la suma de las capacidades individuales de los cordones.
+
+2. **Modo "compuesto"** (pandeo perpendicular a la dimensión b, en el sentido de la separación entre cordones — aquí SÍ hay ganancia de inercia por la separación a, pero los cordones están unidos solo por conectores discretos, no un alma continua): se usa una **esbeltez efectiva λ_ef** que penaliza esa conexión imperfecta.
+
+   - Momento de inercia total (n=2 cordones): **I_tot = b·[(2h+a)³−a³]/12** (b=dimensión no afectada por la separación, constante).
+   - Esbeltez mecánica de la columna compuesta, tratada como una única sección de área A_tot e inercia I_tot: **λ = l·√(A_tot/I_tot) = l/i_comp**, con i_comp=√(I_tot/A_tot).
+   - Esbeltez de un tramo de cordón entre conectores: **λ₁ = máx(l₁·√12/h ; 30)**, con l₁=separación entre conectores a lo largo de la longitud.
+   - **Esbeltez efectiva (Ec. F.11 EC5 Anexo F): λ_ef = √(λ²+η·λ₁²)**, con **η** un factor de Tabla F.1 EC5 que depende del tipo de conector (**η=2.5 para separadores de madera empernados**, valor verificado reproduciendo el ejemplo del teórico — otros valores de la Tabla F.1 no verificados aún por no haberse usado en un examen resuelto).
+   - Con λ_ef se calcula λ_rel=(λ_ef/π)·√(f_c,0,k/E_0,05) y k_c mediante el mismo formato Ayrton-Perry (φ_c, β_c) que un pilar simple (ver arriba) — verificación de **compresión pura** (σ_c,0,d=N_Ed/A_tot ≤ k_c·f_c,0,d) si no hay flexión en este eje, o de flexo-compresión si la hubiera.
+
+**Cuál modo gobierna:** ambos deben verificarse; gobierna el de menor coeficiente de aprovechamiento (mayor η=σ/resistencia). Si además hay flexión externa (p.ej. viento sobre un pilar que también es puntal de una viga), esta suele actuar en el plano del **modo individual** (sin desfase entre cordones) cuando la separación entre cordones está orientada perpendicular al plano de flexión — en ese caso el modo individual combina axil+flexión (flexo-compresión con inestabilidad, k_c del modo individual) mientras el modo compuesto queda como verificación de compresión pura en la dirección perpendicular. Ver aplicación numérica completa (pilar D18 doble, flexo-compresión con el viento, modo individual gobernante al 101%) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte b.
 
 ## Flexo-compresión / flexo-tracción (combinación de esfuerzos)
 

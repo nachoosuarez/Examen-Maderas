@@ -14,7 +14,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Estado límite de vibraciones en entrepisos (ELS) | 1 | EM 2026-03 (P5) |
 | Combinaciones de acciones ELU (elección de la acción variable principal; combinación accidental) | 2 | EM 2026-03 (Parte a), 2025-02 (Parte a) |
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 2 | EM 2026-03 (Parte a), EM 2025-03 (Parte b) |
-| Flexo-compresión / combinación de esfuerzos | 1 | EM 2026-03 (Parte b) |
+| Flexo-compresión / combinación de esfuerzos | 2 | EM 2026-03 (Parte b), 2025-02 (Parte b) |
 | Comprobación a fuego — método de la sección eficaz | 2 | EM 2026-03 (Parte b), 2025-02 (Parte a) |
 | Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga y modos de falla) | 2 | EM 2026-03 (Parte c), 2025-02 (P3, P4) |
 | Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
@@ -26,6 +26,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Evaluación de durabilidad, impregnabilidad y tratamientos protectores | 1 | 2025-02 (P2) |
 | Cortante en vigas de madera (ELU) — tensión parabólica y factor k_cr | 1 | 2025-02 (Parte a) |
 | Vigas hiperestáticas con apoyo elástico (puntal/pilar como resorte axial) — método de las fuerzas | 1 | 2025-02 (Parte a) |
+| Pilares compuestos (2/3/4 cordones con separadores/presillas) — esbeltez efectiva, Anexo F EC5 | 1 | 2025-02 (Parte b) |
 
 ---
 
@@ -549,3 +550,27 @@ La madera tiene módulos de elasticidad relativamente bajos (E≈7 000-16 000 N/
 Ver desarrollo numérico completo (viga GL24h propada por un pilar D18, R_C≈74.3 kN, cortante crítico en el punto de apoyo intermedio y no en los apoyos extremos) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Vigas hiperestáticas con apoyo elástico (puntal/pilar como resorte axial) — método de las fuerzas".
+
+---
+
+## 21. Pilares compuestos (2/3/4 cordones con separadores/presillas) — esbeltez efectiva, Anexo F EC5
+
+**Referencias:** S07E04 - Inestabilidad en pilares comprimidos, p.31-41 (Figure F.1 "Spaced columns", Anexo F EC5).
+
+### Concepto
+Un pilar compuesto (varios cordones de madera, típicamente 2, unidos con separadores o presillas discretos en vez de un alma continua) **no se comporta igual en sus dos direcciones principales de pandeo**: en la dirección perpendicular a la separación entre cordones (donde ambos cordones "ven" el mismo rango de su otra dimensión, sin desfase), la unión discreta no aporta ninguna ganancia de rigidez — cada cordón pandea básicamente por su cuenta, y la norma exige verificarlos **individualmente**, sumando sus capacidades. En cambio, en la dirección de la separación entre cordones, el conjunto sí se comporta como una sección mucho más rígida que la de un cordón aislado (igual que dos alas separadas por un alma en una viga tipo I) — pero, al estar unidos solo en puntos discretos (no un alma continua), esa rigidez compuesta es **imperfecta**: se corrige mediante una **esbeltez efectiva** mayor que la que dictaría la inercia compuesta ideal, penalizando la flexibilidad de los conectores.
+
+### Procedimiento
+1. **Modo "suma de capacidades individuales"** (sin ganancia por composición): cada cordón (sección h×b) se verifica como columna simple con i=b/√12, λ=l_ef/i, k_c estándar (Ayrton-Perry). Si además hay flexión externa en ese mismo plano (p.ej. viento sobre el pilar), se combina como flexo-compresión con inestabilidad en cada cordón, repartiendo axil y momento entre los cordones (por simetría, mitad cada uno si no hay desfase entre ellos).
+2. **Modo "compuesto"** (con ganancia por composición, pero conexión imperfecta):
+   - I_tot=b·[(2h+a)³−a³]/12 (a=separación entre cordones).
+   - λ=l/√(A_tot/I_tot) (esbeltez de la sección compuesta ideal, como si fuera maciza).
+   - λ₁=máx(l₁·√12/h; 30) (esbeltez de un tramo de cordón entre conectores consecutivos, l₁=separación entre conectores a lo largo de la longitud).
+   - **λ_ef=√(λ²+η·λ₁²)** (Ec. F.11 EC5, η=factor de Tabla F.1 según tipo de conector — **η=2.5 verificado para separadores de madera empernados**), y con λ_ef se sigue el mismo procedimiento k_c de siempre.
+
+### Por qué importa distinguir los dos modos en un caso con flexión (viga+pilar)
+Si el pilar compuesto es además puntal de una viga (recibe axil por propeo) y está sometido a flexión propia por viento, el eje en el que actúa la flexión suele coincidir con el modo "individual" (sin ganancia por composición) — de modo que ese cordón queda solicitado por **axil + flexión simultáneos con un k_c relativamente alto** (poca esbeltez individual, cordón robusto en su propia dimensión), mientras el modo compuesto (perpendicular, reforzado por la separación) solo debe resistir compresión pura y con un k_c menor (más esbelto por la esbeltez efectiva) pero sin el término de flexión — **no se puede anticipar cuál modo gobierna sin calcular ambos**: en el caso resuelto, el modo individual (con flexión) resultó ligeramente más desfavorable (101%) que el modo compuesto (57%, con más margen pese al menor k_c), por el peso del término de flexión.
+
+Ver aplicación numérica completa (pilar D18 doble, separadores empernados, ambos modos calculados y comparados) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte b.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Compresión paralela a la fibra sin/con inestabilidad (pandeo flexional)" → "Pilares compuestos (2/3/4 cordones con separadores o presillas) — Anexo F EC5".
