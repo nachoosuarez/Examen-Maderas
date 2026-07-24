@@ -27,6 +27,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Cortante en vigas de madera (ELU) — tensión parabólica y factor k_cr | 1 | 2025-02 (Parte a) |
 | Vigas hiperestáticas con apoyo elástico (puntal/pilar como resorte axial) — método de las fuerzas | 1 | 2025-02 (Parte a) |
 | Pilares compuestos (2/3/4 cordones con separadores/presillas) — esbeltez efectiva, Anexo F EC5 | 1 | 2025-02 (Parte b) |
+| Madera laminada encolada: definición y comparación con madera aserrada (ventajas/desventajas) | 1 | 2024-12 (P1) |
 
 ---
 
@@ -593,3 +594,32 @@ Si el pilar compuesto es además puntal de una viga (recibe axil por propeo) y e
 Ver aplicación numérica completa (pilar D18 doble, separadores empernados, ambos modos calculados y comparados) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte b.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Compresión paralela a la fibra sin/con inestabilidad (pandeo flexional)" → "Pilares compuestos (2/3/4 cordones con separadores o presillas) — Anexo F EC5".
+
+---
+
+## 22. Madera laminada encolada: definición y comparación con madera aserrada (ventajas/desventajas)
+
+**Referencias:** S03E03 - Madera laminada encolada 1 (p.3 definición; p.4 tabla comparativa, imagen verificada); S03E04 - Madera laminada encolada 2 (fabricación, uniones dentadas, clases resistentes homogéneas/combinadas).
+
+### Concepto
+La MLE (*glued laminated timber*, GLULAM) es una pieza de sección rectangular formada por láminas de madera aserrada de fibra paralela al eje, encoladas entre sí por sus caras con adhesivo estructural durable. La comparación con la madera aserrada responde a un mismo principio: al reemplazar una pieza maciza por varias láminas delgadas encoladas, se **promedia/redistribuye la variabilidad natural** de la madera entre láminas — lo que habilita ventajas geométricas (grandes longitudes, secciones variables y de canto elevado, curvado, mayor homogeneidad, definición de calidades por posición de lámina) a cambio de un proceso más industrializado, menos ecológico (uso de colas) y de mayor costo.
+
+### Tabla comparativa (S03E03 p.4)
+
+| | Madera aserrada | Madera laminada encolada (MLE) |
+|---|---|---|
+| Ventajas | Más natural; menos procesos de transformación; más barata; estética de singularidades visibles | Grandes longitudes; secciones variables y canto elevado; curvado; homogénea; definición de calidades |
+| Desventajas | Heterogénea (singularidades no promediadas); limitaciones en longitud/sección (tamaño del tronco); dificultad de secado en gran escuadría; piezas necesariamente rectas | Proceso más industrializado; menos ecológica (colas); mayor costo |
+
+### Por qué la MLE logra estas ventajas (mecanismo, no solo lista)
+- **Grandes longitudes:** las láminas se empalman también por sus extremos (uniones dentadas/*finger joints*, S03E04), no solo por sus caras — desacopla la longitud de la pieza terminada de la longitud de una única lámina/tronco.
+- **Secciones variables y canto elevado / curvado:** son consecuencias directas de fabricar con láminas delgadas apilables en la forma deseada (recta de canto variable, o curva dentro del radio mínimo admisible según el espesor de lámina) antes de fijar el encolado — imposible en una pieza maciza aserrada de una sola vez.
+- **Homogénea:** cada lámina tiene sus propias singularidades (nudos, fibra torcida) distribuidas aleatoriamente a lo largo de su longitud; al apilar varias láminas independientes, es estadísticamente poco probable que las singularidades más severas de todas coincidan en la misma sección transversal — a diferencia de una pieza maciza, donde una única singularidad local gobierna toda la sección.
+- **Definición de calidades:** el proceso permite ubicar deliberadamente láminas de mayor calidad en las posiciones más solicitadas de la sección (p.ej. fibras extremas en flexión) — ver clases resistentes homogéneas GLxxh (todas las láminas de igual calidad) vs. combinadas GLxxc (calidades distintas según posición), S03E04.
+
+### Nota — mayor eficiencia frente a pandeo (conexión con tema de inestabilidad)
+La MLE, al tener una fabricación más controlada, presenta menor desviación de la rectitud ideal que la madera aserrada — el factor de imperfección e usado en el cálculo de k_c (pandeo) es **e=1/1000 para MLE frente a e=1/400 para madera aserrada** (ver tema de inestabilidad en pilares, y S07E04/S07E05), lo que se traduce en mayor capacidad de pandeo a igual esbeltez — otra ventaja mecánica derivada de su proceso de fabricación más homogéneo.
+
+**Formulario asociado:** no requiere fórmulas propias (pregunta puramente conceptual); ver `TABLAS.md` para las clases resistentes GLxxh (EN 14080).
+
+---
