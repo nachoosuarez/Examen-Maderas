@@ -16,7 +16,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 2 | EM 2026-03 (Parte a), EM 2025-03 (Parte b) |
 | Flexo-compresión / combinación de esfuerzos | 2 | EM 2026-03 (Parte b), 2025-02 (Parte b) |
 | Comprobación a fuego — método de la sección eficaz | 2 | EM 2026-03 (Parte b), 2025-02 (Parte a) |
-| Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga y modos de falla) | 2 | EM 2026-03 (Parte c), 2025-02 (P3, P4) |
+| Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga, modos de falla y carga a ángulo genérico) | 3 | EM 2026-03 (Parte c), 2025-02 (P3, P4, Parte c) |
 | Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
 | Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
 | Contenido de humedad — métodos de medición y parámetros mínimos de caracterización | 1 | EM 2025-03 (P3) |
@@ -343,6 +343,21 @@ Ver desarrollo completo con descripción de zonas de aplastamiento y rótulas en
 Ver desarrollo completo (parámetros geométricos/materiales de las ecuaciones y aplicación al caso de la unión de la Parte práctica) en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 3.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Uniones tipo clavija con pernos — ecuaciones de Johansen (EC5, cap. 8)".
+
+### Resistencia al aplastamiento con carga a ángulo genérico — conector solicitado por una fuerza resultante entre piezas con fibras perpendiculares (Ec. 8.31-8.33, S09E02 p.5)
+
+**Cuándo se presenta:** en una unión viga-pilar (o, en general, entre dos piezas cuyas fibras son perpendiculares entre sí) donde el conector recibe simultáneamente una componente de fuerza en cada dirección del plano (p.ej. un axil transmitido por el pilar y una reacción de flexión transmitida por la viga, o viceversa) — no corresponde verificar cada componente por separado, sino la **fuerza resultante** sobre el conector, con el ángulo real que esa resultante forma con la fibra de **cada** pieza conectada.
+
+**Procedimiento:**
+1. Se determinan las dos componentes de la fuerza sobre el conector (típicamente una paralela a la fibra de una pieza y perpendicular a la de la otra, y viceversa para la segunda componente, por ser las piezas ortogonales entre sí).
+2. Se calcula la fuerza resultante: F_Ed=√(F₁²+F₂²), y el ángulo θ que forma con una de las direcciones (p.ej. θ=atan(F_perpendicular-a-pieza-2/F_paralela-a-pieza-2)).
+3. Como las fibras de ambas piezas son perpendiculares, el ángulo de la resultante respecto a la fibra de una pieza (α₁) y respecto a la fibra de la otra (α₂) son **complementarios**: α₁+α₂=90°.
+4. Se calcula f_h,α,k de **cada** pieza con su propio ángulo (Ec. 8.31: f_h,α,k=f_h,0,k/(k_90·sen²α+cos²α)), usando el k_90 correspondiente a la familia de madera de esa pieza (Ec. 8.33 — distinto si, p.ej., una pieza es conífera/MLE y la otra frondosa).
+5. Se aplica Johansen (Ec. 8.6/8.7) con esos f_h,1,k y f_h,2,k (y β=f_h,2,k/f_h,1,k) para obtener F_v,Rk, y se verifica F_v,Rd≥F_Ed (la fuerza **resultante**, no sus componentes por separado).
+
+**Nota:** cuanto más alineada esté la resultante con la fibra de una pieza (α→0°), mayor su f_h,α,k (se acerca a f_h,0,k); cuanto más perpendicular (α→90°), más se reduce (se acerca a f_h,0,k/k_90). Por la relación de complementariedad, la pieza "favorecida" por el ángulo (resultante casi paralela a su fibra) es siempre la que recibe el ángulo pequeño, mientras la otra pieza recibe el ángulo complementario grande (resultante casi perpendicular a su fibra) — ambas piezas deben calcularse, ya que el modo de falla gobernante (aplastamiento puro o con rótula) depende de ambos f_h,k a través de β.
+
+Ver desarrollo numérico completo (perno único en la unión viga-pilar, resultante a 72.21°/17.79° de la fibra de cada pieza) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte c.
 
 ---
 

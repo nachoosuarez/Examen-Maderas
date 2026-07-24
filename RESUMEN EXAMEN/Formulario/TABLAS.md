@@ -62,7 +62,7 @@
 | ρ_k (kg/m³) | ρ_k | 475 |
 | ρ_mean (kg/m³) | ρ_mean | 570 |
 
-Usado en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a (rigidez axial del pilar doble CD, k_C=E_0,mean·A_pilar/L_pilar, para el método de las fuerzas de la viga propada).
+Usado en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a (rigidez axial del pilar doble CD, k_C=E_0,mean·A_pilar/L_pilar, para el método de las fuerzas de la viga propada) y Parte c (ρ_k=475 kg/m³ para f_h,0,k de los cordones del pilar, Ec. 8.32, unión con perno en C). ρ_g,k=385 kg/m³ de GL24h (fila de arriba) usado en la misma Parte c para f_h,0,k de la viga.
 
 **Nota — GL24h, discrepancia menor con el examen EM 2026-03:** la solución oficial del examen usa **ρ_k=380 kg/m³** para GL24h (Parte c, para calcular f_h,k del cordón inferior), mientras que esta tabla del teórico (EN 14080) da ρ_g,k=**385** kg/m³ para GL24h. Diferencia pequeña (~1.3%), probablemente por redondeo o versión de tabla distinta usada en la letra del examen; se usa el valor del enunciado/solución oficial (380 kg/m³) al resolver ese examen puntual, y el valor de tabla (385 kg/m³) como referencia general.
 

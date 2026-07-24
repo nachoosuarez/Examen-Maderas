@@ -32,3 +32,35 @@ Datos: unión de doble cortadura acero-madera-acero (2 placas de acero laterales
 | n=techo(N_d/N_Rd) | **5 pernos** | **3 pernos** |
 
 (Ver desarrollo completo, incluida una errata detectada en la solución oficial del examen, en `resueltos/Examen EM 2026-03/RESOLUCION.md`, Parte c.)
+
+## Variante: conector con fuerza resultante a ángulo genérico (unión viga-pilar, piezas de fibra perpendicular)
+
+**Cuándo se presenta:** el conector no recibe una fuerza puramente paralela o perpendicular a la fibra de cada pieza, sino una **resultante** de dos componentes (p.ej. el axil vertical que un pilar transmite a través del conector, más una reacción horizontal que la viga le impone) — típico de una unión en la esquina de un pórtico, donde las piezas conectadas tienen fibras perpendiculares entre sí (viga horizontal, pilar vertical).
+
+**Pasos adicionales/distintos respecto a la secuencia general (pasos 2 y 4 arriba):**
+1. Calcular por separado **cada componente** de la fuerza sobre el conector, con el modelo estructural que corresponda (p.ej. método de las fuerzas para un apoyo elástico, S07E02/S20 `RESUMEN_TEORICO.md`).
+2. Calcular la **resultante** F_Ed=√(F₁²+F₂²) y su ángulo θ respecto a una dirección de referencia (p.ej. horizontal).
+3. Como las fibras de las dos piezas son perpendiculares, el ángulo de F_Ed respecto a la fibra de una pieza (α₁=θ) y respecto a la fibra de la otra (α₂=90°−θ) son **complementarios** — no hace falta recalcular geometría, solo restar de 90°.
+4. Calcular f_h,α,k de **cada** pieza con su propio ángulo (Ec. 8.31) y su propio k_90 (Ec. 8.33 — distinto si las piezas son de familias de madera distintas, p.ej. conífera/MLE vs. frondosa).
+5. Aplicar Johansen (doble cortadura madera-madera-madera, Ec. 8.7) con esos f_h,1,k/f_h,2,k, **sin** el término +F_ax,Rk/4 si el enunciado pide despreciar el efecto soga.
+6. Verificar F_v,Rd (por perno, ×2 si es doble cortadura) ≥ F_Ed (la **resultante**, no cada componente por separado).
+
+### Mini-ejemplo de referencia (verificado — Examen 2025-02, Parte c)
+
+Unión doble cortadura madera-madera-madera: viga GL24h (pieza central, t₂=120mm) entre dos cordones D18 del pilar (piezas laterales, t₁=60mm c/u), perno único d=16mm, f_u,k=800 MPa, efecto soga despreciado (enunciado).
+
+| | Viga (GL24h, ρ_k=385) — pieza central | Cordón pilar (D18, ρ_k=475) — piezas laterales |
+|---|---|---|
+| Componente de fuerza | H_C=15.00 kN (∥ a su fibra) | N_Ed=46.75 kN (∥ a su fibra) |
+| F_Ed resultante | 49.10 kN (igual para ambas piezas, mismo conector) | 49.10 kN |
+| Ángulo α respecto a su fibra | 72.21° | 17.79° (=90°−72.21°) |
+| f_h,0,k=0.082(1−0.16)ρ_k | 26.52 MPa | 32.72 MPa |
+| k_90 | 1.59 (MLE de conífera) | 1.14 (frondosa) |
+| f_h,α,k=f_h,0,k/(k_90 sen²α+cos²α) | 17.28 MPa = f_h,2,k | 32.30 MPa = f_h,1,k |
+| β=f_h,2,k/f_h,1,k | 0.535 | |
+| M_y,Rk=0.3·800·16^2.6 | 324 282 N·mm (igual, mismo perno) | |
+| F_v,Rk=mín(g,h,j,k) | **13.79 kN** (gobierna modo j, 1 rótula) | |
+| F_v,Rd=2·0.90·F_v,Rk/1.3 (doble cortadura) | **19.09 kN** | |
+| η=F_Ed/F_v,Rd | **2.57 (257%) — NO CUMPLE** | |
+
+(Ver desarrollo completo en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte c — incluye el planteo estructural previo para obtener N_Ed y H_C.)

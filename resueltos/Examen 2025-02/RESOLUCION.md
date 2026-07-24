@@ -216,29 +216,91 @@ k_c = 1/(1.050+√(1.050²−0.955²)) = **0.673**
 
 ---
 
-### Parte c (20 puntos) — pendiente de resolver
+### Parte c (20 puntos)
 
-**Estado:** Parte teórica (35 pts), Parte práctica a (20 pts) y b (25 pts) completas. Falta la Parte c (20 pts, comprobación de la unión —Johansen, despreciando el efecto soga—, combinación que minimiza cargas gravitatorias con viento como principal).
+**Enunciado:** "Realizar la comprobación de la unión despreciando el efecto soga para la combinación persistente que minimiza las cargas gravitatorias de peso propio y sobrecarga de uso y que considera al viento como acción principal."
 
-**IMPORTANTE — corrección de esta misma corrida respecto a la especulación previa:** la nota anterior de este documento planteaba que la holgura *podría* no cerrarse en la Parte c. Verificado numéricamente (ver abajo): **la holgura SÍ se cierra** incluso en esta combinación minimizada — no es necesario volver a comprobarlo, solo aplicar los valores ya calculados.
+**Concepto — por qué esta comprobación y con qué combinación:** el enunciado pide verificar el **perno único de 16 mm en C** (unión a doble cortadura madera-madera-madera, Preguntas 3-4) bajo la combinación que **minimiza** las acciones gravitatorias (permanente y SCU) y toma el **viento como principal**: (1) esto exige γ_G,inf=0.8 (favorable) en vez de γ_G,sup=1.35 usado en la Parte b, y SCU **ausente** (no contribuye a minimizar); (2) con esas cargas se resuelve el mismo modelo hiperestático de las Partes a/b (resorte axial en C, con la holgura de 0.5 mm) para obtener el axil que el perno transmite al pilar; (3) el viento, actuando ahora sobre el pilar como principal (γ_Q=1.5, sin ψ), flexiona el pilar biapoyado C-D y genera una reacción horizontal adicional en C, que el mismo perno debe transmitir; (4) como el perno recibe simultáneamente una componente vertical (paralela a la fibra del pilar, perpendicular a la de la viga) y una horizontal (paralela a la fibra de la viga, perpendicular a la del pilar), corresponde verificar la unión frente a la **fuerza resultante**, calculando f_h,α,k de cada pieza con el ángulo real que esa resultante forma con la fibra de esa pieza (Ec. 8.31-8.33, S09E02); (5) se aplica Ec. 8.7 (doble cortadura madera-madera-madera) **sin el término +F_ax,Rk/4** del efecto soga, por indicación expresa del enunciado.
 
-**Combinación (persistente que minimiza cargas gravitatorias, viento principal):** F_d=γ_G,inf·G_k+γ_Q,viento·q_v (SCU ausente por no ser favorable a este objetivo). Con γ_G,inf=0.8 (dado en el enunciado, **aquí sí corresponde usarlo** —a diferencia de las Partes a/b— porque en esta combinación la permanente **es** favorable/se busca minimizar) y γ_Q,viento=1.5 (principal, sin ψ, entra con su valor de cálculo completo):
+**Desarrollo:**
 
-q_PP,d = 0.8×40 = **32 kN/m**; P_SCU,d = **0**; q_v,d = 1.5×8 = **12 kN/m** (sobre el pilar).
+**1) Combinación de acciones (persistente que minimiza cargas gravitatorias, viento principal):**
 
-**Verificación de la holgura (viga A-B biapoyada simple, ignorando el pilar, solo con q_PP,d=32kN/m, sin SCU):**
+F_d = γ_G,inf·G_k + γ_Q,viento·q_v (S06E02 p.20; SCU ausente por no ser favorable a este objetivo)
 
-w_C0 = 5×32×3000⁴/(384×EI) = **4.586 mm** ≫ 0.5 mm de holgura → **la holgura se cierra**, la estructura es hiperestática igual que en las Partes a y b (el pilar sigue actuando como resorte axial en C, pues el viento no aporta acortamiento axial de 1er orden).
+- Permanente: γ_G,inf=**0.8** (dado en el enunciado; aquí sí corresponde usarlo —a diferencia de las Partes a/b, donde la permanente era desfavorable— porque en esta combinación se busca **minimizar** su efecto): q_PP,d = 0.8×40 = **32 kN/m**.
+- SCU: **ausente** (P_SCU,d=0), pues incluirla —con cualquier signo favorable a la estructura— no ayuda a minimizar las cargas gravitatorias, que es lo que pide expresamente el enunciado.
+- Viento (principal): γ_Q=**1.5**, sin ψ (entra con su valor de cálculo completo al ser la acción principal): q_v,d = 1.5×8 = **12 kN/m**, sobre el pilar CD.
 
-**Axil de diseño en el pilar (redundante R_C, mismo procedimiento con el recorrido libre de 0.5mm ya corregido en la Parte a):**
+**2) Verificación de la holgura y modelo estructural (viga A-B biapoyada simple, ignorando el pilar, solo con q_PP,d=32 kN/m, sin SCU):**
 
-**N_Ed = R_C = (w_C0−0.5)/(f_C+1/k_C) = (4.586−0.5)/8.740×10⁻⁵ ≈ 46.75 kN** (vertical, transmitida por el perno en C hacia el pilar).
+w_C0 = 5·q_PP,d·L⁴/(384EI) = 5×32×3000⁴/(384×7.36×10¹²) = **4.586 mm** ≫ 0.5 mm de holgura
 
-**Reacción horizontal en C (flexión propia del pilar bajo el viento, biapoyado C-D, igual esquema que la Parte b):**
+→ **la holgura se cierra** también en esta combinación minimizada: la estructura es hiperestática igual que en las Partes a y b (el pilar sigue actuando como resorte axial puro en C, pues el viento —perpendicular al eje del pilar— no aporta acortamiento axial de 1er orden a la ecuación de compatibilidad vertical).
 
-H_C = q_v,d·L_pilar/2 = 12×2.5/2 = **15.00 kN** (cortante de apoyo del pilar bajo carga uniforme, transmitido horizontalmente por el mismo perno).
+**3) Axil de diseño transmitido por el perno (redundante R_C, método de las fuerzas de la Parte a, con el recorrido libre de 0.5 mm):**
 
-**Planteo para la próxima corrida:** el perno en C queda solicitado por una fuerza **resultante** de dos componentes de distinta naturaleza — N_Ed≈46.75 kN vertical (perpendicular a la fibra de la viga, **paralela** a la fibra del pilar) y H_C=15.00 kN horizontal (**paralela** a la fibra de la viga, perpendicular a la fibra del pilar) —, con resultante ≈49.1 kN a ≈72° de la horizontal. Para aplicar Johansen (doble cortadura madera-madera-madera, Ec. 8.7, como en las Preguntas 3-4 ya desarrolladas) corresponde: (1) confirmar si el enunciado/dibujo de esta parte pide verificar la resultante combinada o solo una componente dominante; (2) calcular f_h,α,k de cada pieza (viga y cada cordón del pilar) según el ángulo real entre la resultante y la fibra de cada pieza (Ec. 8.31/8.32, con k_90 distinto para conífera —viga GL24h— y frondosa —pilar D18—); (3) aplicar Ec. 8.7 con efecto soga despreciado (por indicación expresa del enunciado); (4) verificar F_v,Rd≥fuerza de diseño. ρ_k de GL24h y D18 ya verificados en `TABLAS.md`.
+N_Ed = R_C = (w_C0−0.5)/(f_C+1/k_C) = (4.586−0.5)/(7.643×10⁻⁵+1.096×10⁻⁵) = 4.086/8.740×10⁻⁵ = **46.75 kN** (vertical, comprime el pilar; **paralela a la fibra del pilar**, perpendicular a la fibra de la viga).
+
+**4) Componente horizontal transmitida por el perno (flexión propia del pilar bajo el viento, biapoyado C-D, mismo esquema que la Parte b):**
+
+H_C = q_v,d·L_pilar/2 = 12×2.5/2 = **15.00 kN** (reacción de apoyo del pilar biapoyado bajo carga uniforme; **paralela a la fibra de la viga**, perpendicular a la fibra del pilar — el viento empuja el pilar en el plano de la estructura, misma dirección horizontal que el eje A-B de la viga).
+
+**5) Fuerza resultante sobre el perno y ángulo respecto a la fibra de cada pieza:**
+
+F_Ed = √(N_Ed²+H_C²) = √(46.75²+15.00²) = **49.10 kN**
+
+Ángulo de la resultante respecto a la horizontal (fibra de la viga): θ = atan(N_Ed/H_C) = atan(46.75/15.00) = **72.21°**
+
+- **α_viga = 72.21°** (ángulo entre F_Ed y la fibra de la viga —horizontal—; pieza central, t₂=120 mm, GL24h).
+- **α_pilar = 90°−72.21° = 17.79°** (ángulo entre F_Ed y la fibra de cada cordón del pilar —vertical—, pues la fibra de la viga y la del pilar son perpendiculares entre sí; piezas laterales, t₁=60 mm cada una, D18).
+
+**6) Resistencia al aplastamiento de cada pieza, a su ángulo real (Ec. 8.31-8.33, S09E02 p.5, imagen verificada — ver Nota más abajo):**
+
+f_h,0,k = 0.082·(1−0.01·d)·ρ_k (Ec. 8.32), con d=16 mm:
+
+- Viga GL24h: ρ_k=385 kg/m³ (**verificado en `TABLAS.md`**, EN 14080) → f_h,0,k,viga = 0.082×0.84×385 = **26.52 N/mm²**.
+- Cordón D18: ρ_k=475 kg/m³ (**verificado en `TABLAS.md`**, EN 338) → f_h,0,k,pilar = 0.082×0.84×475 = **32.72 N/mm²**.
+
+k_90 (Ec. 8.33): **1.35+0.015d=1.59** para la viga (MLE de conífera, misma familia que "coníferas" — no es LVL/microlaminada); **0.90+0.015d=1.14** para el cordón (frondosa).
+
+f_h,α,k = f_h,0,k/(k_90·sen²α+cos²α) (Ec. 8.31):
+
+- **f_h,2,k (viga, α=72.21°)** = 26.52/(1.59×sen²72.21°+cos²72.21°) = 26.52/1.535 = **17.28 N/mm²**.
+- **f_h,1,k (cordón, α=17.79°)** = 32.72/(1.14×sen²17.79°+cos²17.79°) = 32.72/1.013 = **32.30 N/mm²** (poco reducido respecto a f_h,0,k, coherente con que la resultante es casi paralela a la fibra del pilar).
+
+β = f_h,2,k/f_h,1,k = 17.28/32.30 = **0.535**
+
+**7) Momento de plastificación del perno (Ec. 8.30):**
+
+M_y,Rk = 0.3·f_u,k·d^2.6 = 0.3×800×16^2.6 = **324 282 N·mm**
+
+**8) Modos de falla — doble cortadura madera-madera-madera (Ec. 8.7, S09E02 p.20), sin el término +F_ax,Rk/4 (efecto soga despreciado por enunciado), con t₁=60 mm, t₂=120 mm, d=16 mm:**
+
+- **Modo (g)** — aplastamiento puro de los cordones: F_v,Rk = f_h,1,k·t₁·d = 32.30×60×16 = **31 004 N**.
+- **Modo (h)** — aplastamiento puro de la viga: F_v,Rk = 0.5·f_h,2,k·t₂·d = 0.5×17.28×120×16 = **16 586 N**.
+- **Modo (j)** — una rótula plástica: F_v,Rk = 1.05·[f_h,1,k·t₁·d/(2+β)]·[√(2β(1+β)+4β(2+β)·M_y,Rk/(f_h,1,k·d·t₁²)) − β] = 1.05×(31 004/2.535)×(√2.588−0.535) = 1.05×12 232×1.074 = **13 789 N**.
+- **Modo (k)** — dos rótulas plásticas: F_v,Rk = 1.15·√(2β/(1+β))·√(2·M_y,Rk·f_h,1,k·d) = 1.15×√0.697×√(332 129 000) = 1.15×0.835×18 224 = **17 577 N**.
+
+**Gobierna el modo (j)** (una rótula plástica, el más restrictivo): **F_v,Rk = 13 789 N = 13.79 kN** (por plano de cortadura).
+
+**9) Resistencia de diseño (S09E02 p.5; k_mod de la acción de menor duración presente en esta combinación —el viento, corta duración—, igual para madera aserrada y MLE en CS1, **verificado en `TABLAS.md`**: k_mod=0.90; γ_M=1.3, uniones, **verificado en `TABLAS.md`**):**
+
+F_v,Rd (por plano) = k_mod·F_v,Rk/γ_M = 0.90×13 789/1.3 = **9546 N**
+
+F_v,Rd (por perno, doble cortadura → 2 planos de cortadura) = 2×9546 = **19 092 N = 19.09 kN**
+
+**Coeficiente de verificación:**
+
+**η = F_Ed/F_v,Rd = 49.10/19.09 = 2.57 (257%) — NO CUMPLE**
+
+El perno único de 16 mm resulta **muy insuficiente** frente a la fuerza resultante que le transmite esta combinación (excede su capacidad en un 157%): la componente vertical N_Ed≈46.75 kN, transmitida casi íntegramente por el modo de falla más desfavorable de los cordones del pilar (una rótula plástica, F_v,Rk=13.79 kN/plano), domina el resultado. Esto contrasta con el margen ajustado pero suficiente de las Partes a (48%) y b (98.8%): a diferencia de la viga y el pilar (dimensionados con secciones robustas), el perno de la unión —con un único medio de fijación— queda muy subdimensionado para el axil que la propia rigidez del pilar le exige transmitir en esta combinación. Un diseño real requeriría más de un perno (o un diámetro mayor) en esta unión.
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (p.20, combinación persistente/transitoria minimizando el efecto de la permanente, γ_G,inf=0.8); S09E02 - Cálculo de uniones tipo clavija (p.5 imagen verificada Ec. 8.31/8.32/8.33 f_h,α,k con k_90 por familia de madera; p.6 Ec. 8.30 M_y,Rk; p.19-20 Ec. 8.7 modos g/h/j/k doble cortadura madera-madera-madera); `TABLAS.md` (ρ_k GL24h y D18; k_mod corta duración CS1; γ_M uniones); Parte a de esta misma resolución (rigidez del resorte axial k_C, flexibilidad f_C de la viga en C, reutilizadas); Preguntas 3-4 de esta misma resolución (parámetros de Johansen, modos de falla, efecto soga).
+
+*(Parte c completa. Examen resuelto en su totalidad: 4/4 preguntas teóricas + Parte a + Parte b + Parte c.)*
 
 ---
 
@@ -403,3 +465,5 @@ Cuál de (g) o (h) gobierna depende de β=f_h,2,k/f_h,1,k y de la relación t₂
 **Referencias:** S09E02 - Cálculo de uniones tipo clavija (p.19 esquemas de los 4 modos de falla en doble cortadura g/h/j/k; p.20 Ec. 8.7 con el término F_ax,Rk/4 presente solo en j y k); Pregunta 3 de esta misma resolución (parámetros y definición del efecto soga).
 
 ---
+
+**ESTADO: COMPLETO**

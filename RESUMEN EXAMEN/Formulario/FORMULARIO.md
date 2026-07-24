@@ -167,7 +167,9 @@ A_ef = b_ef·h_ef ; W_ef = b_ef·h_ef²/6 (flexión respecto al eje fuerte)
 
 f_h,0,k = 0.082·(1−0.01·d)·ρ_k [N/mm², con ρ_k en kg/m³, d en mm] — resistencia al aplastamiento **paralelo** a la fibra.
 
-Para un ángulo α entre la carga y la fibra (Ec. 8.31): f_h,α,k = f_h,0,k / (k_90·sen²α + cos²α), con k_90 = 1.35+0.015d (coníferas), 1.30+0.015d (LVL), 0.90+0.015d (frondosas) (Ec. 8.33).
+Para un ángulo α entre la carga y la fibra (Ec. 8.31): f_h,α,k = f_h,0,k / (k_90·sen²α + cos²α), con k_90 = 1.35+0.015d (coníferas), 1.30+0.015d (LVL), 0.90+0.015d (frondosas) (Ec. 8.33) — verificado por imagen (S09E02 p.5).
+
+**Conector entre piezas de fibras perpendiculares, cargado por una fuerza resultante (p.ej. unión viga-pilar con axil + reacción de flexión, examen 2025-02 Parte c):** se calcula la resultante F_Ed=√(F₁²+F₂²) y su ángulo θ respecto a una dirección de referencia; como las fibras de ambas piezas son perpendiculares entre sí, los ángulos de la resultante respecto a cada una son complementarios (α_pieza1+α_pieza2=90°) — se aplica Ec. 8.31 a **cada** pieza con su propio ángulo y su propio k_90 (según su familia de madera), y se verifica la unión frente a F_Ed (la resultante, no las componentes por separado). Ver `RESUMEN_TEORICO.md` §11 y el desarrollo numérico en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte c.
 
 ### 2. Momento de plastificación característico del perno (Ec. 8.30)
 
