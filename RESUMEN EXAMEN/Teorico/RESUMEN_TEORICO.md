@@ -28,6 +28,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Vigas hiperestáticas con apoyo elástico (puntal/pilar como resorte axial) — método de las fuerzas | 1 | 2025-02 (Parte a) |
 | Pilares compuestos (2/3/4 cordones con separadores/presillas) — esbeltez efectiva, Anexo F EC5 | 1 | 2025-02 (Parte b) |
 | Madera laminada encolada: definición y comparación con madera aserrada (ventajas/desventajas) | 1 | 2024-12 (P1) |
+| Requisitos de la madera aserrada para fabricar MLE (CH, espesor de lámina, tensión de curvado) | 1 | 2024-12 (P2) |
 
 ---
 
@@ -621,5 +622,36 @@ La MLE (*glued laminated timber*, GLULAM) es una pieza de sección rectangular f
 La MLE, al tener una fabricación más controlada, presenta menor desviación de la rectitud ideal que la madera aserrada — el factor de imperfección e usado en el cálculo de k_c (pandeo) es **e=1/1000 para MLE frente a e=1/400 para madera aserrada** (ver tema de inestabilidad en pilares, y S07E04/S07E05), lo que se traduce en mayor capacidad de pandeo a igual esbeltez — otra ventaja mecánica derivada de su proceso de fabricación más homogéneo.
 
 **Formulario asociado:** no requiere fórmulas propias (pregunta puramente conceptual); ver `TABLAS.md` para las clases resistentes GLxxh (EN 14080).
+
+---
+
+## 23. Requisitos de la madera aserrada para fabricar MLE (CH, espesor de lámina, tensión de curvado)
+
+**Referencias:** S03E03 - Madera laminada encolada 1 (p.20-23 proceso de fabricación y contenido de humedad; p.22 Tabla I.2 EN 14080:2013 Anexo I; p.36-37 fórmula de curvado).
+
+### Concepto
+Las láminas de madera aserrada que ingresan a la fabricación de MLE deben cumplir requisitos de contenido de humedad (CH) y clasificación estructural (fijos, EN 14080/EN 14081), más dos requisitos **variables** según la aplicación concreta: el espesor máximo de lámina (según la clase de servicio de la estructura terminada) y, si el elemento tiene directriz curva, un límite adicional de espesor derivado de la tensión de flexión que el propio curvado induce en la lámina.
+
+### Requisitos generales (EN 14080)
+- **Contenido de humedad (CH):** madera no tratada 6-15%; madera tratada (impregnada) 11-18% — **varía según la impregnación**. Diferencia de CH entre 2 láminas adyacentes <5% (fijo, para evitar tensiones internas higroscópicas en la línea de cola tras el encolado).
+- **Clasificación estructural** (EN 14081-2, visual o mecánica —ensayo de flexión continua con rodillos de carga y medición de deflexión—): asigna una clase resistente a cada lámina, necesaria para definir calidades homogéneas (GLxxh) o combinadas (GLxxc, láminas de mayor calidad en las posiciones más solicitadas).
+- **Aptitud para unión dentada y encolado:** superficie cepillada, geometría apta para el mecanizado del *finger joint*.
+
+### Espesor máximo de lámina — varía según la clase de servicio (Tabla I.2, EN 14080:2013 Anexo I)
+
+| | CS 1 o 2 | CS 3 |
+|---|---|---|
+| MLE | 6≤t≤45 mm | 6≤t≤35 mm |
+| Madera maciza encolada | 45<t≤85 mm | — |
+
+En CS3 (mayor humedad de servicio esperada) se exige lámina más delgada — reduce el riesgo de tensiones internas y delaminación bajo gradientes de humedad más severos.
+
+### Tensión de curvado — varía si el elemento tiene directriz curva
+
+σ = E·t/(2·r) (E=módulo de elasticidad de la lámina, t=espesor, r=radio de curvatura) — tensión de flexión inducida por el propio curvado, **antes** de cualquier carga en servicio, que no debe superar f_m,k. A menor radio de curvatura, menor debe ser el espesor de lámina admisible para no exceder f_m,k solo con la tensión de fabricación (ejemplo verificado del teórico: D24, r=6600mm, t=33mm → σ=25 N/mm²>f_m,k=24 N/mm², **excede**). Este requisito **no existe** para piezas de directriz recta.
+
+Ver desarrollo completo (con la tabla resumen de qué requisito varía según qué condición) en `resueltos/Examen 2024-12/RESOLUCION.md`, Pregunta 2.
+
+**Formulario asociado:** no requiere entrada propia en `FORMULARIO.md` (fórmula de verificación de proceso de fabricación, no de cálculo estructural en servicio); ver `TABLAS.md` si se agregan valores numéricos de referencia.
 
 ---

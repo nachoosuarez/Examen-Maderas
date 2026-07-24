@@ -86,3 +86,59 @@ La MLE es una pieza estructural de **sección rectangular** (dimensiones b×h en
 **Referencias:** S03E03 - Madera laminada encolada 1 (p.3 definición e imagen de la sección b×h con láminas de espesor e; p.4 tabla comparativa madera aserrada vs. MLE, ventajas e inconvenientes de cada una, imagen verificada); S03E04 - Madera laminada encolada 2 (fabricación, uniones dentadas, clases resistentes homogéneas/combinadas, mencionado como contexto de por qué la MLE logra grandes longitudes y definición de calidades).
 
 ---
+
+### Pregunta 2 (7 puntos)
+
+**Enunciado:** "¿Qué requisitos debe cumplir la madera aserrada para ser utilizada en la fabricación de madera laminada encolada? ¿Alguno de estos requisitos varía según la impregnación de la madera, la clase de servicio de la estructura, o si el elemento a fabricar tiene una directriz curva?"
+
+**Concepto:** las láminas de madera aserrada que ingresan al proceso de fabricación de MLE (S03E03 p.20-23, 36-37: 1. secado al aire, 2. secado en cámara, 3. clasificación estructural, 4. empalme por unión dentada, 5. cepillado, 6. encolado, 7. prensado —y curvado, si corresponde, antes del prensado—) deben cumplir requisitos de **contenido de humedad**, **clasificación estructural** y, cuando aplica, límites de **espesor** y de **tensión admisible en el curvado** — de estos, tres varían exactamente según los tres supuestos que pregunta el enunciado (impregnación, clase de servicio, directriz curva).
+
+**Desarrollo:**
+
+**1) Requisitos generales (aplican siempre, EN 14080, S03E03 p.20-23):**
+
+- **Secado controlado** (al aire y luego en cámara) hasta un **contenido de humedad (CH)** dentro de los rangos normativos (ver punto 2 — varía según impregnación).
+- **Diferencia de CH entre 2 láminas adyacentes < 5%**: independientemente del rango absoluto, dos láminas contiguas no pueden encolarse con una diferencia de humedad mayor a 5 puntos porcentuales — de lo contrario, al secarse/hincharse de forma distintas tras el encolado, se generan tensiones internas de origen higroscópico en la línea de cola que pueden provocar delaminación (ver Pregunta 3).
+- **Clasificación estructural** (visual o mecánica, EN 14081-2 — el esquema del teórico muestra el método mecánico por flexión continua con rodillos de carga, *load roller*, y medición de la deflexión): cada lámina debe clasificarse en una clase resistente antes de incorporarse a la pieza, para poder definir calidades (láminas de mayor calidad en las posiciones más solicitadas de la sección, S03E04) y garantizar la clase resistente característica de la MLE resultante (GLxxh/GLxxc).
+- **Aptitud para el empalme por unión dentada** (*finger joint*) y el encolado: la madera debe admitir el mecanizado de la unión dentada en sus extremos y presentar una superficie apta para la adherencia del adhesivo estructural (cepillado previo de las caras a encolar).
+
+**2) ¿Varía según la impregnación de la madera? SÍ — contenido de humedad admisible (EN 14080, S03E03 p.21, imagen verificada):**
+
+- **Madera no tratada (sin impregnar):** CH entre **6% y 15%**.
+- **Madera tratada (impregnada):** CH entre **11% y 18%** — rango más alto y más estrecho, porque el proceso de impregnación (tratamiento protector, S05E04) introduce humedad adicional en la madera que no conviene secar por debajo de cierto umbral (para no comprometer la penetración/retención del producto ya aplicado) antes de encolar.
+- (Se mantiene en ambos casos la exigencia de diferencia <5% entre láminas adyacentes.)
+
+**3) ¿Varía según la clase de servicio de la estructura? SÍ — espesor máximo de lámina (EN 14080:2013, Anexo I, Tabla I.2, S03E03 p.22, imagen verificada):**
+
+| | CS 1 o 2 | CS 3 |
+|---|---|---|
+| Madera laminada encolada | 6≤t≤45 mm | 6≤t≤35 mm¹ |
+| Madera maciza encolada | 45<t≤85 mm | — |
+
+¹Para MLE que no vaya a integrar madera laminada encolada en bloque y que tenga sección ≤60 000 mm², este valor puede aumentarse por acuerdo cliente-fabricante.
+
+En **CS3** (mayor humedad de servicio esperada, mayor riesgo de tensiones internas por gradientes de humedad en piezas gruesas) se exige un espesor de lámina **menor** (máx. 35 mm) que en CS1/CS2 (máx. 45 mm) — láminas más delgadas secan y equilibran su humedad de forma más uniforme y rápida, reduciendo el riesgo de tensiones internas y delaminación en el ambiente más exigente.
+
+**4) ¿Varía según si el elemento tiene directriz curva? SÍ — limitación de espesor por la tensión de curvado (S03E03 p.36-37, imagen y fórmula verificadas):**
+
+Al curvar una lámina a un radio r, se induce en ella una tensión de flexión adicional (antes de que la pieza reciba ninguna carga en servicio):
+
+σ = E·t/(2·r)
+
+con E=módulo de elasticidad longitudinal de la lámina, t=espesor de la lámina, r=radio de curvatura. Esta tensión de curvado **se resta de la capacidad disponible** para las cargas de servicio, y **no debe superar f_m,k** (ejemplo del teórico: lámina D24, f_m,k=24 N/mm², E_0,mean=10 000 N/mm², r=6600mm, t=33mm → σ=25 N/mm²>f_m,k=24 N/mm², **caso que NO cumple** — el espesor de 33mm es excesivo para ese radio y esa clase resistente). En consecuencia, **cuanto menor el radio de curvatura del elemento, menor debe ser el espesor de lámina admisible** (a igual clase resistente/E) para no exceder f_m,k solo con la tensión de fabricación — un requisito que **no existe** para elementos de directriz recta (t solo limitado por la Tabla I.2 del punto 3).
+
+**Tabla resumen — requisito y qué lo hace variar:**
+
+| Requisito | Valor/condición | Varía según... |
+|---|---|---|
+| Contenido de humedad (CH) | 6-15% (no tratada) / 11-18% (tratada) | **Impregnación** |
+| Diferencia de CH entre láminas adyacentes | <5% | (fijo, no varía) |
+| Espesor máximo de lámina | 45mm (CS1/2) / 35mm (CS3) | **Clase de servicio** |
+| Tensión de curvado admisible | σ=E·t/(2r)≤f_m,k → limita t según r | **Directriz curva** (no aplica a piezas rectas) |
+| Clasificación estructural | EN 14081 (visual o mecánica) | (fijo, no varía) |
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S03E03 - Madera laminada encolada 1 (p.20-23 esquema del proceso: secado, contenido de humedad EN 14080, clasificación estructural EN 14081-2; p.22 Tabla I.2 EN 14080:2013 Anexo I, espesor de lámina según clase de servicio, imagen verificada; p.36-37 fabricación —unión dentada, cepillado, encolado, prensado— y fórmula de tensión de curvado σ=Et/2r con ejemplo numérico, imagen verificada); S05E04 - Tratamientos protectores (impregnación, contexto de por qué la madera tratada retiene más humedad).
+
+---
