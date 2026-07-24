@@ -142,3 +142,63 @@ con E=módulo de elasticidad longitudinal de la lámina, t=espesor de la lámina
 **Referencias:** S03E03 - Madera laminada encolada 1 (p.20-23 esquema del proceso: secado, contenido de humedad EN 14080, clasificación estructural EN 14081-2; p.22 Tabla I.2 EN 14080:2013 Anexo I, espesor de lámina según clase de servicio, imagen verificada; p.36-37 fabricación —unión dentada, cepillado, encolado, prensado— y fórmula de tensión de curvado σ=Et/2r con ejemplo numérico, imagen verificada); S05E04 - Tratamientos protectores (impregnación, contexto de por qué la madera tratada retiene más humedad).
 
 ---
+
+### Pregunta 3 (9 puntos)
+
+**Enunciado:** "¿En qué consiste el ensayo de delaminación y con qué objetivo se realiza? ¿Cuándo debe realizarse este ensayo según la normativa tratada en el curso?"
+
+**Concepto:** el ensayo de delaminación (EN 14080, Anexo C) es uno de los **ensayos iniciales tipo (EIT)** exigidos para la resistencia en los planos de encolado de la MLE — su objetivo es verificar, de forma acelerada, que la línea de cola (el adhesivo entre láminas) es lo bastante durable como para resistir, sin separarse, los gradientes de humedad que la pieza experimentará en servicio a lo largo de su vida útil; y se exige, como todo EIT, siempre que se inicie o modifique sustancialmente un producto/proceso de fabricación de MLE — no es un control de cada pieza fabricada, sino una calificación del producto/proceso.
+
+**Desarrollo:**
+
+**1) ¿En qué consiste? — Fundamento del ensayo (S03E04 p.14-15, Anexo C.1, imagen verificada):**
+
+El ensayo de delaminación (EN 14080, Anexo C, "Método de ensayo de delaminación") es, junto con el ensayo de esfuerzo cortante en línea de cola, una de las dos alternativas para evaluar la **resistencia en los planos de encolado** dentro de los Ensayos Iniciales Tipo (EIT) — **se realiza únicamente uno de los dos**, no ambos.
+
+**Fundamento (C.1):** "el principio es originar tensiones internas en la madera mediante un gradiente de humedad. Este dará lugar a tensiones de tracción perpendiculares a los planos de encolado entre las láminas [...]. Los encolados defectuosos sufrirán delaminaciones en los planos de encolado." Es decir: el ensayo no aplica una carga mecánica externa a la probeta, sino que **fuerza artificialmente** (mediante ciclos de humectación y secado en autoclave) el mismo tipo de tensión perpendicular a la línea de cola que, en servicio, generarían los cambios de humedad ambiente a lo largo de los años — de forma acelerada, en horas, en vez de años.
+
+**2) Procedimiento (C.2-C.4, S03E04 p.16-18, imágenes verificadas):**
+
+- **Equipo:** un autoclave capaz de vacío (≤85 kPa) y presión (≥600 kPa), y una cámara de secado con circulación forzada de aire (2-3 m/s).
+- **Tres métodos alternativos (A, B o C), cada uno con condiciones de secado distintas (Tabla C.1):**
+
+| | Vacío | Presión | Secado |
+|---|---|---|---|
+| Método A (2 ciclos) | 70-85 kPa, 5 min | 500-600 kPa, 1 h | 60-70°C, 21-22 h |
+| Método B (1 ciclo) | 70-85 kPa, 30 min | 500-600 kPa, 2 h | 65-75°C, 10-15 h |
+| Método C (2 ciclos) | 70-85 kPa, 30 min | 500-600 kPa, 2 h | 25-30°C, 90 h |
+
+Cada probeta (sección de la pieza de MLE) se somete a los ciclos de vacío-presión (sumergida en agua, forzando la penetración de agua en las fendas y planos de encolado) seguidos del secado a la temperatura y duración indicadas — el ciclo completo se repite (1, 2 o 3 veces según el método y la exigencia).
+
+**3) Medición y criterio de aceptación (C.5, Tabla 9, S03E04 p.19-20, imágenes verificadas):**
+
+Tras los ciclos, se mide la longitud de línea de cola efectivamente separada (delaminada) en las caras de testa de cada probeta, y se calculan:
+
+- **Delaminación total:** Delam_tot = l_tot,delam/l_tot,plano encolado (%) — proporción del total de planos de encolado de la probeta que delaminó.
+- **Delaminación máxima:** Delam_máx = 100·l_máx,delam/(2·l_plano encolado) (%) — la peor línea de cola individual de la probeta.
+
+**Valores máximos admisibles (Tabla 9, EN 14080):**
+
+| Método | 1 ciclo | 2 ciclos | 3 ciclos |
+|---|---|---|---|
+| A | — | 5% | 10% |
+| B | 4% | 8% | — |
+| C | 10% | — | — |
+
+Y, para **todos** los métodos: la delaminación de una línea de cola individual debe ser **≤30%**. El teórico señala explícitamente que el **Método A (2-3 ciclos) y el Método B (1-2 ciclos)** — condiciones de secado más agresivas (mayor temperatura, menor humedad relativa del aire) — son los exigidos para **Clase de Servicio 3** (mayor exposición a humedad en servicio, mayor severidad exigida al ensayo), mientras que el Método C (secado suave, 25-30°C) corresponde a las exigencias de clases de servicio menos severas.
+
+**4) ¿Cuándo debe realizarse? (S03E04 p.11, Tabla 15 EN 14080, imagen verificada):**
+
+El ensayo de delaminación (como cualquier EIT) **no se repite para cada pieza fabricada**: es **obligatorio realizar un Ensayo Inicial Tipo (EIT) siempre que**:
+- se inicie la fabricación de un **nuevo producto**, o
+- se **modifique uno existente**, o
+- se modifique el **método de fabricación**, o
+- se produzcan **cambios de diseño** de los productos, de las materias primas, etc.
+
+El informe resultante del EIT debe ser **conservado por el fabricante durante 10 años** y suministrado al comprador siempre que este lo requiera. Es decir: el ensayo de delaminación califica un **producto/proceso** de fabricación (una combinación dada de especie, adhesivo, geometría de lámina y método), no una pieza individual — una vez calificado, el control de cada lote de producción se hace mediante otros ensayos de control de producción en fábrica (FPC), no repitiendo el EIT completo, salvo que cambie alguno de los factores listados arriba.
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S03E04 - Madera laminada encolada 2 (p.11 Tabla 15 EN 14080 "Ensayo de tipo inicial de los productos laminados encolados" y exigencias de cuándo realizar el EIT, imagen verificada; p.14 listado de EIT —resistencia en planos de encolado, delaminación o cortante, solo uno de los dos—; p.15 Anexo C.1 fundamento del ensayo, imagen verificada; p.16-18 Anexo C.2-C.4 equipos y métodos A/B/C, tabla C.1, imágenes verificadas; p.19 Anexo C.5.2/C.5.3 fórmulas Delam_tot/Delam_máx, imagen verificada; p.20 Tabla 9 valores máximos de delaminación por método/ciclos y asociación con CS3, imagen verificada).
+
+---

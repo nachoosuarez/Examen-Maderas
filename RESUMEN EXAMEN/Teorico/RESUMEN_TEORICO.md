@@ -29,6 +29,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Pilares compuestos (2/3/4 cordones con separadores/presillas) — esbeltez efectiva, Anexo F EC5 | 1 | 2025-02 (Parte b) |
 | Madera laminada encolada: definición y comparación con madera aserrada (ventajas/desventajas) | 1 | 2024-12 (P1) |
 | Requisitos de la madera aserrada para fabricar MLE (CH, espesor de lámina, tensión de curvado) | 1 | 2024-12 (P2) |
+| Ensayo de delaminación (Ensayo Inicial Tipo, EN 14080 Anexo C) | 1 | 2024-12 (P3) |
 
 ---
 
@@ -653,5 +654,32 @@ En CS3 (mayor humedad de servicio esperada) se exige lámina más delgada — re
 Ver desarrollo completo (con la tabla resumen de qué requisito varía según qué condición) en `resueltos/Examen 2024-12/RESOLUCION.md`, Pregunta 2.
 
 **Formulario asociado:** no requiere entrada propia en `FORMULARIO.md` (fórmula de verificación de proceso de fabricación, no de cálculo estructural en servicio); ver `TABLAS.md` si se agregan valores numéricos de referencia.
+
+---
+
+## 24. Ensayo de delaminación (Ensayo Inicial Tipo, EN 14080 Anexo C)
+
+**Referencias:** S03E04 - Madera laminada encolada 2 (p.11 Tabla 15 EN 14080; p.14-20 Anexo C).
+
+### Concepto
+El ensayo de delaminación es una de las dos alternativas (junto con el ensayo de esfuerzo cortante en línea de cola — se hace solo una de las dos) para evaluar la **resistencia en los planos de encolado** dentro de los **Ensayos Iniciales Tipo (EIT)** exigidos por EN 14080 para la MLE. Su fundamento (C.1): originar tensiones internas de tracción perpendiculares a los planos de encolado **mediante un gradiente de humedad** (ciclos de vacío/presión en agua + secado), simulando de forma acelerada el efecto que los cambios de humedad ambiente producirían en servicio a lo largo de años — un encolado defectuoso delamina bajo ese gradiente forzado.
+
+### Procedimiento
+Autoclave (vacío ≤85kPa, presión ≥600kPa) + cámara de secado (aire forzado 2-3 m/s). Tres métodos con distinta severidad:
+
+| | Vacío | Presión | Secado | Ciclos exigidos |
+|---|---|---|---|---|
+| A | 70-85kPa, 5min | 500-600kPa, 1h | 60-70°C, 21-22h | 2 (≤5%) o 3 (≤10%) |
+| B | 70-85kPa, 30min | 500-600kPa, 2h | 65-75°C, 10-15h | 1 (≤4%) o 2 (≤8%) |
+| C | 70-85kPa, 30min | 500-600kPa, 2h | 25-30°C, 90h | 1 (≤10%) |
+
+Se mide Delam_tot=l_tot,delam/l_tot,plano encolado (%) y Delam_máx=100·l_máx,delam/(2·l_plano encolado) (%); además, la delaminación de **cualquier línea de cola individual** debe ser ≤30% en todos los métodos. Los métodos A (2-3 ciclos) y B (1-2 ciclos) — más agresivos (mayor temperatura/menor humedad relativa en el secado) — corresponden a la exigencia de **Clase de Servicio 3**; el método C (secado suave) a exigencias menos severas.
+
+### ¿Cuándo debe realizarse? (Tabla 15 EN 14080, S03E04 p.11)
+Es un **EIT**: se exige siempre que se inicie la fabricación de un **nuevo producto**, se **modifique uno existente**, se modifique el **método de fabricación**, o cambien el **diseño/materias primas** — no se repite por cada pieza fabricada (eso lo cubre el control de producción en fábrica). El informe del EIT debe conservarse 10 años y entregarse al comprador si lo solicita.
+
+Ver desarrollo completo en `resueltos/Examen 2024-12/RESOLUCION.md`, Pregunta 3.
+
+**Formulario asociado:** no requiere entrada en `FORMULARIO.md` (ensayo de calificación de producto, no cálculo estructural en servicio).
 
 ---
