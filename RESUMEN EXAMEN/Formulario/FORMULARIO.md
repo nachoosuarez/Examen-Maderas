@@ -485,3 +485,34 @@ con m₁=masa de la muestra húmeda (recién extraída) y m₀=masa de la muestr
 **Método eléctrico (xilohigrómetro):** medición no destructiva y rápida de un parámetro eléctrico (resistencia) correlacionado con el CH. **Válido solo para CH<30%** (por debajo del punto de saturación de las fibras, PSF).
 
 **Cuándo/por qué controlar el CH:** la resistencia y rigidez de la madera son muy sensibles al CH por debajo del PSF≈30% (relevante para clase de servicio y k_mod); los ensayos normalizados de caracterización se realizan a 20±2°C y 65±5% HR (H.E.H.≈12% en coníferas). La densidad se referencia siempre a CH=12% (S02E02 p.36).
+
+## Arriostramientos — estabilidad, rigidez y resistencia mínima (Eurocódigo 5)
+
+**Referencia:** S07E03 - Arriostramientos (p.5, 8, 10, 12, 27-38).
+
+**Cuándo aplica:** siempre que la estabilidad lateral de un entramado de madera (pórticos, columnas, cubiertas) se confíe a diagonales/tensores en vez de a nudos rígidos (lo habitual en madera, ya que los nudos rígidos son difíciles de lograr — S07E03 p.8) — típicamente arriostramiento en cruz de San Andrés (tensores de acero, solo tracción).
+
+**1) Estabilidad tridimensional — nº mínimo de planos verticales arriostrados (no concurrentes ni paralelos entre sí):**
+- Con diafragma rígido de piso/cubierta: **≥3**.
+- Sin diafragma: **≥4** (no recomendable).
+- Si la cubierta es una grilla de R×C celdas de vigas articuladas (sin panel/tablero rígido), no es diafragma por sí sola: arriostrar como mínimo **R+C−1 celdas** (una fila completa + una celda en cada fila restante, compartiendo columna) para lograrlo antes de aplicar la regla de los 3 planos verticales.
+
+**2) Rigidez mínima que debe aportar el arriostramiento a una pieza comprimida:**
+
+C = k_s·N_d/a
+
+k_s = 2(1+cos(π/m)) — rango 1 (m=1) a 4 (m→∞); N_d = axil de cálculo medio de compresión en la pieza; a = distancia entre apoyos elásticos.
+
+**3) Resistencia mínima (fuerza estabilizadora F_d) que debe poder resistir el arriostramiento:**
+
+F_d = N_d/k_f,1 (madera maciza) ; F_d = N_d/k_f,2 (MLE o LVL) — con k_f,2 > k_f,1 (MLE más homogénea, menor imperfección de partida ⇒ exige menor F_d).
+
+**4) Acumulación cuando un mismo arriostramiento estabiliza varias piezas:**
+
+F_d = F_d1 + F_d2 + F_d3 + ... (piezas discretas) ; o q_d = k_l·(n·N_d)/(k_f,3·l), n=3, k_l=mín(1; 15/l) (cordón continuo de vigas/cerchas).
+
+**5) Dimensionado del diámetro del tensor de acero** (comprobación a tracción simple, Eurocódigo 3 — no EC5, porque el tensor es de acero):
+
+N_Ed ≤ N_t,Rd = A·f_y,k/γ_M0 ⟹ **d_req = √(4·N_Ed·γ_M0/(π·f_y,k))**, redondeado al diámetro comercial superior.
+
+Ver rangos de k_s, k_f,1, k_f,2 en `TABLAS.md`. Ver aplicación completa en `resueltos/Examen 2024-12/RESOLUCION.md`, Preguntas 4 y 5.

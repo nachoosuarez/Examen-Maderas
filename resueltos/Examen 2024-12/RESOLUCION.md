@@ -37,7 +37,7 @@ Nota: en la figura, las cargas permanente+SCU y viento se dibujan todas actuando
 - **Parte b** (24 pts): con H=4.00 m, flexo-compresión con inestabilidad de la barra AB, combinación persistente (SCU principal, viento concomitante), punto crítico en el centro de AB.
 - **Parte c** (18 pts): con H=4.00 m (se entiende, aunque no se repite explícitamente — ver nota), cortante de AB, combinación accidental de incendio (viento principal, SCU concomitante), expuesta en ambas caras y ambos cantos, t=30 min.
 
-**Pendiente para próximas corridas:** Parte a (requiere método de las fuerzas/trabajo virtual en pórtico triarticulado con H variable — geometría, esfuerzos axil+flector en cada barra, e integración para el desplazamiento vertical en B), Parte b, Parte c, y Preguntas 4-5 (interpretación de la figura 3D de la página 1 — estructura reticulada de varios pórticos paralelos con apoyos, requiere proponer configuración de cruces de San Andrés).
+**Pendiente para próximas corridas:** Parte a (requiere método de las fuerzas/trabajo virtual en pórtico triarticulado con H variable — geometría, esfuerzos axil+flector en cada barra, e integración para el desplazamiento vertical en B), Parte b, Parte c. (Preguntas 1-5 de la parte teórica completas.)
 
 ---
 
@@ -200,5 +200,84 @@ El informe resultante del EIT debe ser **conservado por el fabricante durante 10
 **Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
 
 **Referencias:** S03E04 - Madera laminada encolada 2 (p.11 Tabla 15 EN 14080 "Ensayo de tipo inicial de los productos laminados encolados" y exigencias de cuándo realizar el EIT, imagen verificada; p.14 listado de EIT —resistencia en planos de encolado, delaminación o cortante, solo uno de los dos—; p.15 Anexo C.1 fundamento del ensayo, imagen verificada; p.16-18 Anexo C.2-C.4 equipos y métodos A/B/C, tabla C.1, imágenes verificadas; p.19 Anexo C.5.2/C.5.3 fórmulas Delam_tot/Delam_máx, imagen verificada; p.20 Tabla 9 valores máximos de delaminación por método/ciclos y asociación con CS3, imagen verificada).
+
+---
+
+### Pregunta 4 (12 puntos)
+
+**Enunciado:** "Asumiendo que la estabilidad de la estructura se garantiza mediante tensores metálicos en forma de cruces de San Andrés, represente una configuración estable con la mínima cantidad de tensores. Fundamente la respuesta." (se refiere a la estructura de la figura de la página 1: extraída y verificada con Python/PyMuPDF — ver nota de imagen al pie).
+
+**Concepto:** en madera, los nudos rígidos son difícis de lograr y no se recomiendan (S07E03 p.8) — por eso, la estabilidad de un entramado de piezas principales (columnas y vigas) frente a esfuerzos horizontales se confía a **arriostramientos diagonales** (cruces de San Andrés, que trabajan solo a tracción — S07E03 p.10), no a la rigidez de los nudos ni de las piezas por flexión. La figura muestra una planta reticulada de **20 columnas** dispuestas en una grilla rectangular de **4×5 líneas** (es decir, **3×4 crujías** — 12 celdas rectangulares en planta), cada columna con base articulada, unidas por una grilla de vigas de MLE a nivel de cubierta; ningún nudo (ni base de columna, ni encuentro viga-columna, ni cruce de vigas) es rígido. Un entramado así, sin arriostrar, es un **mecanismo**: tanto la cubierta (grilla de vigas articuladas, que puede "acartonarse"/deformarse en paralelogramo en cada celda) como cada línea de columnas (que puede volcar como un conjunto de bielas articuladas) carecen de rigidez lateral propia. La cantidad mínima de tensores surge de imponer, con el menor número de diagonales, que **no quede ningún mecanismo posible** — ni de traslación horizontal en ninguna dirección, ni de rotación (torsión en planta), ni de "corte" (deformación en paralelogramo) de ninguna celda de la grilla de cubierta.
+
+**Desarrollo:**
+
+**1) Función de los tensores (S07E03 p.5):** los arriostramientos deben cumplir 3 funciones — (a) dar estabilidad a los pórticos frente a esfuerzos horizontales, (b) resistir y transmitir al suelo las acciones horizontales, y (c) fijar puntos de las piezas comprimidas para reducir luces de pandeo. La Pregunta 4 se concentra en (a) y (b): lograrlas con el **mínimo** de cruces.
+
+**2) Regla general de estabilidad tridimensional (S07E03 p.12, imagen verificada):**
+
+- (a) *Si existe un diafragma rígido de cubierta*: basta arriostrar **al menos 3 planos verticales, no concurrentes (para que no quede un eje de rotación libre) ni paralelos entre sí (para que no quede una dirección de traslación libre)** — el diafragma reparte cualquier fuerza horizontal, actúe donde actúe sobre la cubierta, a esos 3 puntos.
+- (b) *Si no existe diafragma*: se necesitan **al menos 4** planos verticales arriostrados — solución "no recomendable" según el propio teórico.
+
+**3) ¿Hay diafragma de cubierta en este caso? No, hay que construirlo:** a diferencia del caso típico de la diapositiva 12 (una nave de un solo tramo, donde se asume un diafragma ya existente — chapa o tablero clavado), acá la cubierta ES la propia grilla de vigas de MLE, sin ningún panel ni tablero mencionado en el enunciado. Una grilla de vigas articuladas de R×C celdas (acá R=3, C=4) **no es rígida en su plano**: cada celda no arriostrada puede deformarse en paralelogramo de forma independiente salvo que comparta lados con celdas ya arriostradas. Razonando la conectividad mínima (análogo a un árbol que conecta las 3 filas y las 4 columnas de la grilla en un único sistema rígido): se necesita arriostrar como mínimo **R+C−1 = 3+4−1 = 6 celdas** de cubierta, elegidas de forma que **cada una de las 3 filas y cada una de las 4 columnas de la grilla contenga al menos una celda arriostrada, y que el patrón sea conexo** (p.ej.: las 4 celdas de una fila completa + 2 celdas más, una en cada una de las otras 2 filas, compartiendo columna con la fila ya arriostrada — un patrón en "escalera" o en "L"). Con esas 6 celdas en cruz de San Andrés, la cubierta completa queda **cinemáticamente rígida** en su plano (diafragma logrado con el mínimo de diagonales).
+
+**4) Arriostramiento vertical (una vez logrado el diafragma):** con la cubierta ya rígida, se aplica directamente la regla (a) del punto 2: **3 crujías verticales arriostradas, no paralelas y no concurrentes**, alcanzan para estabilizar TODA la planta (independientemente de que tenga 20 columnas) — porque el diafragma reparte la carga horizontal, actúe donde actúe, a esos 3 puntos. Se eligen, por ejemplo: una crujía perimetral en la dirección corta (3 crujías posibles), otra crujía perimetral en la dirección larga (4 crujías posibles) en una esquina distinta, y una tercera crujía (en cualquier dirección) ubicada de modo que su plano vertical, extendido, no pase por la intersección de los dos primeros (para garantizar la no concurrencia) — p.ej.: esquinas opuestas de la planta más un tercer punto medio no alineado.
+
+**5) Configuración propuesta (mínima):**
+
+| Ubicación | Nº de crujías arriostradas | Función |
+|---|---|---|
+| Cubierta: 1 fila completa (4 celdas) + 1 celda en cada una de las otras 2 filas, compartiendo una misma columna de la grilla | 6 celdas | Diafragma rígido de cubierta (ítem 3) |
+| Fachada/interior, dirección corta, esquina 1 | 1 crujía | 1er plano vertical no concurrente/no paralelo |
+| Fachada/interior, dirección larga, esquina 2 (opuesta) | 1 crujía | 2do plano vertical |
+| Fachada/interior, dirección corta o larga, 3er punto no alineado con los 2 anteriores | 1 crujía | 3er plano vertical (evita concurrencia/paralelismo) |
+| **Total** | **9 crujías arriostradas = 9 cruces de San Andrés = 18 tensores individuales** (cada cruz son 2 diagonales) | Estabilidad 3D completa con el mínimo de tensores |
+
+Nótese que de las 20 columnas y 12 celdas de cubierta disponibles, **solo 9 de las 32 crujías totales (12 de cubierta + 20 de fachada/interior, contando todas las posibles) necesitan tensores** — el resto de la estructura queda estabilizada por la rigidez que aportan esas 9, transmitida a través de las vigas y columnas (que solo trabajan a axil/flexión, sin necesidad de rigidez lateral propia).
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen. *Nota sobre la figura:* la imagen embebida en el PDF tenía una máscara de transparencia (smask) que, al extraerla ingenuamente con PyMuPDF, se veía en negativo; se recompuso correctamente sobre fondo blanco con `Image.composite()` antes de analizarla. El conteo de 20 columnas (grilla 4×5, patrón de filas 1-2-3-4-4-3-2-1 nodos por antidiagonal, típico de la proyección isométrica de una grilla rectangular) se verificó con detección de líneas (Hough) y conteo manual sobre la imagen recompuesta.
+
+**Referencias:** S07E03 - Arriostramientos (p.5 funciones a/b/c del arriostramiento, imagen verificada; p.8 tipos de arriostramiento de pórticos —diagonales/muros de corte/nudos rígidos, "difícil de lograr en madera... no se recomienda"—, imagen verificada; p.10 tipos de arriostramiento de cubiertas, cruz de San Andrés "solo tracción" vs. Pratt/Warren "compresión y tracción", imagen verificada; p.12 estabilidad tridimensional, regla de 3 diafragmas no concurrentes/no paralelos con diafragma vs. 4 sin diafragma, imagen verificada).
+
+---
+
+### Pregunta 5 (8 puntos)
+
+**Enunciado:** "¿Qué requisitos deben cumplir en general los arriostramientos? En base a la respuesta anterior, y suponiendo que los tensores son de acero de una cierta calidad, ¿cómo se determina su diámetro?"
+
+**Concepto:** además de estabilizar y transmitir esfuerzos (funciones a y b de la Pregunta 4), un arriostramiento que además cumple la función (c) —fijar puntos de una pieza comprimida para acortar su luz de pandeo— debe satisfacer simultáneamente dos requisitos cuantificables (S07E03 p.27-38, EC5): **rigidez mínima** (para que el punto arriostrado se comporte efectivamente como un apoyo, no como un resorte flexible que permite pandear con una luz mayor) y **resistencia mínima** (para que el tensor no rompa bajo la fuerza que debe absorber, asociada a las imperfecciones geométricas de la pieza que arriostra). Con esas dos exigencias fijadas, el diámetro del tensor de acero se obtiene con un simple dimensionado a tracción (el tensor —cruz de San Andrés— solo trabaja a tracción, S07E03 p.10), una vez conocida la fuerza de cálculo acumulada que la configuración de la Pregunta 4 le exige transmitir.
+
+**Desarrollo:**
+
+**1) Requisito de RIGIDEZ (S07E03 p.27-28, imagen verificada):**
+
+C = k_s·N_d/a
+
+donde N_d es el axil de cálculo medio de compresión en la pieza arriostrada y a la distancia entre apoyos elásticos consecutivos. k_s = 2(1+cos(π/m)), con m el número de vanos de pandeo que introduce el arriostramiento (k_s varía de 4, para m→∞, es decir muchos puntos de arriostramiento, hasta 1 para m=1 — Eurocódigo 5). El arriostramiento debe aportar, como mínimo, esta rigidez C para que la pieza pandee efectivamente con luz "a" (entre puntos fijos) y no con su luz total.
+
+**2) Requisito de RESISTENCIA (S07E03 p.33, imagen verificada):**
+
+F_d = N_d/k_f,1 (madera maciza, k_f,1 = 50 a 80) o F_d = N_d/k_f,2 (madera laminada encolada o LVL, k_f,2 = 80 a 100)
+
+F_d es la fuerza estabilizadora mínima que el arriostramiento debe poder resistir (asociada a la imperfección geométrica inicial de la pieza comprimida). Nótese que k_f,2 > k_f,1: al ser la MLE más homogénea (menor variabilidad, láminas clasificadas — Pregunta 1), su imperfección de partida es menor, y por eso exige una F_d menor que la madera maciza para el mismo N_d.
+
+**3) Acumulación de fuerzas cuando el arriostramiento estabiliza varias piezas a la vez (S07E03 p.35-38):** en nuestra configuración (Pregunta 4), cada crujía arriostrada estabiliza más de una columna/tramo de viga a la vez (todas las que se apoyan, a lo largo de esa línea, en el diafragma de cubierta o en esa fachada). La fuerza de cálculo que debe resistir el tensor de esa crujía es la **suma** de las F_d individuales de todas las piezas que arriostra:
+
+F_d = F_d1 + F_d2 + F_d3 + ... (p.35)
+
+o, si se trata de un conjunto de vigas/correas continuas, el equivalente distribuido q_d = k_l·(n·N_d)/(k_f,3·l), con n=3 y k_l=mín(1; 15/l) (p.37-38, sistemas de vigas o cerchas) — no aplica directamente a este caso de columnas discretas, pero es la generalización que corresponde si el arriostramiento estabiliza un cordón continuo (p.ej. el cordón comprimido de una cercha).
+
+**4) Determinación del diámetro del tensor de acero:** una vez obtenida (por acumulación, punto 3, sumando las contribuciones de todas las columnas que esa crujía particular estabiliza según la configuración de la Pregunta 4) la fuerza de cálculo N_Ed que debe resistir **una única diagonal** de la cruz (la otra, al no poder trabajar a compresión, se supone descargada para esa dirección de la acción horizontal — S07E03 p.10, "solo tracción"), el tensor se dimensiona con una comprobación de **tracción simple en acero** (no es una comprobación de madera — el tensor es de acero de una calidad dada, resistencia de fluencia f_y,k):
+
+N_Ed ≤ N_t,Rd = A·f_y,k/γ_M0
+
+Despejando el área necesaria, A_req = N_Ed·γ_M0/f_y,k, y con A=π·d²/4:
+
+**d_req = √(4·N_Ed·γ_M0/(π·f_y,k))**
+
+redondeando hacia arriba al diámetro comercial de barra/varilla roscada disponible inmediatamente superior (y, si el tensor es una varilla roscada, debería verificarse con el área resistente en el fondo de rosca, A_s, en vez del área bruta, por analogía con el cálculo de pernos — fuera del alcance de EC5 madera, pertenece al diseño de la pieza de acero según Eurocódigo 3).
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S07E03 - Arriostramientos (p.27-28 rigidez mínima C=k_s·N_d/a y tabla de k_s, imagen verificada; p.33 resistencia mínima F_d=N_d/k_f,1 o k_f,2 y tabla de rangos, imagen verificada; p.35 acumulación F_d=F_d1+F_d2+F_d3 para varias piezas, imagen verificada; p.37-38 q_d para sistemas de vigas/cerchas, imagen verificada; p.10 tensores "solo tracción", imagen verificada); Pregunta 4 de esta misma resolución (configuración de referencia y fuerzas a acumular).
 
 ---

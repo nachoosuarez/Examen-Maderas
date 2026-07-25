@@ -30,6 +30,8 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Madera laminada encolada: definición y comparación con madera aserrada (ventajas/desventajas) | 1 | 2024-12 (P1) |
 | Requisitos de la madera aserrada para fabricar MLE (CH, espesor de lámina, tensión de curvado) | 1 | 2024-12 (P2) |
 | Ensayo de delaminación (Ensayo Inicial Tipo, EN 14080 Anexo C) | 1 | 2024-12 (P3) |
+| Estabilidad tridimensional y arriostramiento con cruces de San Andrés (mínimo de tensores) | 1 | 2024-12 (P4) |
+| Requisitos de los arriostramientos (rigidez y resistencia) y dimensionado de tensores de acero | 1 | 2024-12 (P5) |
 
 ---
 
@@ -681,5 +683,74 @@ Es un **EIT**: se exige siempre que se inicie la fabricación de un **nuevo prod
 Ver desarrollo completo en `resueltos/Examen 2024-12/RESOLUCION.md`, Pregunta 3.
 
 **Formulario asociado:** no requiere entrada en `FORMULARIO.md` (ensayo de calificación de producto, no cálculo estructural en servicio).
+
+---
+
+## 25. Estabilidad tridimensional y arriostramiento con cruces de San Andrés
+
+**Referencias:** S07E03 - Arriostramientos (p.5 funciones a/b/c; p.8 tipos de arriostramiento de pórticos; p.10 tipos de arriostramiento de cubiertas; p.12 estabilidad tridimensional).
+
+### Concepto
+En madera, los nudos rígidos son difíciles de lograr y **no se recomiendan** (S07E03 p.8) — por eso la estabilidad de un entramado de piezas (columnas y vigas) frente a esfuerzos horizontales se confía a **arriostramientos diagonales** (cruces de San Andrés, tensores de acero que trabajan **solo a tracción** — la diagonal comprimida de cada cruz se supone pandeada/descargada, y es la otra la que resiste, según el sentido de la acción), no a la rigidez de los nudos ni a la flexión de las piezas. Un entramado sin arriostrar (nudos y bases articulados en todas partes) es un **mecanismo**: puede trasladarse horizontalmente en cualquier dirección, rotar en planta (torsión), y —si la cubierta es una grilla de vigas articuladas— cada celda puede además deformarse en paralelogramo ("acartonarse") de forma independiente.
+
+### Funciones del arriostramiento (S07E03 p.5)
+a) Dar **estabilidad** a los pórticos frente a esfuerzos horizontales.
+b) **Resistir y transmitir al suelo** las acciones horizontales (viento, sismo, excentricidades).
+c) Generar **puntos fijos** en piezas comprimidas para reducir luces de pandeo (ver tema 26, requisitos de rigidez/resistencia).
+
+### Tipos de arriostramiento de pórticos (S07E03 p.8)
+- **Diagonales** (madera —tracción y compresión— o acero —en general solo tracción—): el método más frecuente en madera de entramado pesado.
+- **Muros de corte** (madera de entramado ligero/CLT, mampostería u hormigón).
+- **Nudos rígidos:** difícil de lograr en madera, no recomendado salvo casos especiales.
+
+### Tipos de arriostramiento de cubiertas (S07E03 p.10)
+- **Cruz de San Andrés:** solo tracción (cada diagonal activa según el sentido de la carga).
+- **Viga tipo Pratt / tipo Warren:** diagonales a compresión y tracción (piezas capaces de ambos esfuerzos, típicamente madera o perfiles de acero, no simples tensores).
+- **Arriostramiento en K:** solo tracción.
+
+### Regla de estabilidad tridimensional (S07E03 p.12) — mínimo de planos arriostrados
+- **(a) Si existe un diafragma rígido de piso/cubierta:** basta con **al menos 3 diafragmas verticales (crujías arriostradas) no concurrentes** (para no dejar un eje de rotación libre) **ni paralelos entre sí** (para no dejar una dirección de traslación libre). El diafragma reparte cualquier fuerza horizontal, actúe donde actúe sobre él, a esos 3 puntos — por eso el número no depende de cuántas columnas/crujías totales tenga el edificio.
+- **(b) Si no hay diafragma:** se necesitan **al menos 4** diafragmas verticales — solución "no recomendable".
+- Se recomienda disponer los paneles arriostrados de forma **simétrica** y considerar la **excentricidad** entre el centro de rigidez de los arriostramientos y el centro de las cargas horizontales (torsión adicional si no coinciden).
+
+### Caso sin diafragma preexistente: grilla de vigas articuladas
+Si la cubierta es, en sí misma, una grilla de R×C celdas de vigas articuladas (sin tablero ni panel que la haga rígida de por sí), esa grilla **no es un diafragma** — cada celda no arriostrada es un mecanismo de corte independiente. Para lograr un diafragma con el mínimo de diagonales, deben arriostrarse **al menos R+C−1 celdas**, elegidas de modo que **cada fila y cada columna de la grilla contenga al menos una celda arriostrada** y el patrón sea conexo (p.ej., una fila completa + una celda en cada fila restante, compartiendo columna) — análogo a un árbol de conexión mínimo entre filas y columnas. Una vez logrado ese diafragma, se aplica la regla (a) de arriba: solo 3 crujías **verticales** más, no paralelas ni concurrentes, estabilizan todo el edificio.
+
+Ver aplicación completa (planta de 20 columnas, grilla 4×5 = 3×4 crujías) en `resueltos/Examen 2024-12/RESOLUCION.md`, Pregunta 4.
+
+**Formulario asociado:** no aplica fórmula de cálculo (criterio geométrico/conceptual); ver tema 26 para las fórmulas de rigidez y resistencia del arriostramiento.
+
+---
+
+## 26. Requisitos de rigidez y resistencia del arriostramiento; dimensionado de tensores de acero
+
+**Referencias:** S07E03 - Arriostramientos (p.27-28 rigidez C=k_s·N_d/a; p.33 resistencia F_d=N_d/k_f,1 o k_f,2; p.35 acumulación de fuerzas F_d=ΣF_di; p.37-38 q_d para sistemas de vigas/cerchas).
+
+### Concepto
+Cuando un arriostramiento cumple además la función (c) de fijar puntos de una pieza comprimida (reducir su luz de pandeo, S07E03 p.5), debe satisfacer dos exigencias cuantificables simultáneas: **rigidez mínima** (que el punto se comporte como un apoyo real, no un resorte flexible que permite pandear con luz mayor) y **resistencia mínima** (que el tensor no rompa bajo la fuerza asociada a la imperfección geométrica de la pieza). El dimensionado final del tensor de acero es una simple comprobación a tracción.
+
+### Rigidez mínima (Eurocódigo 5)
+C = k_s·N_d/a
+
+N_d = axil de cálculo medio de compresión en la pieza arriostrada; a = distancia entre apoyos elásticos consecutivos; k_s=2(1+cos(π/m)), con m=número de vanos de pandeo introducidos (k_s→4 cuando m→∞; k_s=2 para m=2; rango general k_s: 4 a 1).
+
+### Resistencia mínima — fuerza estabilizadora F_d (Eurocódigo 5)
+F_d = N_d/k_f,1 (madera maciza, k_f,1=50 a 80) ; F_d = N_d/k_f,2 (MLE o LVL, k_f,2=80 a 100)
+
+k_f,2 > k_f,1: la MLE, al ser más homogénea (láminas clasificadas, menor variabilidad — ver S03E03/tema en este resumen), tiene menor imperfección de partida, y por eso exige una F_d menor que la madera maciza para igual N_d.
+
+### Acumulación de fuerzas — arriostramiento de varias piezas a la vez
+F_d = F_d1 + F_d2 + F_d3 + ... (p.35, suma directa de las F_d individuales de cada pieza estabilizada por el mismo arriostramiento) ; o, para un cordón continuo de vigas/cerchas, el equivalente distribuido q_d = k_l·(n·N_d)/(k_f,3·l), con n=3, k_l=mín(1; 15/l) (p.37-38).
+
+### Dimensionado del diámetro del tensor
+Con la fuerza de cálculo N_Ed que debe resistir una única diagonal (tensor de acero, calidad f_y,k dada), comprobación de tracción simple (Eurocódigo 3, no EC5 — el tensor es de acero):
+
+N_Ed ≤ N_t,Rd = A·f_y,k/γ_M0 → **d_req = √(4·N_Ed·γ_M0/(π·f_y,k))**
+
+Redondear al diámetro comercial inmediatamente superior (verificando, si es varilla roscada, con el área resistente en el fondo de rosca).
+
+Ver aplicación completa en `resueltos/Examen 2024-12/RESOLUCION.md`, Pregunta 5.
+
+**Formulario asociado:** ver `FORMULARIO.md` ("Arriostramientos — rigidez y resistencia mínima") y `TABLAS.md` (rangos de k_s, k_f,1, k_f,2).
 
 ---

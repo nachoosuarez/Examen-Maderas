@@ -303,3 +303,14 @@ Notas: k₁ y k₂ dependen de la forma del diagrama de momento flector (a mayor
 **Formulaciones de tratamiento en profundidad según destino (S05E04 p.12-13):** interior — boratos, insecticidas; exterior expuesta (CU3.1/3.2) — amonio cuaternario de cobre (ACQ), cromo-cobre-boro (CCB), Cu-HDO; contacto con suelo (CU4) — creosota, cromo-cobre-arsénico (CCA); contacto con agua marina (CU5) — creosota, CCA. Nota: CCA, creosota y pentaclorofenato de sodio están restringidos/prohibidos en diversas jurisdicciones (Directivas UE 1998/8/CE, 2003/2/CE, REACH 2006/12).
 
 Ver desarrollo conceptual completo en `RESUMEN EXAMEN/Teorico/RESUMEN_TEORICO.md` §18 y aplicación en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 2.
+
+## Arriostramientos — factores de modificación (Eurocódigo 5, S07E03 p.27-33)
+
+| Factor de modificación | Rango | Uso |
+|---|---|---|
+| k_s (rigidez) | 4 a 1 | C = k_s·N_d/a — 4 cuando m→∞ (muchos vanos de pandeo introducidos), 1 para m=1 |
+| k_f,1 (resistencia, madera maciza) | 50 a 80 | F_d = N_d/k_f,1 |
+| k_f,2 (resistencia, MLE o LVL) | 80 a 100 | F_d = N_d/k_f,2 (mayor que k_f,1: MLE más homogénea, menor imperfección) |
+| k_f,3 (sistemas de vigas/cerchas) | 30 a 80 | q_d = k_l·(n·N_d)/(k_f,3·l), n=3, k_l=mín(1; 15/l) |
+
+Ver desarrollo conceptual completo en `RESUMEN EXAMEN/Teorico/RESUMEN_TEORICO.md` §26 y aplicación en `resueltos/Examen 2024-12/RESOLUCION.md`, Pregunta 5.
