@@ -15,7 +15,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Combinaciones de acciones ELU (elección de la acción variable principal; combinación accidental) | 3 | EM 2026-03 (Parte a), 2025-02 (Parte a), 2024-12 (Parte b) |
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 3 | EM 2026-03 (Parte a), EM 2025-03 (Parte b), 2024-12 (Parte b) |
 | Flexo-compresión / combinación de esfuerzos | 3 | EM 2026-03 (Parte b), 2025-02 (Parte b), 2024-12 (Parte b) |
-| Comprobación a fuego — método de la sección eficaz | 2 | EM 2026-03 (Parte b), 2025-02 (Parte a) |
+| Comprobación a fuego — método de la sección eficaz | 3 | EM 2026-03 (Parte b), 2025-02 (Parte a), 2024-12 (Parte c) |
 | Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga, modos de falla y carga a ángulo genérico) | 3 | EM 2026-03 (Parte c), 2025-02 (P3, P4, Parte c) |
 | Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
 | Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
@@ -24,7 +24,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Uniones tradicionales — ensamble en barbilla simple ("cogote") | 1 | EM 2025-03 (Parte c) |
 | Diferencias conífera/frondosa: en el árbol, macroscópicas y microscópicas | 1 | 2025-02 (P1) |
 | Evaluación de durabilidad, impregnabilidad y tratamientos protectores | 1 | 2025-02 (P2) |
-| Cortante en vigas de madera (ELU) — tensión parabólica y factor k_cr | 1 | 2025-02 (Parte a) |
+| Cortante en vigas de madera (ELU) — tensión parabólica y factor k_cr | 2 | 2025-02 (Parte a), 2024-12 (Parte c) |
 | Vigas hiperestáticas con apoyo elástico (puntal/pilar como resorte axial) — método de las fuerzas | 1 | 2025-02 (Parte a) |
 | Pilares compuestos (2/3/4 cordones con separadores/presillas) — esbeltez efectiva, Anexo F EC5 | 1 | 2025-02 (Parte b) |
 | Madera laminada encolada: definición y comparación con madera aserrada (ventajas/desventajas) | 1 | 2024-12 (P1) |
@@ -548,7 +548,10 @@ El fallo por cortante en una viga de madera flectada no ocurre por corte transve
 En una sección rectangular, la tensión tangencial se distribuye parabólicamente (máxima en el eje neutro, nula en los bordes): τ_max=1.5·V_d/(b·h). Para tener en cuenta la presencia de fendas (grietas de secado, inevitables en piezas de escuadría estructural) que reducen la anchura efectiva que realmente resiste el cortante, se sustituye b por una **anchura eficaz b_ef=k_cr·b**, con **k_cr=0.67** para madera maciza y MLE (equivale a admitir que una fenda de profundidad 1/3 de b ya está presente) y k_cr=1 para tableros derivados (EN 13986/EN 14374, donde ese modo de fallo no es relevante de la misma manera).
 
 ### Relación con la comprobación a fuego
-En la verificación de cortante sobre la sección reducida por incendio (tema 10), la fórmula parabólica se aplica **directamente sobre la sección eficaz de incendio** (b_ef,fi, h_ef,fi ya descontadas por carbonización), **sin superponer además** el factor k_cr=0.67 — son dos reducciones de sección con objetivos distintos (fisuras vs. carbonización) y el método de la sección reducida por fuego no las acumula (verificado reproduciendo el ejemplo numérico del teórico). Ver aplicación numérica completa (viga GL24h, cortante crítico en un apoyo intermedio elástico, sección reducida por fuego de 3 caras) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a.
+En la verificación de cortante sobre la sección reducida por incendio (tema 10), la fórmula parabólica se aplica **directamente sobre la sección eficaz de incendio** (b_ef,fi, h_ef,fi ya descontadas por carbonización), **sin superponer además** el factor k_cr=0.67 — son dos reducciones de sección con objetivos distintos (fisuras vs. carbonización) y el método de la sección reducida por fuego no las acumula (verificado reproduciendo el ejemplo numérico del teórico). Ver aplicación numérica completa (viga GL24h, cortante crítico en un apoyo intermedio elástico, sección reducida por fuego de 3 caras) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a; y (sección reducida por las **4** caras — "ambas caras y ambos cantos", sin ninguna cara protegida — barra de pórtico triarticulado, GL32h) en `resueltos/Examen 2024-12/RESOLUCION.md`, Parte c.
+
+### Dónde evaluar V_d en una barra biarticulada con carga uniforme — no hace falta elegir el apoyo
+Para una barra recta articulada en sus dos extremos (M=0 en ambos, ver tema 27) bajo carga transversal uniforme, el momento M(s) es una parábola simétrica respecto del punto medio (M(s)=c·s·(s−L)); como V(s)=dM/ds a lo largo de la barra, V(s) resulta **antisimétrica** respecto del punto medio (V(0)=−V(L), cruzando por cero exactamente en el centro) — el cortante en un apoyo tiene la **misma magnitud** que en el otro, así que no es necesario decidir cuál extremo es "el crítico": alcanza con evaluar en cualquiera de los dos. Aplicado en `resueltos/Examen 2024-12/RESOLUCION.md`, Parte c.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Cortante (ELU)".
 

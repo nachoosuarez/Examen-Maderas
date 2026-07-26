@@ -37,7 +37,7 @@ Nota: en la figura, las cargas permanente+SCU y viento se dibujan todas actuando
 - **Parte b** (24 pts): con H=4.00 m, flexo-compresión con inestabilidad de la barra AB, combinación persistente (SCU principal, viento concomitante), punto crítico en el centro de AB.
 - **Parte c** (18 pts): con H=4.00 m (se entiende, aunque no se repite explícitamente — ver nota), cortante de AB, combinación accidental de incendio (viento principal, SCU concomitante), expuesta en ambas caras y ambos cantos, t=30 min.
 
-**Pendiente para próximas corridas:** Parte c. (Preguntas 1-5 de la parte teórica y Partes a, b completas.)
+*(Examen resuelto en su totalidad: 5/5 preguntas teóricas + Parte a + Parte b + Parte c. Ver "ESTADO: COMPLETO" al final del documento.)*
 
 ---
 
@@ -466,3 +466,61 @@ l_ef=5657/1.13=5006 mm
 **Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación persistente/fundamental, elección de γ_G desfavorable); S07E01 - Flexión simple y tracción-compresión paralela a la fibra (p.8 Tabla 2.3 γ_M, p.9 Tabla 3.1 k_mod, p.12 k_h); S07E04 - Inestabilidad en pilares comprimidos (p.13 e=1/1000 MLE, procedimiento Ayrton-Perry k_c, imagen verificada); S07E05 - Inestabilidad en vigas flexionadas (p.7-8 σ_m,crit sección rectangular, imagen verificada; p.10 l_ef=L/(k1·kecc), imagen verificada; p.12 Tabla B.3 caso (g) k1=1.13 viga biapoyada UDL, imagen verificada; p.15 β_m, β_θ, Tabla 8.2, imagen verificada); S07E06 - Combinación de esfuerzos (p.15 fórmula DIN 1052:2008 flexo-compresión con pandeo y vuelco lateral, imagen verificada); Tabla EN 14080 (`TABLAS.md`, f_c,0,g,k, f_m,g,k, E_0,g,05=11800, G_g,05=540 N/mm² para GL32h); Parte a de esta misma resolución (geometría y método de corte de N(s), M(s) en la barra AB).
 
 ---
+
+### Parte c (18 puntos)
+
+**Enunciado:** "Realizar la comprobación a cortante de la barra AB para la combinación accidental de incendio que considera el viento como acción principal y la sobrecarga de uso como acción concomitante. Para la verificación, tener en cuenta que: la barra está expuesta al fuego en ambas caras y en ambos cantos; el tiempo de exposición a fuego es de 30 minutos."
+
+**Comprobación que corresponde y por qué:** se pide explícitamente **cortante** (S07E02) en una **situación accidental de incendio** (S06E02), por lo que además de plantear la combinación de acciones sin mayorar (característica de las situaciones accidentales) corresponde la **comprobación a fuego por el método de la sección reducida** (S07E08): se calcula la sección remanente tras la carbonización (aquí, en las 4 caras — "ambas caras y ambos cantos" — porque no hay ninguna cara protegida/en contacto con otro elemento) y se verifica el cortante sobre esa sección eficaz, con resistencias de cálculo específicas de incendio (no las de temperatura ambiente). No corresponde k_cr=0.67 (factor de fisuras de la comprobación a temperatura ambiente): la comprobación a fuego usa directamente la sección eficaz de incendio, sin superponer ese factor adicional (ver `FORMULARIO.md` §"Cortante (ELU)", nota de fuego, verificado contra el ejemplo del teórico).
+
+**Desarrollo:**
+
+**1) Combinación de acciones — accidental de incendio, viento principal, SCU concomitante (S06E02):**
+
+F_d = Σ G_k,j + ψ_1,viento·Q_viento,k + ψ_2,SCU·Q_SCU,k (sin mayorar, γ=1 en situación accidental; el viento entra como principal con su **valor frecuente** ψ_1,viento=0.3, la SCU como concomitante con su **valor cuasi-permanente** ψ_2,SCU=0.3 — datos del enunciado general)
+
+q_AB,fi = q_PP + ψ_1,viento·q_viento,AB + ψ_2,SCU·q_SCU = 2.4 + 0.3×1.2 + 0.3×0.8 = 2.4+0.36+0.24 = **3.00 kN/m** (sobre AB)
+q_BC,fi = 2.4 + 0.3×0.6 + 0.3×0.8 = 2.4+0.18+0.24 = **2.82 kN/m** (sobre BC)
+
+**2) Reacciones (H=4.00 m, mismo esquema que la Parte b, con la carga de incendio):**
+
+**A_x=8.231 kN, A_y=16.716 kN, C_x=−8.231 kN, C_y=16.207 kN** (A_y+C_y=32.923 kN=(q_AB,fi+q_BC,fi)·L_b, verificado).
+
+**3) Esfuerzo cortante de diseño — por qué el valor es el mismo en A que en B:** en la Parte b se mostró que M(s) es una parábola que se anula en ambos extremos de la barra (M(0)=M(L_b)=0, para cualquier barra biarticulada con carga uniforme). Como el cortante es la derivada del momento a lo largo de la barra (dM/ds=V(s)), y M(s) es simétrica respecto de su punto medio, **V(s) resulta antisimétrica respecto del punto medio: V(0)=−V(L_b)**, cruzando por cero exactamente en el centro — el cortante en el apoyo tiene la **misma magnitud** en A que en B, así que no hace falta decidir cuál de los dos extremos es "el crítico": ambos dan el mismo |V_d|. Cortando en s=0 (apoyo A) y proyectando la reacción sobre la dirección perpendicular al eje de la barra:
+
+**V_d = |V(A)| = 6.00 kN** (=|V(B)|, verificado)
+
+**4) Sección eficaz de incendio (S07E08, t=30 min, GL32h conífera, ρ_k=440 kg/m³≥290 → β_n=0.70 mm/min, expuesta en las 4 caras):**
+
+d_char,n = β_n·t = 0.70×30 = **21 mm**
+d_ef = d_char,n + k_0·d_0 = 21 + 1×7 = **28 mm** (k_0=1 porque t=30min≥20min)
+
+Al estar expuesta **en ambas caras (b) y ambos cantos (h)** — sin ninguna cara protegida o en contacto — la sección pierde 2·d_ef en cada dimensión:
+
+**b_fi = b−2·d_ef = 100−56 = 44 mm** ; **h_fi = h−2·d_ef = 350−56 = 294 mm**
+
+**5) Tensión de cálculo a cortante sobre la sección reducida:**
+
+τ_d = 1.5·V_d/(b_fi·h_fi) = 1.5×6000/(44×294) = 9000/12 936 = **0.696 N/mm²**
+
+**6) Resistencia de cálculo a cortante en situación de incendio (S07E08, método de la sección eficaz):**
+
+f_20 = k_fi·f_v,k, con **k_fi=1.15** (MLE, Tabla 2.1 EC5, `TABLAS.md`) y **f_v,k=3.5 N/mm²** (f_v,g,k, GL32h, EN 14080, todas las clases — `TABLAS.md`):
+
+f_20 = 1.15×3.5 = **4.025 N/mm²**
+
+f_v,d,fi = k_mod,fi·(f_20/γ_M,fi) = 1.00×(4.025/1.00) = **4.025 N/mm²** (k_mod,fi=1.00 y γ_M,fi=1.00, ambos fijos del método de la sección reducida — `TABLAS.md`)
+
+**7) Verificación:**
+
+η = τ_d/f_v,d,fi = 0.696/4.025 = **0.173 → 17.3% < 100% → CUMPLE** (con amplio margen).
+
+**Resultado final: coeficiente de verificación a cortante en situación de incendio (t=30 min) ≈ 0.173 (17.3%). CUMPLE holgadamente** — la reducción de sección por carbonización (100×350→44×294 mm², −60% de área) no llega a comprometer la capacidad a cortante porque el esfuerzo cortante de diseño de la combinación de incendio (sin mayorar, con el viento a su valor frecuente) es bajo en comparación con la resistencia remanente.
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación accidental, viento principal con ψ_1, SCU concomitante con ψ_2, sin mayorar); S07E02 - Cortante, torsión y tracción-compresión perpendicular a la fibra (p.5-6 τ_d=1.5V_d/(b_ef·h), imagen verificada); S07E08 - Comprobación a fuego (p.44 Tabla 2.1 k_fi=1.15 MLE, imagen verificada; velocidad de carbonización β_n=0.70mm/min MLE conífera, `TABLAS.md`; p.47-48 d_ef=d_char,n+k_0·d_0, imagen verificada; p.49-52 cortante sobre sección eficaz de incendio sin k_cr adicional, imagen verificada — mismo procedimiento verificado en `resueltos/Examen EM 2026-03/RESOLUCION.md`, Parte b); Partes a y b de esta misma resolución (geometría, método de corte y la propiedad M(0)=M(L_b)=0 usada aquí para justificar la antisimetría de V(s)).
+
+---
+
+**ESTADO: COMPLETO**
