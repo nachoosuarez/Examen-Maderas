@@ -37,7 +37,7 @@ Nota: en la figura, las cargas permanente+SCU y viento se dibujan todas actuando
 - **Parte b** (24 pts): con H=4.00 m, flexo-compresión con inestabilidad de la barra AB, combinación persistente (SCU principal, viento concomitante), punto crítico en el centro de AB.
 - **Parte c** (18 pts): con H=4.00 m (se entiende, aunque no se repite explícitamente — ver nota), cortante de AB, combinación accidental de incendio (viento principal, SCU concomitante), expuesta en ambas caras y ambos cantos, t=30 min.
 
-**Pendiente para próximas corridas:** Parte a (requiere método de las fuerzas/trabajo virtual en pórtico triarticulado con H variable — geometría, esfuerzos axil+flector en cada barra, e integración para el desplazamiento vertical en B), Parte b, Parte c. (Preguntas 1-5 de la parte teórica completas.)
+**Pendiente para próximas corridas:** Parte b, Parte c. (Preguntas 1-5 de la parte teórica y Parte a completas.)
 
 ---
 
@@ -279,5 +279,88 @@ redondeando hacia arriba al diámetro comercial de barra/varilla roscada disponi
 **Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
 
 **Referencias:** S07E03 - Arriostramientos (p.27-28 rigidez mínima C=k_s·N_d/a y tabla de k_s, imagen verificada; p.33 resistencia mínima F_d=N_d/k_f,1 o k_f,2 y tabla de rangos, imagen verificada; p.35 acumulación F_d=F_d1+F_d2+F_d3 para varias piezas, imagen verificada; p.37-38 q_d para sistemas de vigas/cerchas, imagen verificada; p.10 tensores "solo tracción", imagen verificada); Pregunta 4 de esta misma resolución (configuración de referencia y fuerzas a acumular).
+
+---
+
+## Parte práctica
+
+### Parte a (18 puntos)
+
+**Enunciado:** "Calcular la deflexión total vertical cuasipermanente (flecha total de larga duración) según el CTE del nodo B en función de H. Hallar H<1.00 m para que esta flecha valga L/300."
+
+**Comprobación que corresponde y por qué:** es un **Estado Límite de Servicio de deflexiones** (S08E01), concretamente la **flecha neta final / a largo plazo** de la Tabla del CTE (criterio de "apariencia de la obra", límite L/300, comb. cuasi-permanente — ver tema 5 de `RESUMEN_TEORICO.md`), aunque aquí no hay contraflecha (w_c=0, no mencionada) y se pide la flecha **total** (no la neta descontando w_c) — es decir, w_fin evaluado bajo la combinación cuasi-permanente. El pórtico es **isostático** (2 apoyos fijos A, C + 1 rótula interna en B: 4 reacciones incógnitas, 3 ecuaciones globales + 1 condición de momento nulo en B = 4 ecuaciones → determinado), así que **no** corresponde el método de las fuerzas (no hay redundante que liberar, a diferencia de `resueltos/Examen 2025-02/RESOLUCION.md` Parte a) sino el **método de la carga unitaria / principio de las fuerzas virtuales** (ver `FORMULARIO.md` §"Deflexión de pórticos isostáticos").
+
+**Desarrollo:**
+
+**1) Geometría y carga cuasi-permanente equivalente (S06E02, S08E01):**
+
+A=(0,0), C=(L,0)=(8,0), B=(L/2,H)=(4,H) — ambas barras AB y BC tienen la misma longitud L_b(H)=√((L/2)²+H²)=√(16+H²).
+
+La combinación cuasi-permanente es ΣG_k+Σψ_2,i·Q_k,i (S08E01 p.27). Con ψ_2,SCU=0.3 y **ψ_2,viento=0** (dato del enunciado):
+
+q_qp = q_PP + ψ_2,SCU·q_SCU + ψ_2,viento·q_viento = 2.4 + 0.3·0.8 + 0·q_viento = **2.64 kN/m**
+
+Como ψ_2,viento=0, el viento **no aporta nada** a la carga cuasi-permanente — pese a que el viento es distinto en cada barra (1.2 vs. 0.6 kN/m), la carga cuasi-permanente resulta **igual en AB y en BC** (2.64 kN/m), y el problema queda simétrico. Por linealidad (ver tema 5, "atajo por linealidad"), la flecha total buscada es (1+k_def) veces la flecha **instantánea** bajo esta única carga q_qp aplicada en ambas barras — no hace falta tratar G, SCU y viento por separado.
+
+**2) Reacciones bajo la carga real q_qp (equilibrio global + M_B=0 en la rótula):**
+
+Por simetría, ΣF_y=0 y ΣM_A=0 dan A_y=C_y=q_qp·L_b (mitad de la carga total 2·q_qp·L_b repartida en dos apoyos iguales). El empuje horizontal se obtiene con ΣM_B=0 tomando la sub-estructura C→B (el momento en la rótula B es nulo):
+
+**A_x = C_x(en valor absoluto) = q_qp·L·L_b /(4·H)** ; **A_y = C_y = q_qp·L_b**
+
+(el empuje crece como 1/H: cuanto más "achatado" el pórtico, mayor el axil de compresión en las barras — comportamiento típico de arco/pórtico de dos aguas).
+
+**3) Esfuerzos internos M(s), N(s) en AB real (s medido desde A, 0≤s≤L_b), dirección del eje e_t=((L/2)/L_b, H/L_b):**
+
+N(s) = −[A_x·e_t,x + (A_y−q_qp·s)·e_t,y]  (compresión, N<0)
+M(s) = s·(A_x·e_t,y − A_y·e_t,x) + (q_qp·s²/2)·e_t,x
+
+(se verifica M(0)=0 en A y M(L_b)=0 en B — ambas rótulas, condición de consistencia de las reacciones).
+
+**4) Estado virtual — carga unitaria vertical P=1 en B:** por el mismo procedimiento (sin carga distribuida), A_yv=C_yv=0.5, A_xv=L/(4H).
+
+**Resultado clave:** al aplicarse la carga unitaria **exactamente en la rótula B**, y no haber ninguna otra carga sobre las barras en el estado virtual, cada barra queda cargada solo en sus dos extremos → es una **barra de dos fuerzas** → **m(s)≡0 en toda la barra** (ver `FORMULARIO.md` §"Deflexión de pórticos isostáticos", "caso particular notable"). Solo queda el axil virtual, constante a lo largo de la barra:
+
+n(s) = n_v = −[A_xv·e_t,x + A_yv·e_t,y] = −L_b/(2H)  (compresión)
+
+**5) Trabajo virtual — la flexión NO aporta (m≡0), solo el axil:**
+
+δ_inst(H) = 2·∫₀^Lb [M(s)·m(s)/(EI) + N(s)·n(s)/(EA)] ds = 2·∫₀^Lb N(s)·n_v/(EA) ds
+
+(el factor 2 es por las dos barras AB y BC, que por simetría de geometría y de carga aportan lo mismo). Resolviendo la integral (M(s) no interviene: su producto con m(s)≡0 es idénticamente nulo, cualquiera sea la distribución real de M):
+
+**δ_inst(H) = q_qp·L_b(H)⁴ / (2·E·A·H²)**, con L_b(H)=√((L/2)²+H²)
+
+Con A=0.100×0.350=0.0350 m² (sección de la barra) y **E=E_0,g,mean(GL32h)=14 200 N/mm²=14 200 000 kN/m²** (Tabla EN 14080, se usa el valor medio, no el E_0,05, por tratarse de una comprobación de ELS — S08E01 p.7 "valores medios del módulo de elasticidad"). Nótese que **el momento de inercia I no interviene en el resultado** — consecuencia directa de m(s)≡0 (punto 4): la rigidez a flexión de las barras no influye en el descenso vertical de la cumbrera bajo carga vertical aplicada en ella misma, solo su rigidez axial (EA).
+
+**6) Deformación diferida y total (S08E01, k_def):** clase de servicio 1 (ambiente climatizado de humedad controlada), MLE → **k_def=0.60** (Tabla 3.2 EC5, ver `TABLAS.md`):
+
+**δ_total(H) = (1+k_def)·δ_inst(H) = 1.6·q_qp·L_b(H)⁴/(2·E·A·H²) = 0.8·q_qp·L_b(H)⁴/(E·A·H²)**
+
+**7) Igualando a L/300 y despejando H:** con L_b(H)⁴=(H²+16)² (ya que L_b²=H²+16), la ecuación δ_total(H)=L/300 se reduce a una cuadrática en x=H²:
+
+0.8·q_qp·(x+16)² = (L/300)·E·A·x  ⟹  x² + (32−k)·x + 256 = 0,  k = L·E·A/(300·0.8·q_qp)
+
+Sustituyendo valores (q_qp=2.64 kN/m, E=14 200 000 kN/m², A=0.035 m², L=8 m):
+
+k = 8·14 200 000·0.035/(300·0.8·2.64) = 3 976 000/633.6 ≈ **6275.25**
+
+x² − 6243.25·x + 256 = 0  ⟹  x = [6243.25 ± √(6243.25²−4·256)]/2
+
+**x₁ ≈ 0.04100 m² → H₁ ≈ 0.2025 m** ; x₂ ≈ 6243.21 m² → H₂ ≈ 79.01 m (nótese x₁·x₂=256, es decir H₁·H₂=16=L/2 exacto — propiedad de la cuadrática).
+
+La segunda raíz (H≈79 m) es físicamente absurda para un pórtico de 8 m de luz (una cumbrera 10 veces más alta que la luz) y además el enunciado exige H<1.00 m, por lo que se descarta sin ambigüedad.
+
+**Verificación numérica (H=0.2025 m):** L_b=4.0051 m; A_x=104.43 kN, A_y=10.57 kN (empuje casi 10 veces la reacción vertical — pórtico muy achatado); δ_inst=16.667 mm (=L/480); δ_creep=δ_inst·k_def=10.00 mm; **δ_total=26.667 mm = L/300 = 8000/300 mm ✓** (coincide exactamente con el objetivo, por construcción de la ecuación).
+
+**Resultado final:**
+
+**δ_total(H) = 0.8·q_qp·(H²+16)² / (E·A·H²) [m, con H en m]**
+
+**H ≈ 0.2025 m ≈ 202 mm** (única raíz físicamente válida, H<1.00 m, tal que la flecha vertical cuasi-permanente de larga duración en B alcanza L/300=26.67 mm).
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S08E01 - Estado límite de deflexiones (p.24-27 combinación cuasi-permanente y componentes w_inst/w_creep/w_fin, imagen verificada; p.25 Tabla 3.2 EC5 k_def, imagen verificada, k_def=0.60 para MLE en CS1; p.33-38 flecha neta final/CTE, criterio de apariencia L/300, imagen verificada); S06E02 - Acciones y combinaciones de acciones (definición de la combinación cuasi-permanente, ψ_2); Tabla EN 14080 (`TABLAS.md`, E_0,g,mean=14200 N/mm² para GL32h); análisis estructural clásico (principio de las fuerzas virtuales / método de la carga unitaria en estructuras isostáticas — no es contenido específico de EM, ver `FORMULARIO.md` §"Deflexión de pórticos isostáticos" y `RESUMEN_TEORICO.md` tema 27).
 
 ---

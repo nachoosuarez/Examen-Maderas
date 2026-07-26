@@ -81,6 +81,23 @@ Usado en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a (rigidez axial del pi
 
 Combinación con acciones de distinta duración → se usa el k_mod de la acción de **menor** duración (más desfavorable) presente en esa combinación.
 
+## EC5 — Tabla 3.2: valores de k_def (deformación diferida)
+
+**Referencia:** S08E01 - Estado límite de deflexiones, p.25 (imagen verificada, Tabla 3.2 EC5).
+
+| Material | Norma | Clase de servicio 1 | Clase de servicio 2 | Clase de servicio 3 |
+|---|---|---|---|---|
+| Madera maciza | EN 14081-1 | 0.60 | 0.80 | 2.00 |
+| Madera laminada encolada | EN 14080 | 0.60 | 0.80 | 2.00 |
+| Madera microlaminada, LVL | EN 14374, EN 14279 | 0.60 | 0.80 | 2.00 |
+| Tablero contrachapado (Parte 1/2/3, EN 636) | EN 636 | 0.80 | 0.80–1.00 | 1.00–2.50 |
+| Tablero de virutas orientadas, OSB (EN 300) | EN 300 | 1.50–2.25 | 1.50–2.25 | 2.25 |
+| Tablero de partículas (EN 312, Partes 4-7) | EN 312 | 1.50–2.25 | 2.25–3.00 | 2.25–4.00 |
+
+k_def es función únicamente de la **clase de servicio** (no de la duración de carga, a diferencia de k_mod) — usado en w_creep=w_inst·k_def (Ec. componente diferida) y en w_fin/w_net,fin (ver §"Estado límite de deflexiones" en FORMULARIO.md). Madera maciza y MLE (EN 14080) comparten los mismos valores (0.60/0.80/2.00 para CS1/2/3).
+
+**Ejemplo verificado:** GL32h, Clase de Servicio 1 → k_def=0.60 (usado en `resueltos/Examen 2024-12/RESOLUCION.md`, Parte a).
+
 ## EC5 — Table 2.3: valores de γ_M
 
 **Referencia:** S07E01 - Flexión simple y tracción-compresión paralela a la fibra, p.8 (imagen verificada, Table 2.3 EC5).

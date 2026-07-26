@@ -73,6 +73,26 @@ Omitir δ_gap (asumir la fórmula del punto 4 sin más) **sobreestima R_C** — 
 
 **Nota:** si el apoyo intermedio es mucho más rígido que la propia viga a flexión (k_C≫1/f_C), la reacción R_C puede resultar grande en relación a las reacciones de los apoyos extremos, produciendo un salto de cortante en C **mayor** que el cortante en los apoyos — la sección crítica a cortante puede estar en el apoyo intermedio y no en los extremos (contraintuitivo, pero resultado directo del equilibrio; ver aplicación numérica en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a).
 
+## Deflexión de pórticos isostáticos — método de la carga unitaria (trabajo virtual)
+
+**Referencia:** análisis estructural clásico (principio de las fuerzas virtuales / método de la carga unitaria) — no es contenido específico de esta materia, pero es necesario para obtener la deflexión en estructuras de madera **isostáticas** más complejas que una viga simple (p.ej. un pórtico triarticulado, `resueltos/Examen 2024-12/RESOLUCION.md`, Parte a). La parte específica de EM es la combinación de acciones a usar (S06E02/S08E01) y los valores de E, A, I de la sección de madera.
+
+**Cuándo aplica:** estructura **isostática** (determinada) — con 3 rótulas (2 apoyos fijos + 1 rótula interna, como un pórtico/arco triarticulado) NO hay redundante que liberar ni compatibilidad que resolver (a diferencia del método de las fuerzas de la sección anterior, que es para estructuras hiperestáticas): las reacciones y esfuerzos internos M(s), N(s) se obtienen directamente por equilibrio.
+
+**1. Reacciones bajo las cargas reales:** por equilibrio global (ΣF_x=ΣF_y=ΣM_A=0) y la condición de rótula interna (ΣM_B=0 tomando UNA de las dos sub-estructuras, p.ej. de la rótula B a un extremo — el momento en una rótula interna es siempre nulo). 4 ecuaciones, 4 incógnitas (reacciones en los 2 apoyos fijos).
+
+**2. Esfuerzos internos M(s), N(s) a lo largo de cada barra**, cortando a una distancia s del apoyo y planteando equilibrio del tramo entre el apoyo y el corte (signo: N>0 tracción, definido como la proyección sobre el eje de la barra de la fuerza que el tramo "lejano" ejerce sobre el tramo "cercano").
+
+**3. Estado virtual:** se aplica una carga **unitaria** (P=1) en la dirección y el punto donde se busca el desplazamiento, sobre la MISMA estructura primaria (aquí, sin ninguna otra carga), y se repiten los pasos 1-2 para obtener m(s), n(s).
+
+**4. Desplazamiento buscado (principio de las fuerzas virtuales):**
+
+**δ = Σ_barras ∫[0,L_barra] [M(s)·m(s)/(E·I) + N(s)·n(s)/(E·A)] ds**
+
+(se puede sumar un tercer término ∫κ·V(s)·v(s)/(G·A) ds por deformación de cortante — en madera, dado el bajo G, no siempre despreciable en vigas rectas cortas, pero en piezas esbeltas de pórtico su aporte es normalmente muy inferior al de M y N y se omite salvo que el enunciado lo pida explícitamente).
+
+**Caso particular notable — carga unitaria aplicada exactamente en una rótula sin otras cargas sobre las barras que concurren en ella:** cada barra queda cargada **solo en sus dos extremos** (reacción en el apoyo + fuerza transmitida en la rótula) → por definición es una **barra biarticulada de dos fuerzas** (*two-force member*), que solo puede transmitir esfuerzo **axil puro**: **m(s)≡0 en toda la barra**. Consecuencia práctica: en la integral de trabajo virtual, el término de flexión M(s)·m(s) se anula IDÉNTICAMENTE para esa barra (sin importar cuán grande o compleja sea la distribución real M(s) bajo las cargas reales) — el desplazamiento en ese punto queda gobernado **únicamente por la deformación axial** de las barras. Ver aplicación completa (pórtico triarticulado, carga unitaria vertical en la cumbrera B) en `resueltos/Examen 2024-12/RESOLUCION.md`, Parte a.
+
 ## Compresión paralela a la fibra sin/con inestabilidad (pandeo flexional)
 
 **Referencia:** S07E01 (fórmula base) + S07E04 (coeficiente k_c).

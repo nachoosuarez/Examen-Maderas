@@ -10,7 +10,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Clasificación visual vs. clasificación mecánica | 1 | EM 2026-03 (P2) |
 | Ensayo de flexión en 4 puntos (EN 408): E₀ local/global y f_m | 1 | EM 2026-03 (P3) |
 | Verificaciones estructurales en viguetas de entrepiso | 1 | EM 2026-03 (P4) |
-| Estado límite de deflexiones (ELS) | 2 | EM 2026-03 (P4), EM 2025-03 (P4, P5) |
+| Estado límite de deflexiones (ELS) | 3 | EM 2026-03 (P4), EM 2025-03 (P4, P5), 2024-12 (Parte a) |
 | Estado límite de vibraciones en entrepisos (ELS) | 1 | EM 2026-03 (P5) |
 | Combinaciones de acciones ELU (elección de la acción variable principal; combinación accidental) | 2 | EM 2026-03 (Parte a), 2025-02 (Parte a) |
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 2 | EM 2026-03 (Parte a), EM 2025-03 (Parte b) |
@@ -32,6 +32,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Ensayo de delaminación (Ensayo Inicial Tipo, EN 14080 Anexo C) | 1 | 2024-12 (P3) |
 | Estabilidad tridimensional y arriostramiento con cruces de San Andrés (mínimo de tensores) | 1 | 2024-12 (P4) |
 | Requisitos de los arriostramientos (rigidez y resistencia) y dimensionado de tensores de acero | 1 | 2024-12 (P5) |
+| Deflexión de pórticos triarticulados (isostáticos) — método de la carga unitaria (trabajo virtual) | 1 | 2024-12 (Parte a) |
 
 ---
 
@@ -152,7 +153,7 @@ Una vigueta de entrepiso biapoyada bajo cargas gravitatorias uniformes trabaja *
 
 ### Componentes de la deformación (EC5)
 - **w_inst:** deformación instantánea, para la combinación característica de acciones. Incluye el efecto del cortante (relevante en madera por el bajo G respecto a E, E/G≈16 vs. ≈2.5-2.6 en hormigón/acero).
-- **w_creep:** deformación diferida (fluencia), calculada con k_def: w_creep,G=w_inst,G·k_def (acción permanente); w_creep,Q1=w_inst,Q1·ψ₂·k_def (variable predominante); w_creep,Qi=w_inst,Qi·(ψ₀,i·... ver fórmula) para variables acompañantes — usa la combinación **cuasi-permanente** (ΣG_k,j+Σψ₂,i·Q_k,i).
+- **w_creep:** deformación diferida (fluencia), calculada con k_def: w_creep,G=w_inst,G·k_def (acción permanente); w_creep,Q1=w_inst,Q1·ψ₂·k_def (variable predominante); w_creep,Qi=w_inst,Qi·(ψ₀,i·... ver fórmula) para variables acompañantes — usa la combinación **cuasi-permanente** (ΣG_k,j+Σψ₂,i·Q_k,i). **k_def** (Tabla 3.2 EC5, S08E01 p.25) depende solo de la **clase de servicio** (no de la duración de la carga, a diferencia de k_mod): madera maciza y MLE (EN 14080) → **0.60 (CS1) / 0.80 (CS2) / 2.00 (CS3)**; ver tabla completa por material en `TABLAS.md`.
 - **w_fin:** deformación final = w_fin,G+w_fin,Q1+Σw_fin,Qi, con w_fin,G=w_inst,G·(1+k_def), w_fin,Q1=w_inst,Q1·(1+ψ₂·k_def), w_fin,Qi=w_inst,Qi·(ψ₀,i+ψ₂·k_def).
 - **w_c:** contraflecha de fabricación (si existe), habitualmente 1.35 a 1.45 veces w_inst debida a las cargas permanentes.
 - **w_net,fin = w_fin − w_c**: deformación neta final (respecto a la línea recta entre apoyos).
@@ -172,6 +173,8 @@ El CTE define tres flechas, cada una protegiendo un objetivo de servicio distint
 1. **Flecha activa (w_activa)** → protege la **integridad de elementos constructivos** (tabiques/acabados frágiles construidos DESPUÉS de la puesta en obra del elemento portante, dañables por la deformación posterior). w_activa=k_def·w_G+w_Q1+k_def·ψ_2,1·w_Q1+Σψ_0,i·w_Qi+Σk_def·ψ_2,i·w_Qi. **Aplica** típicamente a vigas/forjados que soportan tabiquería o acabados rígidos; **no aplica** si no hay tal elemento sensible (p.ej. una cubierta de nave industrial sin cielorraso ni tabiques suspendidos).
 2. **Flecha instantánea de las variables (w_instantánea)** → protege el **confort de los usuarios** ante la deformación bajo cargas de corta duración. w_instantánea=w_Q1+Σψ_0,i·w_Qi. **Aplica** a elementos **transitables por personas** en su uso normal (típ. entrepisos); **no aplica** (o no gobierna) en cubiertas no transitables, donde los usuarios no perciben directamente la deformación de la estructura.
 3. **Flecha neta final o a largo plazo (w_neta,final)** → protege la **apariencia en obra** (deformación visible acumulada a largo plazo, también relevante para el drenaje/empozamiento en cubiertas de poca pendiente). w_net,f=(1+k_def)·w_G+Σψ_2,i·(1+k_def)·w_Qi−w_c. **Aplica** de forma general a estructuras de cubierta (cerchas, correas) vistas o con riesgo de empozamiento — ver aplicación completa (cubierta de nave industrial: activa y confort NO aplican, neta final SÍ) en `resueltos/Examen 2025-03/RESOLUCION.md`, Preguntas 4-5.
+
+**Atajo por linealidad — sin contraflecha:** dado que el sistema es lineal, w_net,f=(1+k_def)·w_G+Σψ_2,i·(1+k_def)·w_Qi=(1+k_def)·[w_G+Σψ_2,i·w_Qi]=(1+k_def)·w_inst(q_cuasipermanente), es decir, **basta calcular la deformación instantánea bajo la carga combinada cuasi-permanente** (ΣG_k,j+Σψ_2,i·Q_k,i, la misma combinación de S06E02/S08E01 p.27) **y luego multiplicar por (1+k_def)** — no hace falta calcular w_G y cada w_Qi por separado y sumar. Si alguna acción variable tiene ψ_2=0 (p.ej. viento en cubiertas, ver tema 7), esa acción **no aporta nada** a la flecha cuasi-permanente, aunque sí aporte a otras combinaciones (característica, ELU). Aplicado en `resueltos/Examen 2024-12/RESOLUCION.md`, Parte a (viento con ψ_2=0 → la carga cuasi-permanente es igual en ambas barras del pórtico pese a que el viento actúa de forma asimétrica).
 
 ### Particularidades del cálculo de deflexiones en madera vs. acero/hormigón (S08E01 p.8-17; S02E03 p.62)
 
@@ -748,6 +751,25 @@ Con la fuerza de cálculo N_Ed que debe resistir una única diagonal (tensor de 
 N_Ed ≤ N_t,Rd = A·f_y,k/γ_M0 → **d_req = √(4·N_Ed·γ_M0/(π·f_y,k))**
 
 Redondear al diámetro comercial inmediatamente superior (verificando, si es varilla roscada, con el área resistente en el fondo de rosca).
+
+---
+
+## 27. Deflexión de pórticos triarticulados (isostáticos) — método de la carga unitaria (trabajo virtual)
+
+**Referencias:** análisis estructural clásico (principio de las fuerzas virtuales) — no es contenido específico de EM, pero necesario para obtener la deflexión de un pórtico/arco de dos barras en función de su geometría; la parte de EM propiamente dicha es la combinación de acciones (S06E02/S08E01, tema 5) y las propiedades E, A, I de la sección de madera (EN 14080/EN 338).
+
+### Concepto
+Un pórtico **triarticulado** (dos apoyos fijos + una rótula interna en la cumbrera) es **isostático**: a diferencia de una estructura hiperestática (tema 20), no hay redundante que liberar — las reacciones y los esfuerzos internos M(s), N(s) de cada barra se obtienen directamente por equilibrio (global + condición de momento nulo en la rótula interna). Para hallar el desplazamiento de un punto (p.ej. el descenso vertical de la cumbrera), el método directo es el **principio de las fuerzas virtuales** (carga unitaria): se aplica una carga unitaria ficticia en el punto y dirección buscados sobre la misma estructura primaria, se obtienen sus esfuerzos m(s), n(s), y el desplazamiento real es
+
+δ = Σ_barras ∫[M(s)·m(s)/(EI) + N(s)·n(s)/(EA)] ds
+
+integrando a lo largo de cada barra (el término de cortante ∫κVv/(GA) se agrega solo si se pide explícitamente; en piezas esbeltas de pórtico su aporte es normalmente muy inferior al de M y N).
+
+### Resultado notable — carga unitaria aplicada exactamente en la rótula
+Si la carga unitaria virtual se aplica **exactamente en la rótula** que conecta dos barras, y no hay ninguna otra carga a lo largo de esas barras en el estado virtual, cada barra queda cargada **solo en sus dos extremos** (reacción de apoyo + fuerza transmitida en la rótula) → es, por definición, una **barra biarticulada de dos fuerzas**, que solo transmite axil: **m(s)≡0 en toda la barra**, sin importar la forma o geometría de la barra. Consecuencia: en la integral de trabajo virtual el término de flexión M(s)·m(s) se anula **idénticamente** para esa barra, **aunque la distribución real M(s) bajo las cargas reales no sea nula** — el desplazamiento de la rótula bajo carga vertical queda gobernado **únicamente por el acortamiento/alargamiento axial** de las barras que concurren en ella, no por su rigidez a flexión (EI).
+
+### Aplicación resuelta
+`resueltos/Examen 2024-12/RESOLUCION.md`, Parte a: pórtico triarticulado A-B-C (B=cumbrera/rótula), dos barras GL32h de igual longitud, luz L=8.00 m, altura de cumbrera H variable. Bajo la combinación cuasi-permanente (q=2.4+0.3·0.8+0·1.2/0.6=2.64 kN/m en ambas barras, ver tema 5 "atajo por linealidad"), se calcula el descenso vertical instantáneo de B mediante carga unitaria vertical en B — que resulta en m(s)≡0 por el resultado notable de arriba, de forma que δ_inst(H)=w·L_barra(H)⁴/(2·E·A·H²), con L_barra(H)=√((L/2)²+H²). Aplicando (1+k_def) (S08E01, k_def=0.60 para MLE en CS1) e igualando a L/300, se obtiene una ecuación cuadrática en H² con dos raíces (H≈0.2025 m y H≈79.0 m); se descarta la segunda por ser físicamente absurda para un pórtico de 8 m de luz (y por el enunciado, que pide H<1.00 m), quedando **H≈0.2025 m (≈202 mm)**.
 
 Ver aplicación completa en `resueltos/Examen 2024-12/RESOLUCION.md`, Pregunta 5.
 
