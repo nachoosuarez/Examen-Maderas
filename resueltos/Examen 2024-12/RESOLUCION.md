@@ -37,7 +37,7 @@ Nota: en la figura, las cargas permanente+SCU y viento se dibujan todas actuando
 - **Parte b** (24 pts): con H=4.00 m, flexo-compresión con inestabilidad de la barra AB, combinación persistente (SCU principal, viento concomitante), punto crítico en el centro de AB.
 - **Parte c** (18 pts): con H=4.00 m (se entiende, aunque no se repite explícitamente — ver nota), cortante de AB, combinación accidental de incendio (viento principal, SCU concomitante), expuesta en ambas caras y ambos cantos, t=30 min.
 
-**Pendiente para próximas corridas:** Parte b, Parte c. (Preguntas 1-5 de la parte teórica y Parte a completas.)
+**Pendiente para próximas corridas:** Parte c. (Preguntas 1-5 de la parte teórica y Partes a, b completas.)
 
 ---
 
@@ -362,5 +362,107 @@ La segunda raíz (H≈79 m) es físicamente absurda para un pórtico de 8 m de l
 **Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
 
 **Referencias:** S08E01 - Estado límite de deflexiones (p.24-27 combinación cuasi-permanente y componentes w_inst/w_creep/w_fin, imagen verificada; p.25 Tabla 3.2 EC5 k_def, imagen verificada, k_def=0.60 para MLE en CS1; p.33-38 flecha neta final/CTE, criterio de apariencia L/300, imagen verificada); S06E02 - Acciones y combinaciones de acciones (definición de la combinación cuasi-permanente, ψ_2); Tabla EN 14080 (`TABLAS.md`, E_0,g,mean=14200 N/mm² para GL32h); análisis estructural clásico (principio de las fuerzas virtuales / método de la carga unitaria en estructuras isostáticas — no es contenido específico de EM, ver `FORMULARIO.md` §"Deflexión de pórticos isostáticos" y `RESUMEN_TEORICO.md` tema 27).
+
+---
+
+### Parte b (24 puntos)
+
+**Enunciado:** "Suponiendo ahora que H=4.00 m, realizar la comprobación a flexocompresión con inestabilidad de la barra AB para la combinación persistente que considera la sobrecarga de uso como acción principal y el viento como acción concomitante. Para la verificación, asumir que el punto crítico del elemento es el central entre los nodos A y B."
+
+**Comprobación que corresponde y por qué:** la barra AB recibe simultáneamente **axil de compresión** (por el efecto arco/pórtico, empuje horizontal transmitido entre A y B) y **flexión propia** (la carga distribuida actúa directamente sobre su longitud, no es una barra biarticulada de esfuerzo axil puro) → corresponde **flexo-compresión** (S07E06). Con H=4.00 m=L/2, la barra AB queda a **45°** respecto a la horizontal, mucho más esbelta que en la Parte a (H pequeño); no hay ningún dato de arriostramiento intermedio ni de correas/tablero sobre el pórtico (a diferencia de otros exámenes donde el enunciado indica explícitamente el arriostramiento, p.ej. `resueltos/Examen 2025-02/RESOLUCION.md` Parte b), por lo que corresponde considerar **ambos efectos de inestabilidad**: pandeo flexional (S07E04, k_c) en las dos direcciones principales de la sección, y vuelco lateral (S07E05, k_crit) del borde comprimido por la flexión — fórmula combinada DIN 1052:2008 de S07E06.
+
+**Desarrollo:**
+
+**1) Combinación de acciones — persistente, SCU principal, viento concomitante (S06E02):**
+
+F_d = γ_G·G_k + γ_Q,SCU·Q_SCU,k + γ_Q,viento·ψ_0,viento·Q_viento,k
+
+Con γ_G=**1.35** (permanente desfavorable: aumenta axil y momento, igual sentido que las demás cargas — no hay ningún término donde la permanente alivie el esfuerzo buscado), γ_Q=1.5, ψ_0,viento=0.6 (dato del enunciado general):
+
+q_AB,d = 1.35×2.4 + 1.5×0.8 + 1.5×0.6×1.2 = 3.24+1.20+1.08 = **5.52 kN/m** (sobre AB)
+q_BC,d = 1.35×2.4 + 1.5×0.8 + 1.5×0.6×0.6 = 3.24+1.20+0.54 = **4.98 kN/m** (sobre BC)
+
+A diferencia de la Parte a (donde ψ_2,viento=0 igualaba la carga en ambas barras), aquí el viento **sí** participa (ψ_0,viento=0.6≠0) y con distinto valor en cada barra → la carga ya **no es simétrica**.
+
+**2) Reacciones (H=4.00 m, geometría ya no simbólica):** A=(0,0), B=(4,4), C=(8,0) → **L_b=√(4²+4²)=5.657 m** (AB y BC, 45° respecto a la horizontal). Por equilibrio global (ΣF_x=ΣF_y=ΣM_A=0) y momento nulo en la rótula B (ΣM_B=0 en la sub-estructura C→B):
+
+**A_x=14.85 kN, A_y=30.46 kN, C_x=−14.85 kN, C_y=28.93 kN**
+
+(A_y≠C_y ahora, por la asimetría de carga entre AB y BC; se verifica A_y+C_y=59.40 kN=q_AB,d·L_b+q_BC,d·L_b, y el momento en B es nulo desde ambas sub-estructuras, confirmando las reacciones).
+
+**3) Esfuerzos de diseño en el punto medio de AB — por qué el punto medio es exactamente el crítico:** para cualquier barra biarticulada en sus dos extremos (M=0 en A y en B) bajo una carga uniformemente repartida a lo largo de toda ella, el momento flector M(s) es una parábola de la forma M(s)=c·s·(s−L_b) (se anula en s=0 y s=L_b por construcción) — el vértice de esa parábola cae **siempre exactamente en s=L_b/2**, independientemente del valor de las reacciones o de la carga en la otra barra. Por eso el enunciado puede indicar el punto medio como el crítico sin ambigüedad; se verifica numéricamente resolviendo M(s) a lo largo de AB (coeficiente de s²: 69√2/50; de s: −276/25) que el máximo cae en s=2√2=2.828 m=L_b/2 exactamente.
+
+N(s), M(s) por el mismo procedimiento de corte que en la Parte a (ahora con la carga real q_AB,d=5.52 kN/m, sin la simplificación simétrica):
+
+**N(A)=−32.04 kN, N(L_b/2)=−21.00 kN, N(B)=−9.96 kN** (compresión decreciente hacia B, N(s) lineal — el punto medio es exactamente el promedio de los extremos)
+
+**M(L_b/2)=−15.61 kN·m** (máximo, con M(A)=M(B)=0)
+
+Se toman los valores de diseño en s=L_b/2: **N_d=21.00 kN (compresión), M_y,d=15.61 kN·m.**
+
+**4) Propiedades de material y sección (GL32h, 100×350 mm², EN 14080, CS1):**
+
+- f_c,0,k=32 N/mm², f_m,k=32 N/mm², E_0,05=11 800 N/mm² (verificado en `TABLAS.md`).
+- **k_mod=0.90**: combinación con SCU (media duración) y viento (corta duración) simultáneos → se usa el k_mod de la acción de **menor duración presente**, corta duración, MLE, CS1 (`TABLAS.md`, Tabla 3.1 EC5).
+- **γ_M=1.25** (MLE, Tabla 2.3 EC5).
+- **k_h**=mín[(600/h)^0.1;1.1]=mín[(600/350)^0.1;1.1]=**1.055** (h=350<600mm).
+- A=100×350=35 000 mm²; W_y=b·h²/6=100×350²/6=2 041 667 mm³.
+
+f_c,0,d = k_mod·f_c,0,k/γ_M = 0.90×32/1.25 = **23.04 N/mm²**
+f_m,d = k_mod·f_m,k·k_h/γ_M = 0.90×32×1.055/1.25 = **24.32 N/mm²**
+
+**5) Pandeo flexional — ambas direcciones principales (S07E04):** sin dato de arriostramiento intermedio ni en el sentido perpendicular al plano del pórtico, se asume **l_ef=L_b=5657 mm en ambos ejes** (barra biarticulada, sin puntos fijos intermedios — la misma hipótesis por defecto que en pilares sin arriostramiento explícito). i_y=0.289h=101.04 mm (pandeo **en el plano** del pórtico, mismo plano que la flexión); i_z=0.289b=28.87 mm (pandeo **fuera del plano**, dirección débil).
+
+λ_y=L_b/i_y=55.99 ; λ_z=L_b/i_z=195.96
+
+λ_rel,y=(λ_y/π)·√(f_c,0,k/E_0,05)=**0.928** ; λ_rel,z=(λ_z/π)·√(f_c,0,k/E_0,05)=**3.248**
+
+β_c=e·π·√(3E_0,05/f_c,0,k)·(f_c,0,k/f_m,k), e=1/1000 (MLE) = (1/1000)×π×√(3×11800/32)×1 = **0.1045**
+
+φ_c,y=0.5·[1+β_c·(λ_rel,y−0.3)+λ_rel,y²]=**0.963** → **k_c,y=1/(φ_c,y+√(φ_c,y²−λ_rel,y²))=0.818**
+
+φ_c,z=0.5·[1+β_c·(λ_rel,z−0.3)+λ_rel,z²]=**5.930** → **k_c,z=1/(φ_c,z+√(φ_c,z²−λ_rel,z²))=0.0918**
+
+k_c,z resulta muy bajo — consecuencia directa de que la barra (350×100 mm², **100 mm** de ancho fuera del plano) no tiene ningún punto arriostrado en sus 5.66 m de longitud según el enunciado; en una estructura real esta dirección se fijaría con correas/tirantes (ver Preguntas 4-5 de este mismo examen, sobre arriostramientos, aunque referidas a otra estructura) — se deja constancia de la hipótesis de "sin arriostramiento intermedio" y su consecuencia.
+
+**6) Vuelco lateral — flexión según el eje y (S07E05):** l_ef=L_b/(k_1·k_ecc), con **k_1=1.13** (viga biapoyada fork-supported, carga uniformemente repartida — Tabla B.3(g) EC5, coincide con la forma parabólica de M(s) del punto 3) y **k_ecc=1** (carga centrada en el eje de la pieza, sin excentricidad):
+
+l_ef=5657/1.13=5006 mm
+
+σ_m,crit=[π·b²/(4·h·l_ef)]·√(1−0.63·b/h)·E_0,05 = [π×100²/(4×350×5006)]×√(1−0.63×100/350)×11800 = **47.90 N/mm²**
+
+λ_rel,m=√(f_m,k/σ_m,crit)=√(32/47.90)=**0.817**
+
+θ_twist=L_b/(1500h)=5657/(1500×350)=0.01077 ; β_θ=θ_twist·(h/b)=0.01077×3.5=**0.0377**
+
+β_m=e·(h/b)·(π/2)·√(E_0,05/G_0,05), con **G_0,05=540 N/mm²** (GL32h, tabulado directamente en EN 14080, `TABLAS.md`) = (1/1000)×3.5×(π/2)×√(11800/540)=**0.0257**
+
+φ_m=0.5·[1+β_θ+β_m·(λ_rel,m−0.55)+λ_rel,m²]=0.5×[1+0.0377+0.0257×0.267+0.667]=**0.856**
+
+**k_crit=1/(φ_m+√(φ_m²−λ_rel,m²))=1/(0.856+√(0.733−0.667))=0.900**
+
+**7) Verificación combinada — flexo-compresión con pandeo y vuelco lateral (S07E06, fórmula DIN 1052:2008, con M_z=0):**
+
+σ_c,0,d=N_d/A=21 000/35 000=**0.600 N/mm²** ; σ_m,y,d=M_y,d/W_y=15 612 918/2 041 667=**7.647 N/mm²**
+
+**Verificación 1 (pandeo en el plano del pórtico, eje y, con vuelco lateral):**
+
+σ_c,0,d/(k_c,y·f_c,0,d) + σ_m,y,d/(k_crit·f_m,d) = 0.600/(0.818×23.04) + 7.647/(0.900×24.32) = 0.0318+0.3496 = **0.381**
+
+**Verificación 2 (pandeo fuera del plano, eje z, sin vuelco lateral — se aplica k_m=0.7 al término de flexión por el acoplamiento biaxial de la fórmula DIN):**
+
+σ_c,0,d/(k_c,z·f_c,0,d) + k_m·σ_m,y,d/f_m,d = 0.600/(0.0918×23.04) + 0.7×7.647/24.32 = 0.2836+0.2201 = **0.504**
+
+**Gobierna la Verificación 2** (pandeo fuera del plano, por la baja rigidez lateral de la sección de 100 mm de ancho sin arriostrar) — pero **ambas cumplen**.
+
+**Resultado final:**
+
+**Coeficiente de verificación a flexo-compresión con inestabilidad = máx(0.381; 0.504) = 0.504 → 50.4% < 100% → CUMPLE.**
+
+(De no existir la limitación de espacio del enunciado, en la práctica correspondería además verificar que el pandeo fuera del plano —k_c,z=0.092, muy penalizado— no gobierne en otras combinaciones más desfavorables, o bien disponer arriostramiento intermedio para acortar la luz de pandeo en esa dirección.)
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación persistente/fundamental, elección de γ_G desfavorable); S07E01 - Flexión simple y tracción-compresión paralela a la fibra (p.8 Tabla 2.3 γ_M, p.9 Tabla 3.1 k_mod, p.12 k_h); S07E04 - Inestabilidad en pilares comprimidos (p.13 e=1/1000 MLE, procedimiento Ayrton-Perry k_c, imagen verificada); S07E05 - Inestabilidad en vigas flexionadas (p.7-8 σ_m,crit sección rectangular, imagen verificada; p.10 l_ef=L/(k1·kecc), imagen verificada; p.12 Tabla B.3 caso (g) k1=1.13 viga biapoyada UDL, imagen verificada; p.15 β_m, β_θ, Tabla 8.2, imagen verificada); S07E06 - Combinación de esfuerzos (p.15 fórmula DIN 1052:2008 flexo-compresión con pandeo y vuelco lateral, imagen verificada); Tabla EN 14080 (`TABLAS.md`, f_c,0,g,k, f_m,g,k, E_0,g,05=11800, G_g,05=540 N/mm² para GL32h); Parte a de esta misma resolución (geometría y método de corte de N(s), M(s) en la barra AB).
 
 ---

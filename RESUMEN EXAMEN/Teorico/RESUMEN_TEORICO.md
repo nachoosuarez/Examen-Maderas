@@ -12,15 +12,15 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Verificaciones estructurales en viguetas de entrepiso | 1 | EM 2026-03 (P4) |
 | Estado límite de deflexiones (ELS) | 3 | EM 2026-03 (P4), EM 2025-03 (P4, P5), 2024-12 (Parte a) |
 | Estado límite de vibraciones en entrepisos (ELS) | 1 | EM 2026-03 (P5) |
-| Combinaciones de acciones ELU (elección de la acción variable principal; combinación accidental) | 2 | EM 2026-03 (Parte a), 2025-02 (Parte a) |
-| Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 2 | EM 2026-03 (Parte a), EM 2025-03 (Parte b) |
-| Flexo-compresión / combinación de esfuerzos | 2 | EM 2026-03 (Parte b), 2025-02 (Parte b) |
+| Combinaciones de acciones ELU (elección de la acción variable principal; combinación accidental) | 3 | EM 2026-03 (Parte a), 2025-02 (Parte a), 2024-12 (Parte b) |
+| Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 3 | EM 2026-03 (Parte a), EM 2025-03 (Parte b), 2024-12 (Parte b) |
+| Flexo-compresión / combinación de esfuerzos | 3 | EM 2026-03 (Parte b), 2025-02 (Parte b), 2024-12 (Parte b) |
 | Comprobación a fuego — método de la sección eficaz | 2 | EM 2026-03 (Parte b), 2025-02 (Parte a) |
 | Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga, modos de falla y carga a ángulo genérico) | 3 | EM 2026-03 (Parte c), 2025-02 (P3, P4, Parte c) |
 | Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
 | Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
 | Contenido de humedad — métodos de medición y parámetros mínimos de caracterización | 1 | EM 2025-03 (P3) |
-| Flexión esviada en correas y vuelco lateral (k_crit) con formato Ayrton-Perry | 1 | EM 2025-03 (Parte a) |
+| Flexión esviada en correas y vuelco lateral (k_crit) con formato Ayrton-Perry | 2 | EM 2025-03 (Parte a), 2024-12 (Parte b) |
 | Uniones tradicionales — ensamble en barbilla simple ("cogote") | 1 | EM 2025-03 (Parte c) |
 | Diferencias conífera/frondosa: en el árbol, macroscópicas y microscópicas | 1 | 2025-02 (P1) |
 | Evaluación de durabilidad, impregnabilidad y tratamientos protectores | 1 | 2025-02 (P2) |
@@ -254,6 +254,7 @@ Puntos conceptuales clave:
 - Si **λ_rel≤0.3**, la pieza no es lo bastante esbelta para que el pandeo gobierne: k_c=1 (se hace la verificación de resistencia simple).
 - El factor de imperfección **e** distingue explícitamente **madera aserrada (e=1/400) de madera laminada encolada (e=1/1000)**: la MLE tiene menor desviación de la rectitud ideal (fabricación más controlada) y por tanto mayor k_c a igualdad de esbeltez — es decir, la MLE es más eficiente frente a pandeo que la madera aserrada de la misma clase resistente.
 - Debe verificarse el pandeo **en ambas direcciones principales** de la sección (y, z) cuando la longitud/condición de apoyo de pandeo difiere entre ambas (p.ej. arriostramientos solo en un plano); gobierna el menor k_c.
+- **Si el enunciado no indica ningún arriostramiento intermedio ni de correas/tablero sobre un pórtico/viga**, la hipótesis por defecto es **l_ef=longitud real de la barra en ambas direcciones** (biarticulada, sin puntos fijos intermedios) — igual que para un pilar sin arriostramiento explícito. En piezas de sección muy alargada (b≪h, p.ej. 100×350mm) esto puede dar una esbeltez fuera-del-plano (eje z, usando i_z=0.289b) mucho mayor que en el plano (eje y, i_y=0.289h) y un k_c,z muy penalizado — resultado matemáticamente correcto que en la práctica señala la necesidad de arriostramiento (correas/tirantes) en esa dirección, no un error de cálculo. Ver aplicación numérica (k_c,y=0.818 vs. k_c,z=0.092) en `resueltos/Examen 2024-12/RESOLUCION.md`, Parte b.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Compresión paralela a la fibra sin/con inestabilidad".
 
@@ -274,7 +275,7 @@ Corresponde verificar la interacción de esfuerzos (axil + flexión) cuando una 
 
 Con dos planos de flexión (M_y y M_z simultáneos) se agrega el término cruzado con **k_red=0.7** (secciones rectangulares) o 1.0 (otras formas) — ver fórmula completa en `FORMULARIO.md`.
 
-**Con efectos de inestabilidad** (pandeo del cordón comprimido y/o vuelco lateral del borde comprimido en flexión, ambos simultáneos): se sustituyen f_c,0,d y f_m,y,d por k_c·f_c,0,d y k_crit·f_m,y,d respectivamente (norma DIN 1052:2008 / EC5) — verificación más severa que la versión sin inestabilidad; **el enunciado debe indicar si corresponde considerarla o no** (en el examen EM 2026-03, Parte b, se indica explícitamente que NO).
+**Con efectos de inestabilidad** (pandeo del cordón comprimido y/o vuelco lateral del borde comprimido en flexión, ambos simultáneos): se sustituyen f_c,0,d y f_m,y,d por k_c·f_c,0,d y k_crit·f_m,y,d respectivamente (norma DIN 1052:2008 / EC5) — verificación más severa que la versión sin inestabilidad; **el enunciado debe indicar si corresponde considerarla o no** (en el examen EM 2026-03, Parte b, se indica explícitamente que NO; en 2024-12, Parte b, el propio título del enunciado "con inestabilidad" ya lo indica). Al aplicar la fórmula DIN 1052:2008 completa (con M_z=0) se obtienen **dos verificaciones** distintas, no una sola: la del eje y (pandeo en el plano de la flexión, acoplado con k_crit) y la del eje z (pandeo fuera del plano, sin k_crit pero con el término de flexión reducido por k_m=0.7) — deben calcularse ambas y gobierna la de mayor coeficiente de aprovechamiento, aunque toda la flexión ocurra en el eje y. Ver desarrollo numérico completo (η_y=0.381, η_z=0.504 gobernante) en `resueltos/Examen 2024-12/RESOLUCION.md`, Parte b.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Flexo-compresión / flexo-tracción (combinación de esfuerzos)".
 
