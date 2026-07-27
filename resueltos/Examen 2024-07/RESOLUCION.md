@@ -235,4 +235,91 @@ Para la estructura de este examen (**Clase de Servicio 3**, Pregunta 1), esto im
 
 ---
 
-**ESTADO: EN CURSO** (Parte teórica completa, 4/4 preguntas resueltas; falta toda la Parte práctica: a, b y c.)
+## Parte práctica
+
+### Parte a (25 puntos)
+
+**Enunciado:** "Realizar la comprobación a flexocompresión con inestabilidad de la viga BC para la combinación accidental de incendio que considera el viento como acción principal y la sobrecarga de uso como acción concomitante. Para la verificación, tener en cuenta que: la viga está arriostrada ante pandeo lateral torsional en todo el largo; la viga está expuesta al fuego en ambas caras laterales y solo en el canto inferior; el tiempo de exposición a fuego es de 30 minutos."
+
+**Comprobación que corresponde y por qué:** la viga BC, por ser parte del pórtico (no una barra biarticulada de esfuerzo axil puro), recibe simultáneamente **axil** (compresión, transmitida por el efecto pórtico desde el pilar AB, empujado por el viento) y **flexión propia** (las cargas gravitatorias actúan directamente sobre su longitud) → corresponde **flexo-compresión** (S07E06), en **situación accidental de incendio** (S07E08, método de la sección eficaz) — ambas comprobaciones se combinan porque el enunciado pide expresamente la flexo-compresión **para** la combinación de incendio, no dos verificaciones independientes. El enunciado indica que la viga está **arriostrada ante pandeo lateral torsional en todo su largo**: esto anula tanto el vuelco lateral (k_crit=1, S07E05) como el pandeo flexional fuera del plano (eje z, sin arriostramiento intermedio que lo sustente sería el que gobernaría, pero al estar impedido el desplazamiento lateral en toda la longitud tampoco hay pandeo en z) — solo queda por verificar el **pandeo flexional en el plano del pórtico (eje y, mismo eje que la flexión)**, con k_c,y.
+
+**Desarrollo:**
+
+**1) Combinación de acciones — accidental de incendio, viento principal (ψ₁), SCU concomitante (ψ₂) (S06E02, datos del enunciado general):**
+
+Situación accidental → sin mayorar (γ=1). El viento actúa **solo sobre AB** (no hay término de viento en BC) y las cargas gravitatorias actúan **solo sobre BC** (no hay carga distribuida en AB en este examen — a diferencia de 2024-12/2025-02):
+
+P_v,fi = ψ₁,viento·P_v,k = 0.5×20 = **10.0 kN** (horizontal, sobre AB, a 1.50 m de A)
+q_BC,fi = q_CP + ψ₂,SCU·q_SCU,k = 1.5 + 0.3×1.0 = **1.80 kN/m** (sobre BC)
+
+**2) Reacciones (A=(0,0) fijo, B=(0,3) rótula, C=(3,3) fijo — geometría en escuadra, Python para el álgebra):**
+
+Equilibrio global (ΣF_x=ΣF_y=ΣM_A=0) + condición de rótula en B (ΣM_B=0 tomando el tramo B-C, que solo recibe la reacción en C y la carga distribuida propia — sin la carga de viento, que actúa en AB):
+
+**A_x = −5.00 kN, A_y = 2.70 kN, C_x = −5.00 kN, C_y = 2.70 kN**
+
+(verificado: A_y+C_y=5.40 kN=q_BC,fi·L ✓; ΣM_C=0 con las 4 fuerzas —A_x,A_y,P_v,fi,q_BC,fi— cierra en 0 ✓). Nótese la simetría numérica A_x=C_x y A_y=C_y — consecuencia de esta geometría y posición de cargas particular (viento a media altura exacta de AB, carga solo en BC), no una propiedad general del pórtico en escuadra.
+
+**3) Esfuerzos de diseño en BC — la viga se comporta como una barra biarticulada con "apoyos" ficticios en B y C:**
+
+Aislando el pilar AB (reacción A + viento, sin la reacción de la rótula en B) se obtiene la fuerza que el pilar transmite a la viga en B: **F_B→BC = (+5.00, +2.70) kN** (fuerza que el pilar ejerce sobre la viga en B). Esta fuerza, junto con la reacción C=(−5.00,+2.70) kN, hace que la viga BC quede cargada exactamente como una **viga biapoyada** con "reacciones" R_B=R_C=2.70 kN (verticales, iguales) y un empuje horizontal constante de compresión H=5.00 kN transmitido de extremo a extremo (sin carga horizontal distribuida en la propia viga) — bajo su carga uniforme q_BC,fi=1.80 kN/m:
+
+**N_d = 5.00 kN (compresión, constante en toda la longitud de BC)**
+
+M(x) = R_B·x − q_BC,fi·x²/2, máximo en x=R_B/q_BC,fi=2.70/1.80=**1.50 m** (=L/2, coincide con el centro por simetría de carga y reacciones):
+
+**M_y,d = 2.025 kN·m** (en el punto medio de BC — el punto crítico, gobierna tanto el axil constante como el momento máximo simultáneamente)
+
+**4) Sección eficaz de incendio (S07E08, t=30 min, GL24h conífera, ρ_g,k=385 kg/m³≥290 → β_n=0.70 mm/min):**
+
+d_char,n = β_n·t = 0.70×30 = **21 mm** ; d_ef = d_char,n + k_0·d_0 = 21 + 1×7 = **28 mm** (k_0=1, t=30min≥20min)
+
+La viga está expuesta **en ambas caras laterales** (las dos caras que reducen el ancho b, exponiéndose por ambos lados) **y solo en el canto inferior** (una única cara, que reduce el canto h desde abajo — el canto superior no está expuesto, protegido p.ej. por la cubierta/tablero que apoya sobre la viga):
+
+**b_fi = b − 2·d_ef = 100 − 56 = 44 mm** ; **h_fi = h − 1·d_ef = 200 − 28 = 172 mm**
+
+A_fi = b_fi·h_fi = 44×172 = **7568 mm²** ; W_fi = b_fi·h_fi²/6 = 44×172²/6 = **216 949 mm³**
+
+**5) Resistencias de cálculo en incendio (S07E08, método de la sección eficaz, `TABLAS.md`):**
+
+f_c,0,d,fi = k_mod,fi·k_fi·f_c,0,g,k/γ_M,fi = 1.00×1.15×24/1.00 = **27.60 N/mm²**
+f_m,d,fi = k_mod,fi·k_fi·f_m,g,k/γ_M,fi = 1.00×1.15×24/1.00 = **27.60 N/mm²**
+
+(k_fi=1.15 para MLE, Tabla 2.1 EC5; k_mod,fi=1.00 y γ_M,fi=1.00, fijos del método de la sección reducida — ambos valores de resistencia coinciden porque f_c,0,g,k=f_m,g,k=24 N/mm² en GL24h). **No se aplica k_h**: el método de la sección eficaz no incorpora el factor de altura (no documentado en `FORMULARIO.md` §"Comprobación a fuego" ni usado en la comprobación de fuego ya resuelta de `resueltos/Examen 2024-12/RESOLUCION.md`, Parte c).
+
+**6) Pandeo flexional en el plano del pórtico — eje y, sobre la sección eficaz de incendio (S07E04):**
+
+l_ef = L_BC = 3000 mm (biarticulada B-C, sin puntos intermedios en el plano del pórtico — el arriostramiento del enunciado es solo frente a pandeo lateral torsional, no en este plano); i_y = 0.289·h_fi = 0.289×172 = **49.71 mm**
+
+λ_y = l_ef/i_y = 3000/49.71 = **60.35**
+
+Se usan los valores **característicos sin reducir** (f_c,0,k, E_0,05) para la esbeltez relativa y el coeficiente de pandeo — el método de la sección eficaz supone que la madera no carbonizada conserva sus propiedades íntegras, solo cambia la geometría (`FORMULARIO.md` §"Comprobación a fuego"):
+
+λ_rel,y = (λ_y/π)·√(f_c,0,k/E_0,05) = (60.35/π)×√(24/9600) = 19.21×0.0500 = **0.9605**
+
+β_c = e·π·√(3·E_0,05/f_c,0,k)·(f_c,0,k/f_m,k), e=1/1000 (MLE) = 0.0031416×√(1200)×1 = **0.1088**
+
+φ_c = 0.5·[1+β_c·(λ_rel,y−0.3)+λ_rel,y²] = 0.5×[1+0.1088×0.6605+0.9226] = **0.9973**
+
+**k_c,y = 1/(φ_c+√(φ_c²−λ_rel,y²)) = 1/(0.9973+√(0.9946−0.9226)) = 1/(0.9973+0.2683) = 0.7903**
+
+**7) Tensiones de cálculo sobre la sección eficaz:**
+
+σ_c,0,d = N_d/A_fi = 5000/7568 = **0.661 N/mm²**
+σ_m,y,d = M_y,d/W_fi = 2 025 000/216 949 = **9.334 N/mm²**
+
+**8) Verificación — flexo-compresión con inestabilidad (S07E06, DIN 1052:2008, `FORMULARIO.md`), sin término M_z (no hay flexión fuera del plano, solo cargas verticales) y con k_crit=1 (arriostrada frente a vuelco lateral en todo el largo):**
+
+η = σ_c,0,d/(k_c,y·f_c,0,d,fi) + σ_m,y,d/(k_crit·f_m,y,d,fi) = 0.661/(0.7903×27.60) + 9.334/(1×27.60)
+
+η = 0.661/21.81 + 9.334/27.60 = 0.0303 + 0.3382 = **0.3685**
+
+**Resultado final: coeficiente de verificación a flexo-compresión con inestabilidad en situación de incendio (t=30 min) ≈ 0.369 (36.8%) → CUMPLE**, con margen amplio — el término de flexión (0.338) domina ampliamente sobre el de compresión con pandeo (0.030): pese a la reducción de sección por carbonización (100×200→44×172 mm², −62% de área), la viga no está cerca de agotar su capacidad en esta combinación, porque tanto el axil de compresión (5.00 kN, moderado) como el momento (2.025 kN·m, bajo, con carga de incendio sin mayorar) resultan pequeños frente a la resistencia remanente.
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación accidental, viento principal con ψ₁, SCU concomitante con ψ₂, sin mayorar); S07E04 - Inestabilidad en pilares comprimidos (procedimiento k_c, Ayrton-Perry, e=1/1000 MLE); S07E05 - Inestabilidad en vigas flexionadas (k_crit=1 si arriostrada, anula el vuelco lateral); S07E06 - Combinación de esfuerzos (p.9-11, formato de flexo-compresión con inestabilidad, DIN 1052:2008); S07E08 - Comprobación a fuego (p.44 Tabla 2.1 k_fi=1.15 MLE; velocidad de carbonización β_n=0.70mm/min MLE conífera; d_ef=d_char,n+k_0·d_0; sección eficaz descontando caras/cantos expuestos — mismo procedimiento que `resueltos/Examen 2024-12/RESOLUCION.md`, Parte c, aquí con exposición asimétrica de 3 caras en vez de 4); `TABLAS.md` (valores GL24h, β_n MLE conífera); Preguntas 1 y 4 de esta misma resolución (Clase de Servicio 3 — no interviene en esta parte porque la comprobación de incendio usa k_mod,fi=1 fijo, no el k_mod de clase de servicio, que sí se usará en la Parte b).
+
+---
+
+**ESTADO: EN CURSO** (Parte teórica completa, 4/4; Parte práctica: a resuelta, faltan b y c.)

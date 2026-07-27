@@ -14,8 +14,8 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Estado límite de vibraciones en entrepisos (ELS) | 1 | EM 2026-03 (P5) |
 | Combinaciones de acciones ELU (elección de la acción variable principal; combinación accidental) | 3 | EM 2026-03 (Parte a), 2025-02 (Parte a), 2024-12 (Parte b) |
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 3 | EM 2026-03 (Parte a), EM 2025-03 (Parte b), 2024-12 (Parte b) |
-| Flexo-compresión / combinación de esfuerzos | 3 | EM 2026-03 (Parte b), 2025-02 (Parte b), 2024-12 (Parte b) |
-| Comprobación a fuego — método de la sección eficaz | 3 | EM 2026-03 (Parte b), 2025-02 (Parte a), 2024-12 (Parte c) |
+| Flexo-compresión / combinación de esfuerzos | 4 | EM 2026-03 (Parte b), 2025-02 (Parte b), 2024-12 (Parte b), 2024-07 (Parte a) |
+| Comprobación a fuego — método de la sección eficaz | 4 | EM 2026-03 (Parte b), 2025-02 (Parte a), 2024-12 (Parte c), 2024-07 (Parte a) |
 | Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga, modos de falla y carga a ángulo genérico) | 3 | EM 2026-03 (Parte c), 2025-02 (P3, P4, Parte c) |
 | Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
 | Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
@@ -302,6 +302,9 @@ Calcula la capacidad portante de la sección remanente **manteniendo inalteradas
 ### Número de caras expuestas y su efecto en la sección eficaz
 
 El descuento d_ef se resta de **cada cara realmente expuesta al fuego**, no automáticamente de las 4 caras de la sección: una viga con sus caras laterales y el canto inferior expuestos pero el canto superior protegido (p.ej. por un forjado/entablonado apoyado encima, o por estar unida a otro elemento en esa cara) tiene **3 caras expuestas** → b_ef=b−2·d_ef (ambos laterales) pero h_ef=h−d_ef (un solo descuento, no dos, porque el canto superior no se carboniza). Confundir esto con una pieza de 4 caras expuestas (exenta, sin ninguna protección) subestimaría la sección eficaz remanente. Ver aplicación numérica (viga GL24h 120×400mm², 3 caras expuestas, t=30min → b_ef=64mm, h_ef=372mm) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a — y el cortante correspondiente sobre esa sección eficaz en el tema 19.
+
+### Combinación con inestabilidad (pandeo/vuelco) en situación de incendio
+Si la comprobación de incendio recae sobre una pieza que además requiere verificar pandeo flexional o vuelco lateral (flexo-compresión con inestabilidad, no solo flexión o compresión simple), la esbeltez se calcula con el radio de giro de la **sección eficaz** (i_ef=0.289·h_ef ó 0.289·b_ef) pero con los valores **característicos de resistencia y rigidez sin reducir** (f_c,0,k, E_0,05 — el método asume que la madera no carbonizada conserva íntegras sus propiedades); la longitud de pandeo l_ef no cambia por el incendio. Ver aplicación completa (viga de pórtico, 3 caras expuestas, k_c,y sobre sección eficaz combinado con flexión) en `resueltos/Examen 2024-07/RESOLUCION.md`, Parte a.
 
 **Formulario asociado:** ver `FORMULARIO.md` §"Comprobación a fuego — método de la sección eficaz (reducida)" y tablas de β_n/k_fi en `TABLAS.md`.
 
