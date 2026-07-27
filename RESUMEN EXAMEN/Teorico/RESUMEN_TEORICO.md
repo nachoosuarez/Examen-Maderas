@@ -32,7 +32,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Ensayo de delaminación (Ensayo Inicial Tipo, EN 14080 Anexo C) | 1 | 2024-12 (P3) |
 | Estabilidad tridimensional y arriostramiento con cruces de San Andrés (mínimo de tensores) | 1 | 2024-12 (P4) |
 | Requisitos de los arriostramientos (rigidez y resistencia) y dimensionado de tensores de acero | 1 | 2024-12 (P5) |
-| Deflexión de pórticos triarticulados (isostáticos) — método de la carga unitaria (trabajo virtual) | 1 | 2024-12 (Parte a) |
+| Deflexión de pórticos triarticulados (isostáticos) — método de la carga unitaria (trabajo virtual) | 2 | 2024-12 (Parte a), 2024-07 (Parte b) |
 | Clases de uso y de servicio — definición y relación | 1 | 2024-07 (P1) |
 
 ---
@@ -800,6 +800,9 @@ Si la carga unitaria virtual se aplica **exactamente en la rótula** que conecta
 `resueltos/Examen 2024-12/RESOLUCION.md`, Parte a: pórtico triarticulado A-B-C (B=cumbrera/rótula), dos barras GL32h de igual longitud, luz L=8.00 m, altura de cumbrera H variable. Bajo la combinación cuasi-permanente (q=2.4+0.3·0.8+0·1.2/0.6=2.64 kN/m en ambas barras, ver tema 5 "atajo por linealidad"), se calcula el descenso vertical instantáneo de B mediante carga unitaria vertical en B — que resulta en m(s)≡0 por el resultado notable de arriba, de forma que δ_inst(H)=w·L_barra(H)⁴/(2·E·A·H²), con L_barra(H)=√((L/2)²+H²). Aplicando (1+k_def) (S08E01, k_def=0.60 para MLE en CS1) e igualando a L/300, se obtiene una ecuación cuadrática en H² con dos raíces (H≈0.2025 m y H≈79.0 m); se descarta la segunda por ser físicamente absurda para un pórtico de 8 m de luz (y por el enunciado, que pide H<1.00 m), quedando **H≈0.2025 m (≈202 mm)**.
 
 Ver aplicación completa en `resueltos/Examen 2024-12/RESOLUCION.md`, Pregunta 5.
+
+### Caso general — punto de interés que NO es la rótula
+Si el punto cuya deflexión se busca **no** coincide con la rótula (p.ej. el punto medio de una de las barras), la carga unitaria virtual ya no cae en el extremo de ambas barras, y en general **si no hay carga horizontal/lateral en la otra barra** (ni en el estado real ni en el virtual), esa otra barra sigue comportándose como una **barra de dos fuerzas** (m≡0, solo axil) — mientras que la barra que contiene el punto de interés desarrolla flexión propia como una viga simplemente apoyada (con las fuerzas transmitidas en sus extremos como "reacciones" ficticias). La deflexión total resulta de la suma de: (a) la deflexión de flexión de esa barra respecto de la cuerda que une sus dos extremos (fórmula estándar de viga biapoyada, p.ej. 5wL⁴/384EI para UDL en el punto medio), más (b) el desplazamiento de cuerpo rígido del extremo de esa barra debido al acortamiento/alargamiento axial de la barra "de dos fuerzas" contigua. Ver aplicación completa (pórtico en escuadra, pilar AB sin carga lateral en la combinación cuasi-permanente → barra de dos fuerzas; viga BC con flexión propia) en `resueltos/Examen 2024-07/RESOLUCION.md`, Parte b.
 
 **Formulario asociado:** ver `FORMULARIO.md` ("Arriostramientos — rigidez y resistencia mínima") y `TABLAS.md` (rangos de k_s, k_f,1, k_f,2).
 

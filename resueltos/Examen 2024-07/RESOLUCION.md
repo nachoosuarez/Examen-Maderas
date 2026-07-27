@@ -322,4 +322,76 @@ Se usan los valores **característicos sin reducir** (f_c,0,k, E_0,05) para la e
 
 ---
 
-**ESTADO: EN CURSO** (Parte teórica completa, 4/4; Parte práctica: a resuelta, faltan b y c.)
+### Parte b (15 puntos)
+
+**Enunciado:** "Calcular la deflexión total vertical cuasipermanente (flecha total de larga duración) del punto medio de la viga BC, según el CTE. Evaluar si la deflexión calculada cumple con el criterio de límite de flecha asociado a la apariencia de la obra según la normativa."
+
+**Comprobación que corresponde y por qué:** Estado Límite de Servicio de deflexiones (S08E01) — flecha **final/a largo plazo** bajo la combinación **cuasi-permanente**, criterio de "apariencia de la obra" (límite L/300, ver `RESUMEN_TEORICO.md` tema 5). El pórtico es isostático (ver "Datos generales"), por lo que corresponde el **método de la carga unitaria** (tema 27), no el método de las fuerzas. A diferencia de la Parte a (que sí tenía viento), en la combinación cuasi-permanente **ψ₂,viento=0** (dato del enunciado general) → el viento **no aporta nada**, y el pilar AB queda **sin ninguna carga lateral** en esta combinación: se convierte en una barra de dos fuerzas (dos-fuerza = solo carga en sus extremos, A y B) que trabaja **exclusivamente a axil**, sin flexión — esto simplifica notablemente el cálculo frente al caso general.
+
+**Desarrollo:**
+
+**1) Carga cuasi-permanente (S06E02, S08E01 p.24-27):**
+
+q_qp = ΣG_k + Σψ₂,i·Q_k,i → sobre BC: q_BC,qp = q_CP + ψ₂,SCU·q_SCU = 1.5 + 0.3×1.0 = **1.80 kN/m** ; sobre AB: **0** (ψ₂,viento=0, dato del enunciado — el viento no interviene en absoluto en esta combinación).
+
+**2) Reacciones — sin ninguna carga horizontal, el pórtico no desarrolla empuje (Python para el álgebra):**
+
+Con equilibrio global + condición de rótula en B (mismo procedimiento que la Parte a, ahora sin el término de viento):
+
+**A_x = 0, A_y = 2.70 kN, C_x = 0, C_y = 2.70 kN**
+
+A diferencia de la Parte a (donde el viento generaba un empuje horizontal A_x=C_x=−5.00 kN), aquí **no hay ninguna fuerza horizontal actuando ni transmitida**: el pórtico, bajo carga puramente vertical y simétrica sobre BC, con AB libre de carga directa, no desarrolla empuje. Verificando el equilibrio de AB de forma aislada (reacción en A + fuerza que le transmite la rótula en B, sin ninguna otra carga): A_x=0 y sin momento en ningún punto de AB (nada que lo genere) → **AB es una barra de dos fuerzas, trabajando a axil puro**: N_AB = A_y = **2.70 kN (compresión)**, constante en toda su longitud.
+
+**3) La viga BC también resulta sin axil — se comporta como una viga biapoyada simple:**
+
+Aislando la fuerza que el pilar transmite a la viga en B: (F_x,F_y)=(0, 2.70) kN — **sin componente horizontal**. La viga BC queda entonces cargada como una **viga simplemente apoyada** (reacciones verticales R_B=R_C=2.70 kN, sin ningún empuje axial: N_BC=0) bajo su carga uniforme q_BC,qp=1.80 kN/m — a diferencia de la Parte a, donde el viento sí inducía compresión en BC.
+
+**4) Método de la carga unitaria — estado virtual (carga unitaria vertical P=1 en el punto medio de BC, tema 27):**
+
+Por el mismo procedimiento (equilibrio global + rótula en B) aplicado a P=1 en el punto medio de BC (x=1.50 m desde B): **A_xv=0, A_yv=0.50 kN, C_xv=0, C_yv=0.50 kN** — de nuevo **sin componente horizontal** (el estado virtual, con una carga vertical puntual centrada en BC, resulta igual de "descargado" lateralmente que el estado real). En consecuencia, también en el estado virtual **AB es una barra de dos fuerzas** (n_AB=A_yv=0.50 kN) y **BC no tiene axil virtual** (n_BC=0) — la viga BC, aislada, se comporta exactamente como una viga biapoyada con una carga puntual unitaria en el centro.
+
+**5) Componentes de la deflexión — por qué NO hay término de axil en BC ni de flexión en AB:**
+
+Con N_BC=0 en ambos estados (real y virtual) y M_AB≡0 en ambos estados (AB sin flexión, barra de dos fuerzas), la integral de trabajo virtual (tema 27) se reduce a solo dos términos no nulos:
+
+δ_inst = ∫_BC [M(x)·m(x)/(E·I_BC)] dx + ∫_AB [N·n/(E·A_AB)] dy
+
+El primer término es exactamente la deflexión de flexión de una viga simplemente apoyada bajo carga uniforme, en su punto medio (fórmula estándar, consistente con el resultado de la integral de trabajo virtual para este caso — S08E01/mecánica de estructuras); el segundo es el acortamiento axial de AB (bajo compresión N_AB=2.70 kN real, con fuerza virtual n_AB=0.50 kN), que se traduce en un **descenso rígido del punto B** (y, por tanto, de toda la viga BC solidaria a él) — a diferencia de la Parte a de `resueltos/Examen 2024-12/RESOLUCION.md` (donde el punto de interés era la propia rótula, y el término de flexión se anulaba en cambio), aquí es el término de **flexión el que domina** y el axial el que resulta ser una corrección pequeña adicional.
+
+**6) Propiedades de sección y material (GL24h, EN 14080, `TABLAS.md`; ELS → módulo medio, no E_0,05):**
+
+- **E_0,g,mean = 11 500 N/mm²** (GL24h).
+- Viga BC: I_BC = b·h³/12 = 100×200³/12 = **66 666 667 mm⁴** (b=100mm, h=200mm — mismos ejes que la Parte a).
+- Pilar AB: sección doble, A_AB = 2×(60×100) = **12 000 mm²** (suma de las áreas de los dos cordones — no interviene el momento de inercia del compuesto, porque AB trabaja aquí a axil puro, sin pandeo ni flexión que verificar en un ELS de deflexiones).
+
+**7) Cálculo numérico (Python):**
+
+δ_bending = 5·q_BC,qp·L⁴/(384·E·I_BC) = 5×0.0018×3000⁴/(384×11.5×66 666 667) = **2.476 mm**
+
+δ_axial = N_AB·n_AB·H/(E·A_AB) = 2.70×0.50×3000/(11.5×12 000) = **0.0293 mm** (contribución casi despreciable frente a la flexión — la rigidez axial de la sección compuesta de 12 000 mm² es muy alta comparada con la rigidez a flexión de la viga esbelta)
+
+**δ_inst = δ_bending + δ_axial = 2.476 + 0.029 = 2.506 mm**
+
+**8) Deformación diferida y total (S08E01, k_def de Clase de Servicio 3 — Pregunta 1 de esta resolución):**
+
+MLE, **Clase de Servicio 3 → k_def=2.00** (`TABLAS.md` §"EC5 — Tabla 3.2" — el valor más alto de la tabla, coherente con la exposición exterior de la estructura ya establecida en la Pregunta 1):
+
+**δ_total = (1+k_def)·δ_inst = 3.00×2.506 = 7.517 mm**
+
+**9) Verificación frente al límite de apariencia (CTE, L/300, S08E01):**
+
+Con L=L_BC=3.00 m (luz de la propia viga que se está verificando):
+
+L/300 = 3000/300 = **10.0 mm**
+
+δ_total = 7.517 mm < L/300 = 10.0 mm → **CUMPLE**
+
+**Resultado final: δ_total ≈ 7.52 mm (< L/300 = 10.0 mm) → CUMPLE el criterio de apariencia de la obra.** El coeficiente de aprovechamiento de la deflexión es δ_total/(L/300) = 7.517/10.0 ≈ **0.752 (75.2%)** — cumple, aunque con menos margen que la Parte a, reflejo directo del k_def=2.00 de la Clase de Servicio 3 (el doble que en CS1, ver Pregunta 4): en un ambiente interior con CS1, la misma viga habría dado δ_total=(1.60)×2.506≈4.01 mm, muy por debajo del límite.
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación cuasi-permanente, ψ₂); S08E01 - Estado límite de deflexiones (p.24-27 combinación cuasi-permanente; p.25 Tabla 3.2 EC5 k_def; p.33-38 criterio de apariencia, límite L/300); `RESUMEN_TEORICO.md` tema 27 (método de la carga unitaria en pórticos isostáticos, aplicado aquí a un punto que NO es la rótula, a diferencia de `resueltos/Examen 2024-12/RESOLUCION.md`, Parte a); Pregunta 1 de esta resolución (Clase de Servicio 3 → k_def=2.00); `TABLAS.md` (E_0,g,mean GL24h, Tabla 3.2 EC5).
+
+---
+
+**ESTADO: EN CURSO** (Parte teórica completa, 4/4; Parte práctica: a y b resueltas, falta c.)
