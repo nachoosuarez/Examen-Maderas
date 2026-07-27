@@ -111,4 +111,44 @@ Esta clasificación condiciona todo el resto del examen: los valores de cálculo
 
 ---
 
-**ESTADO: EN CURSO** (Pregunta 1/4 de la parte teórica resuelta; faltan Preguntas 2-4 y toda la Parte práctica a/b/c.)
+### Pregunta 2 (12 puntos)
+
+**Enunciado:** "Suponiendo que la estructura se construya con madera aserrada de origen nacional, ¿qué especie recomendaría utilizar? ¿Sugeriría algún tratamiento protector para la madera? De ser afirmativo, especifique y desarrolle."
+
+**Concepto:** la elección de especie para madera aserrada **estructural** de origen nacional no es solo una cuestión de propiedades mecánicas de la madera en sí, sino de qué especie cuenta efectivamente con **clasificación estructural normalizada y certificada** en Uruguay (S01E03 p.17) — con esa especie ya elegida, la necesidad de tratamiento protector se decide comparando la clase de uso de la estructura (CU3.1, determinada en la Pregunta 1) contra la durabilidad natural de esa especie (EN 350-2, procedimiento en cadena de `RESUMEN_TEORICO.md` §18).
+
+**Desarrollo:**
+
+**1) Especie recomendada — pino (*P. taeda*/*P. elliottii*) (S01E03 p.16-17, imagen verificada):**
+
+Uruguay depende casi exclusivamente de plantaciones forestales de rápido crecimiento —pino y eucalipto, Ley Forestal N.º 15.939 (1987)— con más del 70% certificado FSC/ISO14001: *E. globulus* (38%), *E. grandis* (24%), *P. taeda* (20%), *P. elliottii* (5%). Sin embargo, para **madera aserrada** (no para productos de ingeniería), el mercado nacional solo ofrece **certificación de calidad estructural para la madera de pino** (p.ej. Arboreal, bajo UNIT 1261:2018) — **la madera aserrada de eucalipto se comercializa sin certificación de calidad estructural** en el país, aunque exista una norma de clasificación visual específica para ella (UNIT 1262). Es decir: aunque el eucalipto (*E. grandis* en particular) tiene mejores indicadores de durabilidad natural que el pino (ver punto 2), **no es la opción recomendable para madera aserrada estructural nacional hoy**, porque no hay garantía normativa/certificada de que una pieza dada cumpla la clase resistente asumida en el cálculo — un punto crítico para cualquier verificación de EM, que parte siempre de un valor característico de tabla (EN 338, vía UNIT 1261) asociado a una clasificación visual certificada.
+
+**→ Especie recomendada: pino (*Pinus taeda* o *Pinus elliottii*), clasificado visualmente según UNIT 1261:2018** (ver `RESUMEN_TEORICO.md` §1), asignado a clase resistente **C14** (calidad EC1) o **C18/C22** aprox. (calidad EC0, según la correlación de la norma) — la calidad exacta depende del rendimiento de aserrío y clasificación de cada partida, pero el punto central de la respuesta es la disponibilidad de **certificación estructural**, no la clase resistente numérica en sí.
+
+**2) ¿Necesita tratamiento protector? — SÍ (evaluación en cadena, S05E02 p.28, `RESUMEN_TEORICO.md` §18):**
+
+- **Clase de uso de destino:** CU3.1 (Pregunta 1) — exterior, sin contacto con el suelo, sin acumulación de agua.
+- **Durabilidad natural del pino nacional (EN 350-2, por asignación desde procedencia centro/norteamericana, sin ensayo local, S05E02 p.37):** **no durable** frente a hongos, **sensible** a insectos. Además, las plantaciones uruguayas son de **ejemplares jóvenes que no llegan a formar duramen** — la pieza aserrada se comporta en la práctica **toda como albura** (Clase 5/no durable frente a hongos, siempre atacable frente a insectos, por definición — ver `RESUMEN_TEORICO.md` §18).
+- **Conclusión:** la durabilidad natural del pino **no alcanza** para CU3.1 (que exige, como mínimo, cierta resistencia a humectación intermitente exterior) → **se requiere tratamiento protector**.
+
+**3) Impregnabilidad — ¿la especie admite el tratamiento? SÍ (EN 350-2, S05E02 p.42-44):**
+
+La albura es, en general, impregnable en la mayoría de las especies, y el pino nacional —al no formar duramen— es efectivamente toda albura: **impregnable**, lo que hace viable el tratamiento en profundidad.
+
+**4) Tratamiento recomendado — impregnación en profundidad, nivel NP2 (CTE-SE-M, S05E02 p.51-57, `TABLAS.md`):**
+
+Para CU3.1 se exige un nivel de penetración **NP2** (penetración media, ≥3 mm) — insuficiente la protección meramente superficial (NP1: pinturas, barnices, lasures), que solo alcanza para CU1-CU2. Se recomienda **impregnación a presión** con una formulación apta para exterior expuesto sin contacto con el suelo (S05E04 p.12-13): **amonio cuaternario de cobre (ACQ)**, **cromo-cobre-boro (CCB)**, o **Cu-HDO** — no corresponde creosota ni CCA (reservadas a CU4/CU5, contacto con suelo/agua, y además restringidas normativamente en varias jurisdicciones: Directivas UE 1998/8/CE, 2003/2/CE, REACH).
+
+**5) Aspectos adicionales a considerar (S05E02 p.59-61, S05E03):**
+
+- **Momento de aplicación:** al ser madera aserrada simple (no MLE), el tratamiento se aplica sobre la **pieza terminada** (tras el mecanizado de aristas, cortes y taladros de las uniones — no dejar puntos sin proteger).
+- **Complementariedad con protección por diseño (S05E03):** el enunciado ya indica que "los detalles constructivos están diseñados para evitar que el agua permanezca en contacto prolongado con la madera" (lo que de hecho define la CU3.1, Pregunta 1) — esto reduce el riesgo pero **no sustituye** el tratamiento químico; ambas medidas son complementarias, no alternativas.
+- **Alternativa sin biocidas (mencionable, no la recomendación principal):** modificación térmica o química (acetilación/furfurilación) mejorarían durabilidad sin biocidas, pero la modificación térmica **reduce resistencia mecánica** — poco adecuada para un elemento estructural como el pilar/viga de la Parte práctica; se prioriza la impregnación química convencional (NP2) como solución estándar y de menor compromiso mecánico.
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S01E03 - Contexto nacional (p.16 especies forestales y superficie plantada, imagen verificada; p.17 "Madera aserrada: madera de pino con certificación de calidad estructural (Arboreal); madera de eucalipto sin certificación de calidad estructural", imagen verificada); S05E02 - Clases de uso, durabilidad e impregnabilidad (p.28 diagrama de decisión; p.37 durabilidad/sensibilidad de *P. taeda*/*P. elliottii*; p.42-44 impregnabilidad; p.51-57 niveles de penetración NP1-NP6; p.59-61 momento de aplicación del tratamiento); S05E04 - Tratamientos protectores (formulaciones por destino; modificación térmica/química); Pregunta 1 de esta misma resolución (clasificación CU3.1); `RESUMEN_TEORICO.md` §18 (desarrollo conceptual completo, ya aplicado en `resueltos/Examen 2025-02/RESOLUCION.md`, Pregunta 2).
+
+---
+
+**ESTADO: EN CURSO** (Preguntas 1-2/4 de la parte teórica resueltas; faltan Preguntas 3-4 y toda la Parte práctica a/b/c.)

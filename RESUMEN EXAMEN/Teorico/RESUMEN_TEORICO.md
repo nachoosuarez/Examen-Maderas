@@ -23,7 +23,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Flexión esviada en correas y vuelco lateral (k_crit) con formato Ayrton-Perry | 2 | EM 2025-03 (Parte a), 2024-12 (Parte b) |
 | Uniones tradicionales — ensamble en barbilla simple ("cogote") | 1 | EM 2025-03 (Parte c) |
 | Diferencias conífera/frondosa: en el árbol, macroscópicas y microscópicas | 1 | 2025-02 (P1) |
-| Evaluación de durabilidad, impregnabilidad y tratamientos protectores | 1 | 2025-02 (P2) |
+| Evaluación de durabilidad, impregnabilidad y tratamientos protectores | 2 | 2025-02 (P2), 2024-07 (P2) |
 | Cortante en vigas de madera (ELU) — tensión parabólica y factor k_cr | 2 | 2025-02 (Parte a), 2024-12 (Parte c) |
 | Vigas hiperestáticas con apoyo elástico (puntal/pilar como resorte axial) — método de las fuerzas | 1 | 2025-02 (Parte a) |
 | Pilares compuestos (2/3/4 cordones con separadores/presillas) — esbeltez efectiva, Anexo F EC5 | 1 | 2025-02 (Parte b) |
@@ -520,6 +520,11 @@ La necesidad de tratamiento protector se decide comparando dos variables indepen
 
 ### Caso de las especies estructurales uruguayas (S05E02 p.37, 39)
 *P. taeda*/*P. elliottii* (por asignación desde EN 350-2, sin datos locales): no durables frente a hongos, sensibles a insectos. *E. grandis* (Böthig et al. 2008, Uruguay): madera adulta/transición durable frente a *G. trabeum*, madera juvenil solo moderadamente durable; moderada a seriamente atacable por termitas. En ambos casos, las plantaciones uruguayas son de **ejemplares jóvenes que no forman duramen** → toda la pieza se comporta como albura: **no durable, pero impregnable** — por eso en la práctica uruguaya casi siempre debe evaluarse el tratamiento para cualquier uso con exposición a humedad.
+
+### ¿Qué especie recomendar para madera aserrada estructural nacional? (S01E03 p.17, imagen verificada)
+Independientemente de cuál especie tenga mejor durabilidad natural, en Uruguay **solo la madera aserrada de pino cuenta con certificación de calidad estructural** en el mercado (p.ej. Arboreal, bajo UNIT 1261:2018) — **la madera aserrada de eucalipto se comercializa sin esa certificación**, aunque exista una norma de clasificación visual propia (UNIT 1262). Por eso, para un elemento **aserrado** (no MLE) que deba verificarse contra una clase resistente característica de tabla, se recomienda **pino** (*P. taeda*/*P. elliottii*), no eucalipto, pese a que el eucalipto (*E. grandis*) tenga mejor durabilidad natural (ver arriba) — la disponibilidad de clasificación estructural certificada pesa más que la durabilidad natural en la elección de especie. (Nota: esta limitación es específica de la madera **aserrada**; para MLE, tanto de pino como de eucalipto, sí existe certificación nacional — S01E03 p.18.)
+
+Ver aplicación completa en `resueltos/Examen 2024-07/RESOLUCION.md`, Pregunta 2 (estructura exterior CU3.1 → pino nacional + impregnación NP2, ACQ/CCB/Cu-HDO).
 
 ### Niveles de penetración exigidos por clase de uso (CTE-SE-M, S05E02 p.51-57)
 NP1 (superficial, CU1-CU2) → **NP2 (media, ≥3mm, CU3.1)** → NP3 (media, ≥6mm, CU3.2) → NP5 (profunda, total en albura, CU4) → NP6 (profunda, total en albura+6mm en duramen, CU5). **Desde CU3.1 en adelante la protección superficial (NP1) ya no alcanza** — se exige penetración en profundidad.
