@@ -151,4 +151,88 @@ Para CU3.1 se exige un nivel de penetración **NP2** (penetración media, ≥3 m
 
 ---
 
-**ESTADO: EN CURSO** (Preguntas 1-2/4 de la parte teórica resueltas; faltan Preguntas 3-4 y toda la Parte práctica a/b/c.)
+### Pregunta 3 (9 puntos)
+
+**Enunciado:** "Además de la durabilidad, ¿qué otros aspectos estructurales se ven afectados por el contenido de humedad en la madera?"
+
+**Concepto:** por debajo del punto de saturación de las fibras (PSF≈30%), el contenido de humedad (CH) de la madera afecta simultáneamente dos aspectos de interés estructural, además de la durabilidad (biótica): la **resistencia mecánica y la rigidez** (con distinta sensibilidad según la propiedad y el modo de esfuerzo) y la **estabilidad dimensional** (hinchazón/merma, anisótropa según la dirección) — ambos, a diferencia de la durabilidad, son fenómenos **físico-mecánicos** intrínsecos a la madera como material, no una interacción con agentes bióticos externos.
+
+**Desarrollo:**
+
+**1) Resistencia mecánica y módulo de elasticidad (S02E03 p.65, imagen verificada):**
+
+"Para contenido de humedad < 30% = P.S.F.": a mayor contenido de humedad de la madera, **disminuyen tanto la resistencia como el módulo de elasticidad** — y viceversa, madera más seca (hasta CH=0%) es más resistente y más rígida. Esta sensibilidad **no es uniforme entre propiedades**:
+
+| Propiedad mecánica | Sensibilidad al contenido de humedad |
+|---|---|
+| Resistencia a **compresión paralela** | **Muy sensible** al contenido de humedad |
+| Resistencia a **tracción paralela** | Poca influencia — en madera con muchos defectos (nudos, etc.), la resistencia ya está gobernada por las singularidades, no tanto por el CH |
+| Resistencia a **flexión** | Poca influencia **en los valores característicos** (aunque interviene en el ensayo, el efecto queda diluido frente a la variabilidad natural que domina el percentil 5%) |
+
+Los propios ensayos normalizados para determinar las propiedades mecánicas (EN 408, ver `RESUMEN_TEORICO.md` §3) se realizan en condiciones controladas de **20±2°C y 65±5%HR** (H.E.H.≈12% en coníferas) precisamente para poder comparar resultados entre laboratorios/ensayos sin la interferencia de esta sensibilidad al CH — de ahí que los valores característicos de tabla (EN 338/EN 14080) estén referidos, por convención, a **CH=12%** (ver tema 14).
+
+**2) Estabilidad dimensional — hinchazón y merma (S02E02 p.27-33, imagen verificada):**
+
+Por debajo del PSF, la madera es un material **higroscópico**: sus dimensiones cambian con el contenido de humedad ambiental — **hinchazón** (aumento de dimensiones) si sube el CH, **merma o contracción** (disminución) si baja, hasta CH=0% (madera anhidra). Es un fenómeno **anisótropo** (distinta magnitud según la dirección respecto a la fibra: tangencial > radial ≫ axial/longitudinal — ver anatomía de la madera, disposición de fibras y radios leñosos), cuantificado mediante el **coeficiente de contracción volumétrica** C_v=(V_s−V_0)/V_0×100 y los coeficientes de contracción radial/tangencial (ver `RESUMEN EXAMEN/Formulario/FORMULARIO.md` si se agrega fórmula en un examen futuro que la requiera para el cálculo).
+
+**Relevancia estructural** (no solo un fenómeno físico aislado): los cambios dimensionales cíclicos por variación de humedad ambiental, en un elemento **restringido** (p.ej. por una unión rígida, o por estar encolado a otras láminas con distinto CH — ver ensayo de delaminación, `RESUMEN_TEORICO.md` §24), inducen **tensiones internas** que pueden provocar fendas, alabeos, o —en el caso particular de la MLE— delaminación en la línea de cola. En piezas de gran escuadría o de sección compuesta, la merma diferencial entre caras puede además afectar el ajuste geométrico de las uniones (holguras, como en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a) a lo largo de la vida útil de la estructura.
+
+**Resumen — tres aspectos afectados por el CH (uno biótico, dos físico-mecánicos):**
+
+| Aspecto | Efecto de ↑CH (hasta PSF) | Referencia |
+|---|---|---|
+| Durabilidad (biótica) | ↑ riesgo de ataque de hongos/insectos (Pregunta 2) | S05E02 |
+| Resistencia y rigidez | ↓ resistencia (esp. compresión ∥) y ↓ E | S02E03 p.65 |
+| Estabilidad dimensional | Hinchazón (anisótropa); ↓CH → merma/contracción | S02E02 p.27-33 |
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S02E02 - Propiedades físicas (p.15-25 higroscopia y contenido de humedad de equilibrio; p.27 estabilidad dimensional, hinchazón/merma, PSF=30%, imagen verificada; p.31-32 coeficientes de contracción volumétrica/radial/tangencial); S02E03 - Propiedades mecánicas (p.65 efecto del CH<PSF en resistencia y E, sensibilidad diferenciada por propiedad, imagen verificada); S03E04 - Madera laminada encolada 2 (contexto del ensayo de delaminación como consecuencia de tensiones por gradiente de humedad, `RESUMEN_TEORICO.md` §24); `RESUMEN_TEORICO.md` §14 (contenido de humedad, métodos de medición, ya enriquecido con este examen).
+
+---
+
+### Pregunta 4 (9 puntos)
+
+**Enunciado:** "¿Cómo se incorpora en el cálculo estructural el efecto del contenido de humedad en los aspectos estructurales mencionados?"
+
+**Concepto:** el efecto del contenido de humedad (CH) se incorpora al cálculo de dos formas complementarias y en dos etapas distintas del proceso: (1) **normalizando** los valores característicos de tabla a una referencia fija (CH=12%, EN 384), de modo que la comparación entre especies/clases resistentes sea consistente; y (2) **corrigiendo** esos valores de tabla, mediante los coeficientes de la Clase de Servicio (Pregunta 1) — **k_mod** para resistencia (ELU) y **k_def** para deformación diferida (ELS) — a la condición higrotérmica real de la estructura en servicio, que en general no es CH=12%.
+
+**Desarrollo:**
+
+**1) Los valores característicos de tabla ya están referidos a CH=12% (EN 384, tema 14):**
+
+Los ensayos normalizados que producen f_m,k, E_0, ρ_k, etc. (EN 408) se realizan a 20±2°C/65±5%HR → H.E.H.≈12% en coníferas — por lo que las tablas de clases resistentes (EN 338 madera aserrada, EN 14080 MLE, ver `TABLAS.md`) son directamente comparables entre sí porque **todas** están normalizadas a esa misma referencia. Este primer paso es una convención de caracterización del material, no todavía una corrección de cálculo.
+
+**2) Corrección de resistencia — k_mod (S07E01 p.6, 9; Pregunta 1 de esta resolución):**
+
+La fórmula general de valor de cálculo del EC5 (S07E01 p.6):
+
+X_d = k_mod·(X_k·k_h/γ_M)·k_sys
+
+incorpora **k_mod** ("factor de modificación que tiene en cuenta el efecto de la duración de la carga **y del contenido de humedad**") como reductor del valor característico X_k. El contenido de humedad entra a través de la **Clase de Servicio** (S07E01 p.9, Tabla 3.1 EC5, `TABLAS.md` §"EC5 — Tabla 3.1"): a mayor clase de servicio (mayor H.E.H. esperado en servicio, Pregunta 1), **menor k_mod** para una misma duración de carga — p.ej. para MLE en corta duración: k_mod=0.90 en CS1/CS2 mismo valor, pero **0.70 en CS3** (más penalizado); en instantánea: 1.10 en CS1/CS2 vs. **0.90 en CS3**. Es decir, el efecto de la humedad se traduce directamente en un **factor multiplicativo menor que 1** aplicado sobre f_k, reflejando la pérdida de resistencia observada en la Pregunta 3 (punto 1) para condiciones de servicio más húmedas que la referencia de ensayo (12%).
+
+**3) Corrección de deformación — k_def (S08E01, Tabla 3.2 EC5, `TABLAS.md` §"EC5 — Tabla 3.2"):**
+
+Para el estado límite de servicio (deflexiones, S08E01), la deformación **diferida** (fluencia, agravada por los ciclos de secado-humectación en servicio) se calcula como w_creep=w_inst·k_def, con **k_def función únicamente de la clase de servicio** (no de la duración de carga, a diferencia de k_mod): k_def=0.60 (CS1), 0.80 (CS2), **2.00 (CS3)** para MLE/madera maciza — en CS3 la deformación diferida llega a **duplicar** la instantánea, reflejo directo de que un ambiente con H.E.H. sistemáticamente alto (>20%, Pregunta 1) agrava mucho más el flujo plástico/viscoelástico de la madera que un ambiente estable y seco (CS1).
+
+**4) La estabilidad dimensional (hinchazón/merma) NO se corrige con un coeficiente de cálculo estructural directo:**
+
+A diferencia de la resistencia y la rigidez (puntos 2-3), el efecto dimensional (Pregunta 3, punto 2) **no entra en la ecuación de verificación de tensiones ni de deformaciones** — se gestiona en cambio mediante **especificación de producto y detalle constructivo**: exigencias de CH de fabricación/puesta en obra dentro de rangos acotados (p.ej. la exigencia de diferencia <5% entre láminas adyacentes en la fabricación de MLE, `RESUMEN_TEORICO.md` §23, precisamente para no generar tensiones internas por movimiento diferencial), tolerancias geométricas en uniones que absorban la merma esperada, y protección por diseño (S05E03) que reduzca la amplitud de los ciclos de humectación-secado en servicio. Es decir: el CH afecta la resistencia y la rigidez **dentro** del formato de cálculo (vía k_mod/k_def), mientras que su efecto dimensional se controla **fuera** del formato de cálculo, en la etapa de fabricación/diseño de detalle.
+
+**Resumen — mecanismo de incorporación de cada aspecto:**
+
+| Aspecto (Pregunta 3) | ¿Cómo se incorpora al cálculo? | Coeficiente/mecanismo |
+|---|---|---|
+| Resistencia y rigidez (ELU) | Corrección multiplicativa sobre X_k | **k_mod** (función de Clase de Servicio + duración de carga) |
+| Deformación diferida (ELS) | Corrección multiplicativa sobre w_inst | **k_def** (función solo de Clase de Servicio) |
+| Estabilidad dimensional | No hay coeficiente de verificación — se gestiona en fabricación/detalle constructivo | Límites de CH de fabricación, tolerancias de unión, protección por diseño |
+
+Para la estructura de este examen (**Clase de Servicio 3**, Pregunta 1), esto implica que la Parte práctica deberá usar, en cada comprobación ELU, el **k_mod de CS3** (más desfavorable que CS1/CS2, `TABLAS.md`) y, en la Parte b (deflexión), **k_def=2.00** — el valor más alto de la tabla, reflejo directo de la exposición exterior de la estructura.
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S07E01 - Flexión simple y tracción-compresión paralela a la fibra (p.6 fórmula general X_d=k_mod·(X_k·k_h/γ_M)·k_sys; p.9 Tabla 3.1 EC5, k_mod por clase de servicio y duración, imagen verificada); S08E01 - Estado límite de deflexiones (Tabla 3.2 EC5, k_def por clase de servicio); S03E03/S03E04 - Madera laminada encolada (exigencia de diferencia de CH<5% entre láminas adyacentes, control dimensional en fabricación); S05E03 - Protección por diseño; Preguntas 1 y 3 de esta misma resolución (Clase de Servicio 3 de la estructura; aspectos afectados por el CH); `TABLAS.md` §"EC5 — Tabla 3.1" y §"EC5 — Tabla 3.2".
+
+---
+
+**ESTADO: EN CURSO** (Parte teórica completa, 4/4 preguntas resueltas; falta toda la Parte práctica: a, b y c.)

@@ -19,7 +19,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga, modos de falla y carga a ángulo genérico) | 3 | EM 2026-03 (Parte c), 2025-02 (P3, P4, Parte c) |
 | Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
 | Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
-| Contenido de humedad — métodos de medición y parámetros mínimos de caracterización | 1 | EM 2025-03 (P3) |
+| Contenido de humedad — métodos de medición y parámetros mínimos de caracterización; aspectos estructurales afectados (resistencia, rigidez, estabilidad dimensional) y su incorporación al cálculo (k_mod, k_def) | 2 | EM 2025-03 (P3), 2024-07 (P3, P4) |
 | Flexión esviada en correas y vuelco lateral (k_crit) con formato Ayrton-Perry | 2 | EM 2025-03 (Parte a), 2024-12 (Parte b) |
 | Uniones tradicionales — ensamble en barbilla simple ("cogote") | 1 | EM 2025-03 (Parte c) |
 | Diferencias conífera/frondosa: en el árbol, macroscópicas y microscópicas | 1 | 2025-02 (P1) |
@@ -437,7 +437,22 @@ El contenido de humedad (CH) es una variable de control crítica en la caracteri
 
 Estas tres propiedades (ρ, E₀, f_m), procesadas estadísticamente (percentil 5% o valor medio, EN 384/EN 14358), alimentan la asignación de clases resistentes (EN 338) y la calibración de máquinas de clasificación mecánica (EN 14081-2, ver tema 2).
 
-**Formulario asociado:** ver `FORMULARIO.md` §"Contenido de humedad — métodos de medición (caracterización)".
+### Aspectos estructurales afectados por el CH, además de la durabilidad (S02E02 p.27-33, S02E03 p.65)
+
+Por debajo del PSF (30%), el CH afecta dos fenómenos físico-mecánicos, distintos del riesgo biótico (durabilidad, tema 18):
+
+- **Resistencia y módulo de elasticidad (S02E03 p.65, imagen verificada):** a mayor CH, menor resistencia y menor E — con sensibilidad **distinta por propiedad**: compresión paralela muy sensible al CH; tracción paralela poco afectada (gobernada por defectos); flexión con poca influencia en los valores característicos. Por esto los ensayos normalizados (EN 408) se realizan a 20±2°C/65±5%HR (H.E.H.≈12% coníferas) — los valores de tabla EN 338/EN 14080 están referidos a esa condición fija.
+- **Estabilidad dimensional (S02E02 p.27-33, imagen verificada):** por debajo del PSF, la madera es higroscópica — hinchazón si sube el CH, merma/contracción si baja, de forma **anisótropa** (tangencial > radial ≫ axial). Relevante estructuralmente porque, en piezas restringidas o de sección compuesta/laminada, el movimiento diferencial genera tensiones internas (fendas, alabeos, delaminación en MLE — tema 24) y afecta el ajuste de uniones.
+
+### Incorporación al cálculo — k_mod y k_def (S07E01 p.6,9; S08E01; tema 28)
+
+- **Resistencia (ELU):** X_d=k_mod·(X_k·k_h/γ_M)·k_sys — **k_mod** depende de la Clase de Servicio (tema 28) y de la duración de la carga (`TABLAS.md` §"EC5 — Tabla 3.1"); a mayor clase de servicio, menor k_mod, reflejando la pérdida de resistencia por mayor CH en servicio.
+- **Deformación diferida (ELS):** w_creep=w_inst·k_def, con **k_def** función solo de la Clase de Servicio (`TABLAS.md` §"EC5 — Tabla 3.2"): 0.60/0.80/2.00 para CS1/2/3 — en CS3 la deformación diferida duplica la instantánea.
+- **La estabilidad dimensional NO tiene coeficiente de verificación directo** — se controla en fabricación (límites de CH, diferencia <5% entre láminas de MLE, tema 23) y en detalle constructivo (protección por diseño, tema 18), no dentro de la ecuación de cálculo.
+
+Ver aplicación completa (clasificación CS3 → k_mod/k_def de CS3) en `resueltos/Examen 2024-07/RESOLUCION.md`, Preguntas 3 y 4.
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Contenido de humedad — métodos de medición (caracterización)" y §"Comprobación de resistencia (formato general)"; `TABLAS.md` §"EC5 — Tabla 3.1" y §"EC5 — Tabla 3.2".
 
 ---
 
