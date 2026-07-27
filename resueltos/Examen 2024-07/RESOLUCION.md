@@ -47,7 +47,7 @@ Pilar doble (dos cordones de 60×100) y viga conectados mediante **un único per
 - **Parte b** (15 pts): deflexión total vertical cuasipermanente (CTE) del punto medio de BC; verificar límite de apariencia.
 - **Parte c** (25 pts): comprobación de la unión con perno (despreciando efecto soga), combinación con SCU como acción principal y viento como concomitante.
 
-*(Examen en curso. Ver "ESTADO: COMPLETO" al final del documento cuando se termine.)*
+*(Examen resuelto en su totalidad: 4/4 preguntas teóricas + Parte a + Parte b + Parte c. Ver "ESTADO: COMPLETO" al final del documento.)*
 
 ---
 
@@ -394,4 +394,84 @@ L/300 = 3000/300 = **10.0 mm**
 
 ---
 
-**ESTADO: EN CURSO** (Parte teórica completa, 4/4; Parte práctica: a y b resueltas, falta c.)
+### Parte c (25 puntos)
+
+**Enunciado:** "Como se muestra en el alzado y la planta de la figura, el pilar doble y la viga están conectados mediante un perno de 12 mm de diámetro, fabricado de acero con una resistencia a tracción f_u,k=1000 MPa. Realizar la comprobación de la unión despreciando el efecto soga para la combinación que considera la sobrecarga de uso como acción principal y el viento como acción concomitante."
+
+**Comprobación que corresponde y por qué:** el perno único en B conecta la viga (pieza central, encajada en el hueco de 100 mm entre los dos cordones del pilar — verificado en la figura "PLANTA UNIÓN": los dos cordones aparecen como rectángulos laterales y la viga como la franja central, con el perno atravesando las tres piezas) con los dos cordones del pilar (piezas laterales) → **unión tipo clavija a doble cortadura madera-madera-madera** (Ec. 8.7, S09E02), igual tipología que `resueltos/Examen 2025-02/RESOLUCION.md`, Parte c. El perno **es** la rótula B del pórtico: la fuerza que debe resistir es exactamente la fuerza interna transmitida entre pilar y viga en ese punto (ya calculada en las Partes a/b para otras combinaciones). Como el eje del perno es horizontal y **perpendicular al plano del pórtico** (según la "PLANTA UNIÓN"), la fuerza a resistir (contenida en el plano del pórtico) tiene, en general, componentes tanto **paralelas** como **perpendiculares** a la fibra de cada pieza — y como la fibra del cordón (vertical) es perpendicular a la fibra de la viga (horizontal), corresponde calcular f_h,α,k de cada pieza con el ángulo real de la resultante respecto a su propia fibra (Ec. 8.31, mismo procedimiento que 2025-02 Parte c, `FORMULARIO.md`).
+
+**Desarrollo:**
+
+**1) Combinación de acciones — persistente, SCU principal, viento concomitante (S06E02, mismos factores que la Parte b de `resueltos/Examen 2024-12/RESOLUCION.md`):**
+
+F_d = γ_G·G_k + γ_Q·Q_SCU,k + γ_Q·ψ₀,viento·Q_viento,k, con γ_G=1.35 (permanente desfavorable — aumenta la carga en BC, mismo sentido que la SCU), γ_Q=1.5, ψ₀,viento=0.6 (dato del enunciado general):
+
+q_BC,d = 1.35×1.5 + 1.5×1.0 = 2.025+1.5 = **3.525 kN/m** (sobre BC)
+P_v,d = 1.5×0.6×20 = **18.0 kN** (sobre AB, a 1.50 m de A — viento como acción concomitante, con ψ₀)
+
+**2) Reacciones (mismo procedimiento que la Parte a, Python para el álgebra):**
+
+**A_x = −9.00 kN, A_y = 5.29 kN, C_x = −9.00 kN, C_y = 5.29 kN**
+
+(A_y+C_y=10.575 kN=q_BC,d·L ✓; verificado ΣM_C=0). De nuevo A_x=C_x y A_y=C_y por la misma razón geométrica que en la Parte a (viento a media altura exacta de AB, carga solo en BC).
+
+**3) Fuerza que el perno debe resistir — fuerza transmitida en la rótula B (mismo procedimiento que la Parte a, punto 3):**
+
+Aislando el pilar AB: fuerza que el pilar ejerce sobre la viga en B (=fuerza que debe transmitir el perno):
+
+**F_Ed = (F_x, F_y) = (9.00, 5.29) kN** ; **|F_Ed| = √(9.00²+5.29²) = 10.44 kN**
+
+**4) Ángulo de F_Ed respecto a la fibra de cada pieza (fibra del cordón = vertical; fibra de la viga = horizontal; perpendiculares entre sí, `FORMULARIO.md` §"Uniones tipo clavija..." nota de piezas de fibras perpendiculares):**
+
+α_viga = atan(F_y/F_x) = atan(5.29/9.00) = **30.43°** (ángulo entre F_Ed y la fibra horizontal de la viga — pieza central, t₂=100 mm)
+α_cordón = 90°−30.43° = **59.57°** (ángulo entre F_Ed y la fibra vertical de cada cordón — piezas laterales, t₁=60 mm)
+
+**5) Resistencia al aplastamiento de cada pieza (Ec. 8.31-8.33, S09E02 p.5) — mismo material (GL24h) en ambas piezas, ángulos distintos:**
+
+f_h,0,k = 0.082·(1−0.01·d)·ρ_g,k, con d=12 mm, ρ_g,k=385 kg/m³ (GL24h, `TABLAS.md`, misma densidad para cordones y viga — a diferencia de 2025-02, donde el pilar era D18 frondosa):
+
+f_h,0,k = 0.082×0.88×385 = **27.78 N/mm²**
+
+k_90 = 1.35+0.015d = 1.35+0.18 = **1.53** (MLE de conífera, igual para ambas piezas — mismo k_90, a diferencia de 2025-02 donde el pilar era frondosa con k_90 distinto)
+
+f_h,α,k = f_h,0,k/(k_90·sen²α+cos²α) (Ec. 8.31):
+
+**f_h,2,k (viga, α=30.43°, pieza central)** = 27.78/(1.53×sen²30.43°+cos²30.43°) = 27.78/1.1362 = **24.46 N/mm²**
+**f_h,1,k (cordón, α=59.57°, piezas laterales)** = 27.78/(1.53×sen²59.57°+cos²59.57°) = 27.78/1.3936 = **19.93 N/mm²**
+
+β = f_h,2,k/f_h,1,k = 24.46/19.93 = **1.227**
+
+**6) Momento de plastificación del perno (Ec. 8.30):**
+
+M_y,Rk = 0.3·f_u,k·d^2.6 = 0.3×1000×12^2.6 = **191 864 N·mm**
+
+**7) Modos de falla — doble cortadura madera-madera-madera (Ec. 8.7, S09E02 p.19-20), sin +F_ax,Rk/4 (efecto soga despreciado por enunciado), t₁=60 mm, t₂=100 mm, d=12 mm:**
+
+- **Modo (g)** — aplastamiento puro de los cordones: F_v,Rk = f_h,1,k·t₁·d = 19.93×60×12 = **14 349 N**.
+- **Modo (h)** — aplastamiento puro de la viga: F_v,Rk = 0.5·f_h,2,k·t₂·d = 0.5×24.46×100×12 = **14 673 N**.
+- **Modo (j)** — una rótula plástica: F_v,Rk = 1.05·[f_h,1,k·t₁·d/(2+β)]·[√(2β(1+β)+4β(2+β)·M_y,Rk/(f_h,1,k·d·t₁²)) − β] = 1.05×(14 349/3.227)×(√6.719−1.227) = 1.05×4446×1.362 = **8274 N**.
+- **Modo (k)** — dos rótulas plásticas: F_v,Rk = 1.15·√(2β/(1+β))·√(2·M_y,Rk·f_h,1,k·d) = 1.15×√1.102×√(917 632 000) = 1.15×1.050×30 293 = **11 565 N**.
+
+**Gobierna el modo (j)** (una rótula plástica): **F_v,Rk = 8274 N = 8.27 kN** (por plano de cortadura).
+
+**8) Resistencia de diseño (S09E02; k_mod de la acción de menor duración presente —el viento, corta duración— y **Clase de Servicio 3** (Pregunta 1 de esta resolución, a diferencia de 2025-02 que era CS1); γ_M=1.3, uniones, `TABLAS.md`):**
+
+**k_mod = 0.70** (MLE, CS3, corta duración — `TABLAS.md` §"EC5 — Tabla 3.1", valor bastante menor que el 0.90 de CS1/CS2 para la misma duración, reflejo directo de la exposición exterior de esta estructura, ver Pregunta 4)
+
+F_v,Rd (por plano) = k_mod·F_v,Rk/γ_M = 0.70×8274/1.3 = **4455 N**
+
+F_v,Rd (por perno, doble cortadura → 2 planos de cortadura) = 2×4455 = **8910 N = 8.91 kN**
+
+**9) Verificación:**
+
+**η = F_Ed/F_v,Rd = 10.44/8.91 = 1.172 (117.2%) → NO CUMPLE**
+
+**Resultado final: el perno único de 12 mm resulta insuficiente (excede su capacidad en un 17.2%) para la combinación con SCU como acción principal.** A diferencia de las Partes a y b (que cumplían con margen amplio), la unión es el punto más ajustado de este examen — coherente con el patrón ya observado en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte c (un único perno, sin efecto soga, resulta el elemento más exigido de la estructura). El factor determinante aquí es doble: (a) la **Clase de Servicio 3** de esta estructura (Pregunta 1) penaliza fuertemente k_mod (0.70 vs. 0.90 que tendría en CS1/CS2, un 22% menos de resistencia de cálculo) y (b) el modo de falla gobernante (j, con una rótula plástica) es notablemente más restrictivo que el aplastamiento puro (modos g/h) — un diseño real requeriría un perno de mayor diámetro, un segundo perno, o reconsiderar la Clase de Servicio de la estructura (p.ej. mediante mejor protección por diseño de la unión misma, un punto especialmente vulnerable a la humedad por concentrar madera y metal).
+
+**Comparación con solución oficial:** no hay solución oficial disponible en el repo para este examen.
+
+**Referencias:** S06E02 - Acciones y combinaciones de acciones (combinación persistente, SCU principal, viento concomitante con ψ₀); S09E02 - Cálculo de uniones tipo clavija (p.5 Ec. 8.31-8.33 f_h,α,k; p.6 Ec. 8.30 M_y,Rk; p.19-20 Ec. 8.7 modos g/h/j/k doble cortadura madera-madera-madera; `FORMULARIO.md` nota de piezas de fibras perpendiculares); `TABLAS.md` (ρ_g,k GL24h; k_mod CS3 corta duración; γ_M uniones); Preguntas 1 y 4 de esta misma resolución (Clase de Servicio 3, determinante en el k_mod de esta unión); Partes a y b de esta misma resolución (geometría, método de reacciones); `resueltos/Examen 2025-02/RESOLUCION.md`, Parte c (mismo procedimiento con fuerza resultante y piezas de fibras perpendiculares, precedente directo).
+
+---
+
+**ESTADO: COMPLETO**

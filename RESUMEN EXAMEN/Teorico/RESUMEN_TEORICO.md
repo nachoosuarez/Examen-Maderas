@@ -16,7 +16,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Tracción/compresión paralela a la fibra y pandeo flexional (k_c) en piezas de cercha | 3 | EM 2026-03 (Parte a), EM 2025-03 (Parte b), 2024-12 (Parte b) |
 | Flexo-compresión / combinación de esfuerzos | 4 | EM 2026-03 (Parte b), 2025-02 (Parte b), 2024-12 (Parte b), 2024-07 (Parte a) |
 | Comprobación a fuego — método de la sección eficaz | 4 | EM 2026-03 (Parte b), 2025-02 (Parte a), 2024-12 (Parte c), 2024-07 (Parte a) |
-| Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga, modos de falla y carga a ángulo genérico) | 3 | EM 2026-03 (Parte c), 2025-02 (P3, P4, Parte c) |
+| Uniones tipo clavija con pernos — ecuaciones de Johansen (incl. efecto soga, modos de falla y carga a ángulo genérico) | 4 | EM 2026-03 (Parte c), 2025-02 (P3, P4, Parte c), 2024-07 (Parte c) |
 | Estructura microscópica/sub-microscópica de la madera y constantes elásticas ortótropas | 1 | EM 2025-03 (P1) |
 | Simplificación del comportamiento ortótropo a 2 direcciones (paralela/perpendicular) | 1 | EM 2025-03 (P2) |
 | Contenido de humedad — métodos de medición y parámetros mínimos de caracterización; aspectos estructurales afectados (resistencia, rigidez, estabilidad dimensional) y su incorporación al cálculo (k_mod, k_def) | 2 | EM 2025-03 (P3), 2024-07 (P3, P4) |
@@ -369,6 +369,8 @@ Ver desarrollo completo (parámetros geométricos/materiales de las ecuaciones y
 5. Se aplica Johansen (Ec. 8.6/8.7) con esos f_h,1,k y f_h,2,k (y β=f_h,2,k/f_h,1,k) para obtener F_v,Rk, y se verifica F_v,Rd≥F_Ed (la fuerza **resultante**, no sus componentes por separado).
 
 **Nota:** cuanto más alineada esté la resultante con la fibra de una pieza (α→0°), mayor su f_h,α,k (se acerca a f_h,0,k); cuanto más perpendicular (α→90°), más se reduce (se acerca a f_h,0,k/k_90). Por la relación de complementariedad, la pieza "favorecida" por el ángulo (resultante casi paralela a su fibra) es siempre la que recibe el ángulo pequeño, mientras la otra pieza recibe el ángulo complementario grande (resultante casi perpendicular a su fibra) — ambas piezas deben calcularse, ya que el modo de falla gobernante (aplastamiento puro o con rótula) depende de ambos f_h,k a través de β.
+
+**Caso con ambas piezas de la misma clase resistente (β≠1 igualmente):** aunque las dos piezas sean del mismo material (mismo f_h,0,k, mismo k_90 por pertenecer a la misma familia), **β sigue sin ser 1** si los ángulos α₁≠α₂ (lo habitual, salvo el caso particular de una resultante a 45° exacto) — la diferencia de f_h,α,k entre piezas viene entonces **solo** del ángulo, no de la densidad ni la familia de madera. Ver aplicación (perno único, pilar y viga ambos GL24h, ángulos 30.4°/59.6°, β=1.227) en `resueltos/Examen 2024-07/RESOLUCION.md`, Parte c — allí, además, la unión resultó ser el punto más ajustado del examen (NO CUMPLE, 117%), a diferencia de `resueltos/Examen 2025-02/RESOLUCION.md` Parte c (piezas de distinta familia, D18/GL24h) donde tampoco cumplía pero con un margen de incumplimiento mucho mayor (257%).
 
 Ver desarrollo numérico completo (perno único en la unión viga-pilar, resultante a 72.21°/17.79° de la fibra de cada pieza) en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte c.
 
