@@ -66,6 +66,26 @@ Usado en `resueltos/Examen 2025-02/RESOLUCION.md`, Parte a (rigidez axial del pi
 
 **Nota — GL24h, discrepancia menor con el examen EM 2026-03:** la solución oficial del examen usa **ρ_k=380 kg/m³** para GL24h (Parte c, para calcular f_h,k del cordón inferior), mientras que esta tabla del teórico (EN 14080) da ρ_g,k=**385** kg/m³ para GL24h. Diferencia pequeña (~1.3%), probablemente por redondeo o versión de tabla distinta usada en la letra del examen; se usa el valor del enunciado/solución oficial (380 kg/m³) al resolver ese examen puntual, y el valor de tabla (385 kg/m³) como referencia general.
 
+## Clases de servicio — definición (EN 1995-1-1 §2.3.1.3)
+
+**Referencia:** S02E03 - Propiedades mecánicas, p.66 (imagen verificada).
+
+| Clase de servicio | Condición ambiental | Contenido de humedad de equilibrio (H.E.H.) |
+|---|---|---|
+| CS1 | T=20±2°C; H.R.>65% solo unas pocas semanas al año | ≈12% |
+| CS2 | T=20±2°C; H.R.>85% solo unas pocas semanas al año | ≈16% |
+| CS3 | H.R.>85% habitualmente | >20% |
+
+**Correspondencia orientativa con clases de uso (Tabla A.1 EN 1995-1-1, S05E02 p.14-15, imagen verificada):**
+
+| Clase de servicio | Clase(s) de uso posible(s), EN 335:2012 |
+|---|---|
+| CS1 | CU1 |
+| CS2 | CU1; o CU2 si hay humectación ocasional (condensación) |
+| CS3 | CU2; o CU3 (o superior) si uso exterior |
+
+Desarrollo conceptual completo (clase de servicio vs. clase de uso) en `RESUMEN EXAMEN/Teorico/RESUMEN_TEORICO.md` §28. **Ejemplo verificado:** estructura exterior sin acumulación de agua → CU3.1 → **CS3** (`resueltos/Examen 2024-07/RESOLUCION.md`, Pregunta 1).
+
 ## EC5 — Tabla 3.1: valores de k_mod
 
 **Referencia:** S07E01 - Flexión simple y tracción-compresión paralela a la fibra, p.9 (imagen verificada, Table 3.1 EC5).

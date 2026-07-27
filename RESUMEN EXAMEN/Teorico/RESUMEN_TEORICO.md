@@ -33,6 +33,7 @@ Documento vivo, construido a partir de la resolución incremental de exámenes. 
 | Estabilidad tridimensional y arriostramiento con cruces de San Andrés (mínimo de tensores) | 1 | 2024-12 (P4) |
 | Requisitos de los arriostramientos (rigidez y resistencia) y dimensionado de tensores de acero | 1 | 2024-12 (P5) |
 | Deflexión de pórticos triarticulados (isostáticos) — método de la carga unitaria (trabajo virtual) | 1 | 2024-12 (Parte a) |
+| Clases de uso y de servicio — definición y relación | 1 | 2024-07 (P1) |
 
 ---
 
@@ -778,5 +779,43 @@ Si la carga unitaria virtual se aplica **exactamente en la rótula** que conecta
 Ver aplicación completa en `resueltos/Examen 2024-12/RESOLUCION.md`, Pregunta 5.
 
 **Formulario asociado:** ver `FORMULARIO.md` ("Arriostramientos — rigidez y resistencia mínima") y `TABLAS.md` (rangos de k_s, k_f,1, k_f,2).
+
+---
+
+## 28. Clases de uso y de servicio — definición y relación
+
+**Referencias:** S02E03 - Propiedades mecánicas (p.66, definición de clase de servicio); S05E02 - Clases de uso, durabilidad e impregnabilidad (p.6, p.10-11, p.14-15); S07E01 - Flexión simple y tracción-compresión paralela a la fibra (p.6, p.9); EN 1995-1-1 (EC5) §2.3.1.3; EN 335:2013.
+
+### Concepto — dos clasificaciones distintas, mismo origen físico
+Ambas clasificaciones parten del contenido de humedad que alcanza la madera en servicio, pero clasifican **riesgos distintos**: la **clase de servicio** (EC5) es una clasificación **mecánica** — determina qué valores de cálculo (k_mod, k_def) usar para la resistencia y la deformación; la **clase de uso** (EN 335) es una clasificación **biológica** — determina el riesgo de ataque por hongos/insectos y, con ello, si se necesita tratamiento protector.
+
+### Clase de servicio (EC5, S02E03 p.66)
+"Se definen para asignar los valores resistentes y para el cálculo de deformaciones bajo unas condiciones ambientales determinadas":
+
+| Clase de servicio | Condición ambiental (T, H.R.) | Contenido de humedad de equilibrio (H.E.H.) |
+|---|---|---|
+| CS1 | T=20±2°C; H.R.>65% solo unas pocas semanas al año | ≈12% |
+| CS2 | T=20±2°C; H.R.>85% solo unas pocas semanas al año | ≈16% |
+| CS3 | H.R.>85% habitualmente | >20% |
+
+Interviene en la fórmula general de valores de cálculo (S07E01 p.6): X_d=k_mod·(X_k·k_h/γ_M)·k_sys, donde **k_mod** depende de la clase de servicio y de la duración de la carga (`TABLAS.md` §"EC5 — Tabla 3.1"), y en el cálculo de deformaciones diferidas, donde **k_def** depende solo de la clase de servicio (`TABLAS.md` §"EC5 — Tabla 3.2").
+
+### Clase de uso (EN 335:2013, S05E02 p.6)
+"Relacionada con la probabilidad de que un elemento estructural sufra ataques por agentes bióticos [...] función del grado de humedad que llegue a alcanzar durante su vida de servicio." Seis categorías (CU1, CU2, CU3.1, CU3.2, CU4, CU5) según exposición/contacto con agua o suelo — ver tabla completa y desarrollo en §18 (durabilidad, impregnabilidad y tratamientos) y `TABLAS.md` §"Clases de uso, durabilidad natural e impregnabilidad".
+
+### Relación entre ambas (Tabla A.1 EN 1995-1-1, S05E02 p.14-15)
+
+| Clase de servicio | Clase(s) de uso posible(s) |
+|---|---|
+| CS1 | CU1 |
+| CS2 | CU1; o CU2 si hay humectación ocasional (condensación) |
+| CS3 | CU2; o CU3 (o superior) si uso exterior |
+
+La correspondencia **no es biunívoca** (una clase de servicio admite más de una clase de uso posible), pero para elementos exteriores sin protección de cubierta la combinación relevante es **CS3 ↔ CU3 (o superior)**.
+
+### Ejemplo resuelto — clasificación de una estructura exterior
+`resueltos/Examen 2024-07/RESOLUCION.md`, Pregunta 1: estructura de madera aserrada a la intemperie, elementos separados del suelo, detalles constructivos que evitan la acumulación de agua → coincide con la definición literal de **CU3.1** (S05E02 p.10: "el agua no se acumula [...] protección por diseño [...] para evacuar el agua o secar rápidamente"), y por la Tabla A.1 corresponde a **Clase de Servicio 3** (única CS cuya tabla de correspondencia incluye CU3).
+
+**Formulario asociado:** ver `FORMULARIO.md` §"Comprobación de resistencia (formato general)" (fórmula de k_mod) y `TABLAS.md` §"EC5 — Tabla 3.1", §"EC5 — Tabla 3.2" y §"Clases de uso, durabilidad natural e impregnabilidad".
 
 ---
